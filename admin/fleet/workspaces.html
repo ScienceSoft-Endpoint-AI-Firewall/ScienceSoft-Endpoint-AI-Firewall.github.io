@@ -1813,9 +1813,48 @@
 
 <h1 id="workspaces">Workspaces<a class="headerlink" href="#workspaces" title="Permanent link">&para;</a></h1>
 <p>A workspace holds one organisation's computers, settings, keys and records. Setup creates the first one, named <code>main</code> unless you chose another name. Most servers need only that one.</p>
-<p>In the portal, workspaces are under <strong>Settings</strong> &gt; <strong>Tenants</strong>. Pick one in the list <strong>Tenant</strong> at the top of the page. The page title is the name of the workspace. A workspace has nine tabs: <strong>Overview</strong>, <strong>Config</strong>, <strong>Policy</strong>, <strong>Result policy</strong>, <strong>Config history</strong>, <strong>Groups</strong>, <strong>Tokens</strong>, <strong>Audit</strong> and <strong>Capture</strong>. The tab you are on is part of the address, so a reload or the browser's Back button keeps it.</p>
+<p>In the portal, a workspace is not one page with tabs. Its parts are on the pages where you do the job, and every page has the list <strong>Tenant</strong> at the top. Pick the workspace there. The workspace and the tab you are on are part of the address, so a reload or the browser's Back button keeps them.</p>
+<table>
+<thead>
+<tr>
+<th>Part of the workspace</th>
+<th>Where it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Status, who can sign in, counters, trial</td>
+<td><strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>Overview</strong></td>
+</tr>
+<tr>
+<td>Settings the agents get, and their history</td>
+<td><strong>Protect</strong> &gt; <strong>Agent config</strong></td>
+</tr>
+<tr>
+<td>Per-service rules</td>
+<td><strong>Protect</strong> &gt; <strong>Policies</strong></td>
+</tr>
+<tr>
+<td>Computers, groups, enrolment keys</td>
+<td><strong>Fleet</strong> &gt; <strong>Devices</strong></td>
+</tr>
+<tr>
+<td>What a computer actually runs</td>
+<td><strong>Fleet</strong> &gt; <strong>Effective settings</strong></td>
+</tr>
+<tr>
+<td>Log of administrator changes</td>
+<td><strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>Admin log</strong></td>
+</tr>
+<tr>
+<td>Counters of scanned requests</td>
+<td><strong>Monitor</strong> &gt; <strong>Audit</strong> &gt; <strong>Capture</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The list of all workspaces, and the button that makes a new one, are under <strong>Platform</strong> &gt; <strong>Tenants</strong>. Only a <code>super-admin</code> sees <strong>Platform</strong>.</p>
 <h2 id="create-a-workspace">Create a workspace<a class="headerlink" href="#create-a-workspace" title="Permanent link">&para;</a></h2>
-<p>Only a <code>super-admin</code> can create a workspace. On <strong>Tenants</strong>, select <strong>+ New</strong>.</p>
+<p>Only a <code>super-admin</code> can create a workspace. Open <strong>Platform</strong> &gt; <strong>Tenants</strong> and select <strong>+ New</strong>.</p>
 <p><img alt="The New workspace form with the fields Workspace name, Region, Fleet endpoint and Device limit (optional), and the buttons Provision and Cancel." src="../../assets/screenshots/fleet-new-workspace.png" /></p>
 <p><em>The picture shows a test workspace. Names, addresses and IDs are examples.</em></p>
 <table>
@@ -1885,10 +1924,10 @@
 </tr>
 </tbody>
 </table>
-<p>Change these on the <a href="settings.html#the-config-tab">Config tab</a> and on the <a href="policies.html">Policies</a> page. Move to <strong>Replace</strong> when you are ready for the agents to change what leaves the computer.</p>
+<p>Change these on <a href="settings.html#agent-config">Agent config</a> and on the <a href="policies.html">Policies</a> page. Move to <strong>Replace</strong> when you are ready for the agents to change what leaves the computer.</p>
 <h2 id="the-overview-tab">The Overview tab<a class="headerlink" href="#the-overview-tab" title="Permanent link">&para;</a></h2>
-<p><strong>Overview</strong> shows the status of the workspace, counters for devices and tokens, and a chip that says who audit records name. Select the chip to open the setting.</p>
-<p><img alt="The Overview tab of a workspace: the status card with the chips active and Audit: device only, the Suspend tenant button, the panel Who can sign in, and the counters for devices, audit entries and tokens." src="../../assets/screenshots/fleet-overview.png" /></p>
+<p><strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>Overview</strong> shows the status of the workspace, counters for devices and tokens, and a chip that says who audit records name. Select the chip to open the setting.</p>
+<p><img alt="The Overview tab of Administration &gt; Organisation: the status card with the chips active and Audit: device only, the Suspend tenant button, the panel Who can sign in, and the counters for devices, audit entries and tokens." src="../../assets/screenshots/fleet-overview.png" /></p>
 <p><em>The picture shows a test workspace. Names, addresses and IDs are examples.</em></p>
 <p>The chip reads <strong>Audit: person named</strong> or <strong>Audit: device only</strong>. It tells you only what the audit records carry. Every enrolled computer still reports its operating-system user name and host name to the server, and the device page shows them. See <a href="what-is-recorded.html">What the workspace records</a>.</p>
 <h2 id="device-limit">Device limit<a class="headerlink" href="#device-limit" title="Permanent link">&para;</a></h2>
@@ -1933,7 +1972,7 @@
 <p><strong>Add a login</strong> needs a <code>super-admin</code> and a server that is allowed to create accounts. Fill in e-mail, first name, last name and <strong>Access</strong> (<code>admin</code>, <code>analyst</code> or <code>auditor</code>), then select <strong>Create login</strong>. The server makes a one-time password and shows it <strong>once</strong>. The person must change it at the first sign-in. If the server cannot create accounts, the panel says so and shows the steps to follow in the sign-in service. Then select <strong>Check</strong> to confirm. See <a href="../server/sign-in.html">Sign-in and roles</a> for the same steps in the sign-in service.</p>
 <p>Other actions on a row are <strong>Disable</strong>, <strong>Re-enable</strong> and <strong>Reset password</strong>. A disabled person is signed out at once, but pages that are already open can keep working for up to 15 minutes.</p>
 <h2 id="licence-and-seats">Licence and seats<a class="headerlink" href="#licence-and-seats" title="Permanent link">&para;</a></h2>
-<p><strong>Settings</strong> &gt; <strong>License</strong> shows the licence of the whole server, not of one workspace.</p>
+<p><strong>Administration</strong> &gt; <strong>License</strong> shows the licence of the whole server, not of one workspace.</p>
 <p><img alt="The License page: the licence state, the seats used against the limit, the expiry date and fingerprint, and the table Trial workspaces with each workspace's standing, end date and device limit." src="../../assets/screenshots/fleet-license.png" /></p>
 <p><em>The picture shows a test server. Names, the licence ID and the fingerprint are examples.</em></p>
 <table>

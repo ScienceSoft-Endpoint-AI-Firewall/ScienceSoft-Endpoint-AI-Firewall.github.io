@@ -1792,7 +1792,7 @@
 <h1 id="configure-your-fleet">Configure your fleet<a class="headerlink" href="#configure-your-fleet" title="Permanent link">&para;</a></h1>
 <p>The admin portal is where your security team manages the computers that run the agent. It makes the keys that join computers to your server, shows which computers are protected, sets what the agent does, and shows what the agents reported. This part of the guide explains each screen by the job you do on it.</p>
 <p>Open the portal at <code>https://&lt;your-address&gt;/admin</code>. Sign-in and roles are on <a href="../server/sign-in.html">Sign-in and roles</a>.</p>
-<p>The pictures in this part come from a test workspace. Names, addresses and IDs in them are examples. Some pictures were taken on a pre-release build, so a screen on your server can differ in small details.</p>
+<p>The pictures in this part come from a test workspace. Names, addresses and IDs in them are examples. A screen on your server can differ in small details.</p>
 <h2 id="words-you-will-meet">Words you will meet<a class="headerlink" href="#words-you-will-meet" title="Permanent link">&para;</a></h2>
 <p>The portal uses several words for the same thing. This guide uses the first word of each row.</p>
 <table>
@@ -1822,22 +1822,22 @@
 <tr>
 <td><strong>Settings</strong></td>
 <td>Config</td>
-<td>The values the server sends to the agents. They are on the <strong>Config</strong> tab</td>
+<td>The values the server sends to the agents. They are on <strong>Protect</strong> &gt; <strong>Agent config</strong></td>
 </tr>
 <tr>
 <td><strong>Policy</strong></td>
 <td>Policy</td>
-<td>Per-service rules for the whole organisation or for a group. They are on the <strong>Policies</strong> page</td>
+<td>Per-service rules for the whole organisation or for a group. They are on <strong>Protect</strong> &gt; <strong>Policies</strong></td>
 </tr>
 </tbody>
 </table>
 <h2 id="how-every-page-looks">How every page looks<a class="headerlink" href="#how-every-page-looks" title="Permanent link">&para;</a></h2>
 <p>Every page has one header: the title on the left, then the <strong>Tenant</strong> list (the workspace you are looking at), a <strong>Window</strong> list on dashboards, the page's own buttons, and <strong>Sign out</strong> on the right. There are no <strong>Back</strong> buttons: use the menu or the browser's Back button.</p>
-<p><img alt="The portal Overview of a workspace: the blocks Alerts, Devices and AI Activity with counters, and the left menu." src="../../assets/screenshots/portal-overview.png" /></p>
+<p><img alt="The portal Overview of a workspace: the blocks Protection now, AI Activity and Needs action with counters, and the left menu with its groups." src="../../assets/screenshots/portal-overview.png" /></p>
 <p>The line under your name at the bottom of the menu says what the server grants your account: <strong>Super admin</strong>, <strong>Tenant admin · &lt;workspace&gt;</strong> or <strong>Read-only</strong>.</p>
-<p>If you leave the <strong>Config</strong> or <strong>Policy</strong> tab of a workspace with changes that are not saved, the portal asks <strong>Save your changes?</strong> with <strong>Cancel</strong>, <strong>Discard</strong> and <strong>Save</strong>. The <strong>Policies</strong> page does not ask.</p>
+<p>On <strong>Agent config</strong> and <strong>Policies</strong>, your changes stay in your browser until you publish them. <strong>Discard</strong> throws them away.</p>
 <h2 id="the-menu">The menu<a class="headerlink" href="#the-menu" title="Permanent link">&para;</a></h2>
-<p>The left menu has these entries. The words are the portal's own.</p>
+<p>The left menu has two entries on top, <strong>Get started</strong> and <strong>Overview</strong>, and then groups. A group opens as a list when you select it. The words are the portal's own.</p>
 <table>
 <thead>
 <tr>
@@ -1848,74 +1848,83 @@
 </thead>
 <tbody>
 <tr>
+<td><strong>Get started</strong></td>
+<td>Download the app and see the two values it asks for. At step 3 it prints commands for another product: do not use them, use <a href="../agents/index.html">Roll out the agent</a></td>
+<td></td>
+</tr>
+<tr>
 <td><strong>Overview</strong></td>
 <td>See the most useful numbers of one workspace on one screen</td>
 <td><a href="audit.html#overview-and-dashboards">Audit and evidence</a></td>
 </tr>
 <tr>
-<td><strong>Policies</strong></td>
-<td>Set per-service rules for AI tools, for the whole organisation and for groups</td>
+<td><strong>Monitor</strong> &gt; <strong>Alerts</strong></td>
+<td>See computers and people that need attention now. The tabs are <strong>Alerts</strong>, <strong>Exception requests</strong> and <strong>Join failures</strong></td>
+<td><a href="audit.html#alerts">Audit and evidence</a>, <a href="enrolment-keys.html#computers-that-could-not-join">Enrolment keys</a></td>
+</tr>
+<tr>
+<td><strong>Monitor</strong> &gt; <strong>Audit</strong></td>
+<td>Read what the agents reported and the recorded conversations. Tabs: <strong>Events</strong>, <strong>Activity</strong>, <strong>Conversations</strong>, <strong>False positives</strong>, <strong>Capture</strong></td>
+<td><a href="audit.html">Audit and evidence</a></td>
+</tr>
+<tr>
+<td><strong>Monitor</strong> &gt; <strong>Users</strong>, <strong>Risk</strong>, <strong>Applications</strong>, <strong>Dev Tools</strong>, <strong>Gateway</strong></td>
+<td>See how AI tools are used. <strong>Dev Tools</strong> is titled <strong>Developer Tool Inventory</strong>. <strong>Gateway</strong> is not covered here</td>
+<td><a href="audit.html#overview-and-dashboards">Audit and evidence</a></td>
+</tr>
+<tr>
+<td><strong>Protect</strong> &gt; <strong>Policies</strong></td>
+<td>Set per-service rules for AI tools, for the whole organisation and for groups. The tabs are <strong>Organisation &amp; groups</strong>, <strong>Policy history</strong> and <strong>Destinations</strong></td>
 <td><a href="policies.html">Policies</a></td>
 </tr>
 <tr>
-<td><strong>Settings</strong> &gt; <strong>Tenants</strong></td>
-<td>Create a workspace, make enrolment keys, manage groups, change settings, see who can sign in. A workspace has nine tabs (the list of its computers is on <strong>Settings</strong> &gt; <strong>Devices</strong>)</td>
-<td><a href="workspaces.html">Workspaces</a>, <a href="enrolment-keys.html">Enrolment keys</a>, <a href="devices-and-groups.html">Devices and groups</a>, <a href="settings.html">Settings</a></td>
+<td><strong>Protect</strong> &gt; <strong>Agent config</strong></td>
+<td>Change the settings the agents get, and read the history of changes. Tabs: <strong>Configs</strong>, <strong>Config history</strong></td>
+<td><a href="settings.html">Settings</a></td>
 </tr>
 <tr>
-<td><strong>Settings</strong> &gt; <strong>License</strong></td>
+<td><strong>Fleet</strong> &gt; <strong>Devices</strong></td>
+<td>See the computers of a workspace, revoke one, manage groups, make enrolment keys. Tabs: <strong>List</strong>, <strong>Health</strong>, <strong>Groups</strong>, <strong>Enrollment tokens</strong></td>
+<td><a href="devices-and-groups.html">Devices and groups</a>, <a href="enrolment-keys.html">Enrolment keys</a></td>
+</tr>
+<tr>
+<td><strong>Fleet</strong> &gt; <strong>Effective settings</strong></td>
+<td>See what a workspace, a group or a computer actually runs, and where each value comes from</td>
+<td><a href="settings.html#effective-settings">Settings</a></td>
+</tr>
+<tr>
+<td><strong>Fleet</strong> &gt; <strong>Releases</strong></td>
+<td>See the installers on your server's update feed. Tabs: <strong>SS AI Setup</strong> (it opens first) and <strong>AI Firewall</strong>. On a server that does not host a feed, the page says so</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Insights</strong> &gt; <strong>Reports</strong></td>
+<td>Read AI usage over a date range, print or export a summary, and see how accurately data is detected. Tabs: <strong>Overall analytics</strong>, <strong>People &amp; documents</strong>, <strong>Printable summary</strong>, <strong>Detection quality</strong></td>
+<td><a href="audit.html#reports-risk-and-users">Audit and evidence</a></td>
+</tr>
+<tr>
+<td><strong>Administration</strong> &gt; <strong>Organisation</strong></td>
+<td>Status of the workspace, who can sign in, retention, integrations and the log of administrator changes. Tabs: <strong>Overview</strong>, <strong>People</strong>, <strong>Data &amp; retention</strong>, <strong>Integrations</strong>, <strong>Admin log</strong></td>
+<td><a href="workspaces.html">Workspaces</a>, <a href="audit.html#what-administrators-changed">Audit and evidence</a></td>
+</tr>
+<tr>
+<td><strong>Administration</strong> &gt; <strong>License</strong></td>
 <td>See the licence and how many devices it covers</td>
 <td><a href="workspaces.html#licence-and-seats">Workspaces</a></td>
 </tr>
 <tr>
-<td><strong>Audit</strong></td>
-<td>Read what the agents reported and the recorded conversations. Tabs: <strong>Events</strong>, <strong>Activity</strong>, <strong>Conversations</strong>, <strong>False positives</strong></td>
-<td><a href="audit.html">Audit and evidence</a></td>
+<td><strong>Administration</strong> &gt; <strong>Setup guide</strong></td>
+<td>A four-step wizard to connect, create a workspace, make a key and enrol a computer</td>
+<td><a href="workspaces.html">Workspaces</a></td>
 </tr>
 <tr>
-<td><strong>Dashboards</strong> &gt; <strong>Alerts</strong></td>
-<td>See computers and people that need attention now</td>
-<td><a href="audit.html#alerts">Audit and evidence</a></td>
-</tr>
-<tr>
-<td><strong>Dashboards</strong> &gt; <strong>Devices</strong></td>
-<td>Revoke a computer, delete a revoked record, change group membership</td>
-<td><a href="devices-and-groups.html#revoke-or-remove-a-computer">Devices and groups</a></td>
-</tr>
-<tr>
-<td><strong>Dashboards</strong> &gt; <strong>AI Activity</strong>, <strong>Dev Tools</strong>, <strong>Risk</strong>, <strong>Users</strong></td>
-<td>See how AI tools are used. The screens are titled <strong>Capture</strong>, <strong>Developer Tool Inventory</strong>, <strong>Risk</strong> and <strong>Users</strong></td>
-<td><a href="audit.html#overview-and-dashboards">Audit and evidence</a></td>
-</tr>
-<tr>
-<td><strong>Dashboards</strong> &gt; <strong>Overall analytics</strong>, <strong>Detection quality</strong></td>
-<td>See AI usage over a date range, and how accurately data is detected</td>
-<td><a href="audit.html#overview-and-dashboards">Audit and evidence</a></td>
-</tr>
-<tr>
-<td><strong>Reports</strong></td>
-<td>Print or export a summary</td>
-<td><a href="audit.html#reports-risk-and-users">Audit and evidence</a></td>
-</tr>
-<tr>
-<td><strong>Join failures</strong></td>
-<td>See computers that tried to join and were refused</td>
-<td><a href="enrolment-keys.html#computers-that-could-not-join">Enrolment keys</a></td>
-</tr>
-<tr>
-<td><strong>Exception requests</strong></td>
-<td>See requests for an exception to a blocked or masked message</td>
-<td><a href="audit.html#exception-requests">Audit and evidence</a></td>
+<td><strong>Platform</strong> &gt; <strong>Tenants</strong>, <strong>Discovery queue</strong>, <strong>Recall gaps</strong></td>
+<td>Only for a <code>super-admin</code>: create and list workspaces, review AI services no adapter claims yet, and see where detection missed data. Only <strong>Tenants</strong> is covered here</td>
+<td><a href="workspaces.html">Workspaces</a></td>
 </tr>
 </tbody>
 </table>
-<p>The list of computers of one workspace is on <strong>Settings</strong> &gt; <strong>Devices</strong>, not on <strong>Dashboards</strong> &gt; <strong>Devices</strong>. See <a href="devices-and-groups.html">Devices and groups</a>.</p>
-<p>Some entries are not covered here.</p>
-<ul>
-<li><strong>Settings</strong> &gt; <strong>Setup guide</strong> prints commands for another product at step 3: do not use them. Use <a href="../agents/index.html">Roll out the agent</a>. <strong>Gateway</strong> is not covered.</li>
-<li><strong>Settings</strong> &gt; <strong>Releases</strong> has two tabs, <strong>SS AI Setup</strong> (it opens first) and <strong>AI Firewall</strong>. The <strong>AI Firewall</strong> tab lists the installers on your server's update feed. On a server that does not host a feed, the page says so.</li>
-<li>Two screens have no menu entry and open only by their address: <strong>Applications</strong> and <strong>Destinations</strong>. This guide does not cover them.</li>
-</ul>
+<p>The list of computers of one workspace is on <strong>Fleet</strong> &gt; <strong>Devices</strong>. See <a href="devices-and-groups.html">Devices and groups</a>.</p>
 <h2 id="who-can-do-what">Who can do what<a class="headerlink" href="#who-can-do-what" title="Permanent link">&para;</a></h2>
 <p>Every person has one base role. The server checks the role on every request.</p>
 <table>
@@ -1965,7 +1974,7 @@
 <td>Yes</td>
 </tr>
 <tr>
-<td>See <strong>Join failures</strong>, <strong>Releases</strong> and the platform-wide admin log</td>
+<td>See <strong>Join failures</strong>, <strong>Releases</strong> and the <strong>Platform</strong> group</td>
 <td>No</td>
 <td>No</td>
 <td>Yes</td>
@@ -1979,7 +1988,7 @@
 </div>
 <p>The emergency token on the sign-in page has the highest rights on the server, but the portal shows <strong>Read-only</strong> for it and disables most change buttons. Use a personal account for changes.</p>
 <h2 id="what-refreshes-itself">What refreshes itself<a class="headerlink" href="#what-refreshes-itself" title="Permanent link">&para;</a></h2>
-<p>The device list refreshes itself every 30 seconds and the <strong>Alerts</strong> count in the menu every minute. Other screens load once. Use their <strong>Refresh</strong> button. The workspace and the tab you are on stay in the address, so a reload keeps them. Some dashboards open on the first workspace in the list, so pick yours again.</p>
+<p>The device list refreshes itself every 30 seconds and the <strong>Alerts</strong> count next to <strong>Monitor</strong> every minute. Other screens load once. Use their <strong>Refresh</strong> button. The workspace and the tab you are on stay in the address, so a reload keeps them. Some dashboards open on the first workspace in the list, so pick yours again.</p>
 <h2 id="where-to-start">Where to start<a class="headerlink" href="#where-to-start" title="Permanent link">&para;</a></h2>
 <ol>
 <li><a href="workspaces.html">Create a workspace</a>, or use the one that setup made for you.</li>

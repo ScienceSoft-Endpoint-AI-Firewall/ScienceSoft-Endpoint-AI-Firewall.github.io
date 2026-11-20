@@ -2002,34 +2002,39 @@
 
 
 <h1 id="devices-and-groups">Devices and groups<a class="headerlink" href="#devices-and-groups" title="Permanent link">&para;</a></h1>
-<p>Two screens show computers, and they do different jobs.</p>
+<p>Computers and groups are on one page, <strong>Fleet</strong> &gt; <strong>Devices</strong>. It has four tabs.</p>
 <table>
 <thead>
 <tr>
-<th>Screen</th>
-<th>Where</th>
+<th>Tab</th>
 <th>Use it to</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>The device list</strong></td>
-<td><strong>Settings</strong> &gt; <strong>Devices</strong></td>
-<td>See every computer of one workspace, its status and protection, and put it in groups</td>
+<td><strong>List</strong></td>
+<td>See every computer of one workspace, its status and protection, revoke a computer, and put it in groups</td>
 </tr>
 <tr>
-<td><strong>The device panel</strong></td>
-<td><strong>Dashboards</strong> &gt; <strong>Devices</strong></td>
-<td>Revoke a computer, delete a revoked record, and change group membership</td>
+<td><strong>Health</strong></td>
+<td>See whether every computer is protected and on a current version</td>
+</tr>
+<tr>
+<td><strong>Groups</strong></td>
+<td>Make groups and put computers in them</td>
+</tr>
+<tr>
+<td><strong>Enrollment tokens</strong></td>
+<td>Make and revoke enrolment keys. See <a href="enrolment-keys.html">Enrolment keys</a></td>
 </tr>
 </tbody>
 </table>
-<p>Both read one workspace at a time. Pick it in <strong>Tenant</strong>.</p>
+<p>The page reads one workspace at a time. Pick it in <strong>Tenant</strong>. Older versions of the portal had two separate screens for the list and for revoking; they are now one.</p>
 <h2 id="the-device-list">The device list<a class="headerlink" href="#the-device-list" title="Permanent link">&para;</a></h2>
-<p>The page <strong>Settings</strong> &gt; <strong>Devices</strong> lists the computers of the workspace you pick in <strong>Tenant</strong>. It refreshes itself every 30 seconds. Older versions of the portal had this list as a tab of the workspace.</p>
-<p><img alt="The Devices page under Settings: a trial banner, the counters Online, Stale, Offline and Revoked, a banner saying one device is degraded, and the table of computers with status, last seen, app version, firewall and protection." src="../../assets/screenshots/fleet-devices.png" /></p>
+<p>The tab <strong>List</strong> lists the computers of the workspace you pick in <strong>Tenant</strong>. It refreshes itself every 30 seconds.</p>
+<p><img alt="The List tab of Fleet &gt; Devices: a trial banner, the counters Online, Stale, Offline and Revoked, and the table of computers with status, last seen, app version, firewall, protection, applied config and groups." src="../../assets/screenshots/fleet-devices.png" /></p>
 <p><em>The picture shows a test workspace. Names, addresses and IDs are examples.</em></p>
-<p>At the top, four tiles count the computers: <strong>Online</strong>, <strong>Stale</strong>, <strong>Offline</strong> and <strong>Revoked</strong>. A banner says how many computers are not protected right now. A banner above the tiles can show a licence problem or the trial state.</p>
+<p>At the top, four tiles count the computers: <strong>Online</strong>, <strong>Stale</strong>, <strong>Offline</strong> and <strong>Revoked</strong>. A line under the tiles says how many computers are not protected right now. A banner above the tiles can show a licence problem or the trial state.</p>
 <table>
 <thead>
 <tr>
@@ -2051,10 +2056,6 @@
 <td>The version of the agent</td>
 </tr>
 <tr>
-<td><strong>Mode</strong></td>
-<td>Not the protection mode. On this product it always reads <code>config-pinned</code>. Ignore it</td>
-</tr>
-<tr>
 <td><strong>Firewall</strong></td>
 <td>Whether protection is running, and the protection mode in words such as <code>mask</code>. Chips such as "Lost connection" or "Policy not applied" show the alerts of the computer</td>
 </tr>
@@ -2066,9 +2067,13 @@
 <td><strong>Applied cfg</strong></td>
 <td>The version of the settings the computer last applied</td>
 </tr>
+<tr>
+<td><strong>Groups</strong></td>
+<td>The groups the computer is in directly. The pencil button, "Edit memberships", changes them</td>
+</tr>
 </tbody>
 </table>
-<p>A computer with a protection problem is pinned to the top and tinted. A computer whose agent is too old to report protection reads <strong>Unknown</strong>, not a healthy value. Under the host name, <strong>Groups…</strong> opens the groups of the computer.</p>
+<p>A computer with a protection problem is pinned to the top and tinted. A computer whose agent is too old to report protection reads <strong>Unknown</strong>, not a healthy value. The pencil in the column <strong>Groups</strong> opens the groups of the computer.</p>
 <h3 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h3>
 <p>The server works the status out from the last time it heard from the computer.</p>
 <table>
@@ -2107,12 +2112,12 @@
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Times for online and offline</p>
-<p>Use the times in the table above: they are the ones the server uses. The <strong>About</strong> panel on <strong>Dashboards</strong> &gt; <strong>Devices</strong> gives other numbers.</p>
+<p>Use the times in the table above: they are the ones the server uses. The <strong>About: Devices</strong> panel on the page may give other numbers.</p>
 </div>
 <h3 id="a-long-list">A long list<a class="headerlink" href="#a-long-list" title="Permanent link">&para;</a></h3>
 <p>The portal asks the server for the first <strong>200</strong> computers and shows no notice when there are more. The tiles, the banner and "showing N devices" count only those. The server supports no larger page. If your workspace has more than 200 computers, use the filters and the export. Ask your ScienceSoft representative how large one workspace can be.</p>
 <h3 id="filters-and-export">Filters and export<a class="headerlink" href="#filters-and-export" title="Permanent link">&para;</a></h3>
-<p>The top bar filters by <strong>Firewall mode</strong> (Monitor, Mask, Protect) and by <strong>Protection</strong>. <strong>CSV</strong> and <strong>JSON</strong> write the list, with host name, device ID, status, region, app version, system, mode, applied config, enrolled and last seen.</p>
+<p><strong>Filters</strong> narrows the list by status, protection, group, operating system and app version. <strong>Columns</strong> chooses what the table shows. <strong>CSV</strong> and <strong>JSON</strong> write the list, with host name, device ID, status, region, app version, system, mode, applied config, enrolled and last seen.</p>
 <h2 id="one-computer">One computer<a class="headerlink" href="#one-computer" title="Permanent link">&para;</a></h2>
 <p>Select a row to open the device page. It has the tabs <strong>Diagnostics</strong>, <strong>Updates</strong>, <strong>Logs</strong>, <strong>Config</strong>, <strong>Capture</strong>, <strong>Audit</strong>, <strong>Integrity</strong> and <strong>Override</strong>.</p>
 <ul>
@@ -2120,7 +2125,7 @@
 <li><strong>Config</strong> shows the settings this computer actually applies, after groups and policies are layered on. Changed values are highlighted.</li>
 <li><strong>Logs</strong> needs <code>runtimeLogs</code> switched on in <a href="settings.html#what-each-setting-does-on-this-product">the settings</a>.</li>
 <li><strong>Audit</strong> lists the last 100 events of the computer for 1 hour, 24 hours or 7 days.</li>
-<li><strong>Override</strong> is a JSON editor for the settings of this one computer. They win over its groups and the workspace. It shows no server warnings and has no merge mode. To change an override with both, use the <strong>Config</strong> tab of the workspace and the scope <strong>Device override</strong>. See <a href="settings.html#settings-for-one-computer">Settings for one computer</a>. <strong>Clear override</strong> removes it.</li>
+<li><strong>Override</strong> is a JSON editor for the settings of this one computer. They win over its groups and the workspace. It shows no server warnings and has no merge mode. To change an override with both, use <strong>Protect</strong> &gt; <strong>Agent config</strong> and the scope <strong>Device override</strong>. See <a href="settings.html#settings-for-one-computer">Settings for one computer</a>. <strong>Clear override</strong> removes it.</li>
 <li><strong>Updates</strong> has a button "Update devices to a version". It pins <strong>every</strong> computer of the workspace, not just this one.</li>
 <li><strong>Integrity</strong> talks about "SS-managed config". It is for another product. Ignore it.</li>
 </ul>
@@ -2132,9 +2137,8 @@
 <h2 id="revoke-or-remove-a-computer">Revoke or remove a computer<a class="headerlink" href="#revoke-or-remove-a-computer" title="Permanent link">&para;</a></h2>
 <p>Revoke a computer to stop it. It loses access at its next request, and its seat in the licence is freed.</p>
 <ul>
-<li>On <strong>Dashboards</strong> &gt; <strong>Devices</strong>, <strong>Revoke</strong> is on every computer that is not revoked. The column <strong>Groups</strong> has a pencil button, "Edit memberships". <strong>Filter by status</strong> narrows the list. Select <strong>Revoke</strong> and confirm: "Revoke device &lt;id&gt;…? It will lose access on next request."</li>
+<li>On <strong>Fleet</strong> &gt; <strong>Devices</strong> &gt; <strong>List</strong>, <strong>Revoke</strong> is at the end of every row of a computer that is not revoked. Select <strong>Revoke</strong> and confirm: "Revoke device &lt;id&gt;…? It will lose access on next request."</li>
 <li>A computer that was revoked can be <strong>deleted</strong> there, by a <code>super-admin</code> only. Its audit history is kept, and it must join again to come back.</li>
-<li>On <strong>Settings</strong> &gt; <strong>Devices</strong>, <strong>Revoke</strong> appears only on a row with the status "removed".</li>
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">A revoked computer can come back</p>
@@ -2142,9 +2146,9 @@
 </div>
 <p>Only an <code>admin</code> or <code>super-admin</code> can revoke. For anyone else the button is active, but the server refuses.</p>
 <h2 id="groups">Groups<a class="headerlink" href="#groups" title="Permanent link">&para;</a></h2>
-<p>A group is a named set of computers that can get its own settings and policies. Open <strong>Tenants</strong>, pick the workspace and open the <strong>Groups</strong> tab.</p>
-<p><img alt="The Groups tab of a workspace: an empty list with the columns Name, Parent, Config keys, Devices and Created, and the buttons New group and Refresh." src="../../assets/screenshots/fleet-groups.png" /></p>
-<p><em>A new workspace has no groups.</em></p>
+<p>A group is a named set of computers that can get its own settings and policies. Open <strong>Fleet</strong> &gt; <strong>Devices</strong>, pick the workspace and open the <strong>Groups</strong> tab. A row has <strong>Add devices…</strong>, <strong>Edit</strong> and <strong>Delete</strong>, and links to what runs on the group in <strong>Effective settings</strong> and to its computers in <strong>List</strong>. <strong>Add to group from CSV…</strong> adds many computers from a file.</p>
+<p><img alt="The Groups tab of Fleet &gt; Devices: a tree of groups with the columns Name, Parent, Config keys, Devices and Created, and the buttons New group, Add to group from CSV and Refresh." src="../../assets/screenshots/fleet-groups.png" /></p>
+<p><em>A new workspace has no groups. The picture shows groups made for the examples below.</em></p>
 <p>The list shows <strong>Name</strong>, <strong>Parent</strong>, <strong>Config keys</strong> (the settings the group sets), <strong>Devices</strong> and <strong>Created</strong>. The device count is the computers placed <strong>directly</strong> in the group, not through a child group.</p>
 <h3 id="create-and-edit-a-group">Create and edit a group<a class="headerlink" href="#create-and-edit-a-group" title="Permanent link">&para;</a></h3>
 <p>Select <strong>+ New group</strong>.</p>
@@ -2154,21 +2158,21 @@
 <li><strong>Priority</strong> is a whole number. <strong>A higher number is stronger.</strong> A group with no priority ranks below every group that has one. See <a href="#how-the-settings-of-groups-are-used">How the settings of groups are used</a>.</li>
 <li><strong>Merge</strong> is <strong>Field by field</strong> (the default for a new group) or <strong>Whole block</strong>. See <a href="#merge-modes">Merge modes</a>.</li>
 <li><strong>Inherit from parent group</strong> is off by default. Switch it on to lay the parent's settings under the group's own.</li>
-<li><strong>configBlob (JSON)</strong> is the group's own settings, as a JSON object. The default is <code>{}</code>. Prefer the <a href="settings.html#the-config-tab">Config tab</a>: choose the scope <strong>Group</strong> there. It sets the values field by field and shows the server's warnings.</li>
+<li><strong>configBlob (JSON)</strong> is the group's own settings, as a JSON object. The default is <code>{}</code>. Prefer the <a href="settings.html#agent-config">Agent config</a>: choose the scope <strong>Group</strong> there. It sets the values field by field and shows the server's warnings.</li>
 </ul>
 <p><img alt="The New group window: the fields Name and Parent, Priority with the hint that the higher number wins, Merge set to Field by field, the box Inherit from parent group, and the configBlob JSON." src="../../assets/screenshots/fleet-group-new.png" /></p>
 <p>A group cannot sit under itself or its own children. The portal says "Cycle detected".</p>
 <h3 id="put-computers-in-a-group">Put computers in a group<a class="headerlink" href="#put-computers-in-a-group" title="Permanent link">&para;</a></h3>
 <ul>
-<li>On the device list, <strong>Groups…</strong> under the host name opens the group list of that computer. <strong>Save</strong> replaces the whole set of groups that this computer is in directly. The same is done with the pencil button on the device panel.</li>
+<li>On the device list, the pencil in the column <strong>Groups</strong> opens the group list of that computer. <strong>Save</strong> replaces the whole set of groups that this computer is in directly.</li>
 <li>On the <strong>Groups</strong> tab, <strong>Add devices…</strong> adds many computers to one group. It adds them one by one and stops at the first failure.</li>
 <li>The portal offers only the first 200 computers of the roster.</li>
-<li>In <strong>Add devices…</strong> a computer that is already in the group is ticked and marked "already in this group". The column <strong>Devices</strong> of the list shows a dash while it loads, and the buttons are grey. Wait, or select <strong>Refresh</strong>. To check where a computer is, open <strong>Result policy</strong>, choose <strong>A device</strong>, and read its layers.</li>
+<li>In <strong>Add devices…</strong> a computer that is already in the group is ticked and marked "already in this group". The column <strong>Devices</strong> of the list shows a dash while it loads, and the buttons are grey. Wait, or select <strong>Refresh</strong>. To check where a computer is, open <strong>Effective settings</strong>, choose <strong>A device</strong>, and read its layers.</li>
 </ul>
 <h3 id="delete-a-group">Delete a group<a class="headerlink" href="#delete-a-group" title="Permanent link">&para;</a></h3>
 <p>Select <strong>Delete</strong> and type the group name. If the group still has computers, tick <strong>Reassign members to parent group (force delete)</strong>. You cannot undo it.</p>
 <h3 id="how-the-settings-of-groups-are-used">How the settings of groups are used<a class="headerlink" href="#how-the-settings-of-groups-are-used" title="Permanent link">&para;</a></h3>
-<p>Read this before you rely on groups. It is about <strong>settings</strong> (the Config tab). Policies combine in their own way: see <a href="policies.html#how-the-policies-of-a-computer-combine">How the policies of a computer combine</a>.</p>
+<p>Read this before you rely on groups. It is about <strong>settings</strong> (<strong>Agent config</strong>). Policies combine in their own way: see <a href="policies.html#how-the-policies-of-a-computer-combine">How the policies of a computer combine</a>.</p>
 <p>From the weakest to the strongest, a computer gets:</p>
 <ol>
 <li><strong>The workspace's settings.</strong></li>
@@ -2176,7 +2180,7 @@
 <li><strong>Its own device override.</strong></li>
 </ol>
 <p>Then the published <a href="policies.html">policies</a> overwrite a few values. See <a href="settings.html#where-settings-and-policies-overlap">Where Settings and Policies overlap</a>.</p>
-<p>A single value comes from the nearest layer that sets it: an override beats a group, and a group beats the workspace. A layer may <strong>weaken</strong> a value from a layer below it. For example, an override can switch <code>firewall.enabled</code> off. Nothing is locked. <strong>Result policy</strong> marks such a value "weaker", and the admin log names who saved it.</p>
+<p>A single value comes from the nearest layer that sets it: an override beats a group, and a group beats the workspace. A layer may <strong>weaken</strong> a value from a layer below it. For example, an override can switch <code>firewall.enabled</code> off. Nothing is locked. <strong>Effective settings</strong> marks such a value "weaker", and the admin log names who saved it.</p>
 <p><strong>Priority.</strong> Priority orders the groups a computer is in <strong>directly</strong>. A group with a higher number is applied later and wins where two groups set the same value. A parent group is not compared by priority: it is laid directly under the group that inherits from it. Groups with the same priority, or none, are ordered by name, and the last name in the alphabet wins. The name does not raise a priority. It only makes the order the same on every calculation. The console warns about groups with equal priorities.</p>
 <p><strong>Inherit from parent group.</strong> Each group decides for itself. In the chain Company &gt; Department &gt; Team, the box on Team adds Department. Company is added only if the box is on Department too. The depth is not limited, and the console warns beyond 3. A group that is both a direct group and a parent of a computer is applied once, at its strongest place.</p>
 <p><strong>An example.</strong> Three groups, all in Field by field. One computer is directly in Engineering and in Pilot.</p>
@@ -2215,15 +2219,17 @@
 </tbody>
 </table>
 <p><img alt="The list of groups: Company with no priority, and Pilot under it with priority 20, which merges field by field and inherits its parent." src="../../assets/screenshots/fleet-groups-list.png" /></p>
-<p><strong>Result policy</strong> for this computer lists the layers, lowest first. Engineering comes first, then Company (as the parent of Pilot, directly under it), then Pilot.</p>
-<p><img alt="Result policy for a device: the layers Workspace config, Group Engineering (priority 10), Parent group Company inherited by Pilot, and Group Pilot (priority 20)." src="../../assets/screenshots/fleet-result-policy-device.png" /></p>
+<p><strong>Effective settings</strong> for this computer lists the layers, lowest first. Engineering comes first, then Company (as the parent of Pilot, directly under it), then Pilot.</p>
+<p><img alt="Effective settings for a device that is in Backend and in Sales EMEA: the layers Organisation default, Parent group Company, Parent group Engineering, Group Backend (priority 20), Parent group Sales, Group Sales EMEA (priority 20) and Device override, and a yellow line that Backend and Sales EMEA share priority 20." src="../../assets/screenshots/fleet-result-policy-device.png" /></p>
+<p><em>The picture shows another test computer, in the groups Backend and Sales EMEA. Both have priority 20, so the page adds a line that they are ordered by name and the last one wins. The layers for the computer in the example have the same form.</em></p>
 <p>The values come out like this:</p>
 <ul>
 <li><code>ocrLanguage</code> is <code>greek</code>, from Pilot. It has the highest priority. With the priorities swapped, Engineering would win and the value would be <code>latin</code>.</li>
 <li><code>extraTargetDomains</code> holds both domains. Company set the list, and Pilot added to it. A list that no layer below sets cannot be added to: the console warns "has nothing to add to or remove from", and the add is not applied.</li>
 <li>Everything else, such as the protection mode, comes from the workspace.</li>
 </ul>
-<p><img alt="The Firewall block of Result policy: extraTargetDomains with two domains and where each one comes from, ocrLanguage greek from Group Pilot, and the mode from Workspace config." src="../../assets/screenshots/fleet-result-policy-firewall.png" /></p>
+<p><img alt="The Firewall block of Effective settings for the computer in Sales EMEA: extraTargetDomains with two domains and where each one comes from (the parent group Sales and Sales EMEA), ocrLanguage latin from Group Sales EMEA, and mode, learningMode and ocrMode from Organisation default." src="../../assets/screenshots/fleet-result-policy-firewall.png" /></p>
+<p><em>The picture shows the same kind of result for the second test computer: a group adds a domain to the list that its parent set, and the page names the source of each domain.</em></p>
 <p>The computer's own override would win over all of these.</p>
 <h4 id="merge-modes">Merge modes<a class="headerlink" href="#merge-modes" title="Permanent link">&para;</a></h4>
 <p>Every group and every device override has a <strong>Merge</strong> mode.</p>
@@ -2245,7 +2251,7 @@
 </tr>
 </tbody>
 </table>
-<p>New groups and overrides start in <strong>Field by field</strong>. Groups and overrides made before this change stay in <strong>Whole block</strong>, so their computers get what they got before. They carry a <strong>Whole block</strong> mark, and the editor has <strong>Switch to field by field</strong>, with a confirmation. Look at <strong>Result policy</strong> first: the result for computers can change.</p>
+<p>New groups and overrides start in <strong>Field by field</strong>. Groups and overrides made before this change stay in <strong>Whole block</strong>, so their computers get what they got before. They carry a <strong>Whole block</strong> mark, and the editor has <strong>Switch to field by field</strong>, with a confirmation. Look at <strong>Effective settings</strong> first: the result for computers can change.</p>
 <h4 id="lists">Lists<a class="headerlink" href="#lists" title="Permanent link">&para;</a></h4>
 <p>For a list field (<code>firewall.bypassDomains</code>, <code>neverRedact</code>, <code>extraTargetDomains</code>, <code>dlp.enabledTypes</code>, <code>secrets.classes</code>, <code>recognizers.countries</code>), a group or an override chooses <strong>is added to the inherited list</strong>, <strong>is removed from the inherited list</strong> or <strong>replaces the inherited list</strong>. This works in both merge modes. If no layer below sets the list, add and remove have nothing to work on and the computer keeps its built-in list. <code>bypassDomains</code> and <code>neverRedact</code> are the exception: their base is an empty list, and the console offers only <strong>replaces</strong> there.</p>
 <h4 id="not-configured">Not configured<a class="headerlink" href="#not-configured" title="Permanent link">&para;</a></h4>

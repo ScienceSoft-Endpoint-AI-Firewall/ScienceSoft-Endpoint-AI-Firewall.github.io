@@ -1833,7 +1833,7 @@
 </tr>
 <tr>
 <td><strong>The device enrolment key</strong></td>
-<td>Shown by server setup in <code>credentials.txt</code>. You can also make a new one in the admin portal: open <em>Tenants</em>, select your workspace, open the <em>Tokens</em> tab and choose <em>Mint token</em>. The portal shows a new key only once, so copy it at once. Later it shows only a short hash.</td>
+<td>Shown by server setup in <code>credentials.txt</code>. You can also make a new one in the admin portal: open <em>Fleet</em> &gt; <em>Devices</em>, select your workspace, open the <em>Enrollment tokens</em> tab and choose <em>Mint token</em>. The portal shows a new key only once, so copy it at once. Later it shows only a short hash.</td>
 </tr>
 <tr>
 <td><strong>A way to deploy software</strong></td>
@@ -1875,7 +1875,7 @@
 <li><strong>Anyone who has the key can join a computer to your workspace.</strong> Keep it in a password manager or a secret store. Do not put it in a ticket, a chat, or a script on a shared drive that everyone can read.</li>
 <li>Pass it to the installer when you deploy. After the pilot, consider replacing the key (see below).</li>
 <li>If the key is wrong, the computer does not appear in the portal. It keeps working on its own, with the local default settings. Nothing is blocked, but the policy does not reach it.</li>
-<li><strong>To replace the key,</strong> make a new one in <em>Tenants</em>, your workspace, <em>Tokens</em>, update your deployment, and then revoke the old key. More than one key can be active at once, so there is no gap.</li>
+<li><strong>To replace the key,</strong> make a new one in <em>Fleet</em> &gt; <em>Devices</em> &gt; <em>Enrollment tokens</em>, update your deployment, and then revoke the old key. More than one key can be active at once, so there is no gap.</li>
 <li><strong>A revoked or expired key stops only new joins.</strong> Computers that already joined keep working and keep their own credential. A computer that is reinstalled or enrolled again needs a key that is still active. A computer that tries a revoked key appears under <em>Join failures</em> in the portal.</li>
 <li>Installers or scripts that you already built with the old key no longer join computers. Update your deployment. The address and the key are read only when the agent is installed, so reinstall a computer to change them.</li>
 <li>To stop one computer, revoke that device in the portal. Revoking a key does not remove any computer.</li>

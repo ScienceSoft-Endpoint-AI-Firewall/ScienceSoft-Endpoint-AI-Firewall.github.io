@@ -2057,7 +2057,7 @@
 
 <h1 id="policies">Policies<a class="headerlink" href="#policies" title="Permanent link">&para;</a></h1>
 <p>A <strong>policy</strong> tells the agents what to do for each AI service: whether it is allowed, what happens to personal data in text and in files, which uploads are allowed, what happens to each kind of document, which words are always replaced, and which MCP servers and skills the coding agents may use. You set one policy for the whole organisation and, if you need to, more for groups of computers.</p>
-<p>Open <strong>Policies</strong> in the left menu.</p>
+<p>Open <strong>Protect</strong> &gt; <strong>Policies</strong> in the left menu. The page has three tabs: <strong>Organisation &amp; groups</strong>, <strong>Policy history</strong> and <strong>Destinations</strong>.</p>
 <div class="admonition note">
 <p class="admonition-title">Some words on the screens may still change before release</p>
 <p>The wording of the <strong>Policies</strong> screens is not final. Check each name on your own server.</p>
@@ -2109,7 +2109,7 @@
 <p><img alt="The Policies page after the second publish: the card Published v2 with 0 of 1 devices running it, and the list of 2 policies, the organisation default and Pilot policy, with the columns Applies to, Except, Enabled and Running v2." src="../../assets/screenshots/fleet-policy-list-published.png" /></p>
 <p><em>Right after a publish no computer has reported the new version yet, so the count reads 0 of 1. It rises as computers check in.</em></p>
 <p>The buttons <strong>New policy</strong> and <strong>Test policy</strong> are above the list. A line under the name of a policy says which controls it sets, for example "Sets 2 controls: ChatGPT access, Claude (web) text mode".</p>
-<p>A computer counts as running a version only when its status report says so. A computer on an older app that does not report a policy version is counted separately: "report no policy version (an older app, or no heartbeat yet)". <strong>See devices</strong> opens <strong>Settings</strong> &gt; <strong>Devices</strong>.</p>
+<p>A computer counts as running a version only when its status report says so. A computer on an older app that does not report a policy version is counted separately: "report no policy version (an older app, or no heartbeat yet)". <strong>See devices</strong> opens <strong>Fleet</strong> &gt; <strong>Devices</strong> &gt; <strong>List</strong>.</p>
 <h2 id="edit-a-policy">Edit a policy<a class="headerlink" href="#edit-a-policy" title="Permanent link">&para;</a></h2>
 <p>Select a policy to edit it.</p>
 <p><img alt="The top of the organisation default: the card Start from a policy preset, and the card Data types with the data types Personal, Financial, Health and Credentials and the lists Added and Removed." src="../../assets/screenshots/fleet-policy-default.png" /></p>
@@ -2333,7 +2333,7 @@
 </ul>
 </div>
 <ul>
-<li>It governs Claude Code and Codex only. Cursor, VS Code, Windsurf and Claude Desktop are listed in <strong>Dev Tools</strong> but not governed here.<ul>
+<li>It governs Claude Code and Codex only. Cursor, VS Code, Windsurf and Claude Desktop are listed in <strong>Monitor</strong> &gt; <strong>Dev Tools</strong> but not governed here.<ul>
 <li>The managed settings are written only on computers where the product's system service is installed. Without it the app can only report, and remove servers from the person's own settings, which the person can undo.</li>
 <li>Codex has no managed block list. Allowed skills are "Not checked on Codex devices yet". Claude Code has no managed list of allowed skills.</li>
 <li>A blocked list is the union of all groups' lists. A group never lifts a block.</li>
@@ -2413,7 +2413,7 @@
 </tbody>
 </table>
 <p><strong>A group policy overrides the organisation default even when it is looser.</strong> Only groups the computer is in <strong>directly</strong> count. A computer in no group gets the organisation default. A policy cannot extend another policy: inheritance between policies is not available.</p>
-<p>A published policy also <strong>overwrites</strong> a few values of the computer's <a href="settings.html#where-settings-and-policies-overlap">settings</a>: the mode, the data types and the advanced rules. Set those in a policy, not on the Config tab.</p>
+<p>A published policy also <strong>overwrites</strong> a few values of the computer's <a href="settings.html#where-settings-and-policies-overlap">settings</a>: the mode, the data types and the advanced rules. Set those in a policy, not on <strong>Agent config</strong>.</p>
 <h2 id="test-publish-and-roll-out">Test, publish and roll out<a class="headerlink" href="#test-publish-and-roll-out" title="Permanent link">&para;</a></h2>
 <h3 id="the-tester">The tester<a class="headerlink" href="#the-tester" title="Permanent link">&para;</a></h3>
 <p>Select <strong>Tester</strong> to see what a computer gets and why. It runs in your browser and makes no call to the server.</p>
@@ -2424,7 +2424,7 @@
 <p>For Claude (web) the same group gets a different result: <strong>Text mode</strong> is Replace, decided by the group policy, and <strong>File mode</strong> is Replace from the organisation default.</p>
 <p><img alt="The Policy tester for the service Claude (web): Text mode is Replace, decided by Pilot policy, which overrides the Record only of the organisation default, and File mode is Replace, decided by Organisation default." src="../../assets/screenshots/fleet-policy-tester-claude.png" /></p>
 <h3 id="publish">Publish<a class="headerlink" href="#publish" title="Permanent link">&para;</a></h3>
-<p>A bar at the bottom shows "N unpublished changes". <strong>Publishing creates the next version.</strong> Computers get it at their next check. The server keeps every version. You can <strong>view</strong> them on the tab <strong>Config history</strong>, scope <strong>Policies</strong>, but you cannot roll back to one: change the policy and publish again. The admin log names the version and the policies in it.</p>
+<p>A bar at the bottom shows "N unpublished changes". <strong>Publishing creates the next version.</strong> Computers get it at their next check. The server keeps the versions for the workspace's <strong>Config and policy history</strong> period (see <a href="settings.html#config-history">Config history</a>); the version in force is always kept. You can <strong>view</strong> them on the tab <strong>Policy history</strong>, or on <strong>Agent config</strong> &gt; <strong>Config history</strong> with the scope <strong>Policies</strong>, but you cannot roll back to one: change the policy and publish again. The admin log names the version and the policies in it.</p>
 <p><img alt="The list of policies before a publish: the card Published v1, the list of 2 policies with Pilot policy listed as setting 2 controls, and the bar 1 unpublished change, Based on v1, Publishing creates v2, with the buttons Discard and Publish." src="../../assets/screenshots/fleet-policy-publish-ready.png" /></p>
 <p>If you open the policy list with an old copy, publishing is refused with "Refresh to load v&lt;N&gt;, then make your change again." Only an <code>admin</code> or <code>super-admin</code> can publish.</p>
 <h3 id="roll-out">Roll out<a class="headerlink" href="#roll-out" title="Permanent link">&para;</a></h3>

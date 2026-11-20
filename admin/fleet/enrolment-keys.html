@@ -1812,11 +1812,11 @@
 
 
 <h1 id="enrolment-keys">Enrolment keys<a class="headerlink" href="#enrolment-keys" title="Permanent link">&para;</a></h1>
-<p>An enrolment key is the secret that lets a computer join a workspace. You give it to the installer, and the computer swaps it for its own credential. Setup makes the first key. You make more on the <strong>Tokens</strong> tab of the workspace.</p>
+<p>An enrolment key is the secret that lets a computer join a workspace. You give it to the installer, and the computer swaps it for its own credential. Setup makes the first key. You make more on the <strong>Enrollment tokens</strong> tab of <strong>Fleet</strong> &gt; <strong>Devices</strong>.</p>
 <h2 id="make-a-key">Make a key<a class="headerlink" href="#make-a-key" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Open <strong>Settings</strong> &gt; <strong>Tenants</strong> and pick the workspace.</li>
-<li>Open the <strong>Tokens</strong> tab.</li>
+<li>Open <strong>Fleet</strong> &gt; <strong>Devices</strong> and pick the workspace in <strong>Tenant</strong>.</li>
+<li>Open the <strong>Enrollment tokens</strong> tab.</li>
 <li>Choose how long the key lives in <strong>Expiry</strong>: <strong>7 days</strong> (the default), <strong>30 days</strong>, <strong>90 days</strong> or <strong>No expiry</strong>.</li>
 <li>Select <strong>Mint token</strong>.</li>
 </ol>
@@ -1849,9 +1849,9 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="The Tokens tab of a workspace: the note that enrolment tokens are shown once, the Expiry list set to 7 days, the Mint token button, and a table with the hash, status, creation time and expiry of each key, with a Revoke button." src="../../assets/screenshots/fleet-tokens.png" /></p>
+<p><img alt="The Enrollment tokens tab of Fleet &gt; Devices: the note that enrolment tokens are shown once, the Expiry list set to 7 days, the Mint token button, and a table with the hash, status, creation time and expiry of each key, with a Revoke button." src="../../assets/screenshots/fleet-tokens.png" /></p>
 <p><em>The picture shows a test workspace. Names, addresses and IDs are examples.</em></p>
-<p><strong>Overview</strong> shows the counters "Active tokens" and "All tokens".</p>
+<p><strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>Overview</strong> shows the counters "Active tokens" and "All tokens".</p>
 <h2 id="one-key-joins-many-computers">One key joins many computers<a class="headerlink" href="#one-key-joins-many-computers" title="Permanent link">&para;</a></h2>
 <p>A key can be used by <strong>any number of computers</strong> until it expires or you revoke it. It is not single-use, and the portal does not count how often it was used. The wizard text that says a key is used "once" is not correct.</p>
 <ul>
@@ -1881,7 +1881,7 @@
 </ol>
 <p>If the key from one source is refused, the agent tries the next. It needs both the server address and the key. With only one of them, it works on its own, as <strong>Local only</strong>.</p>
 <h2 id="computers-that-could-not-join">Computers that could not join<a class="headerlink" href="#computers-that-could-not-join" title="Permanent link">&para;</a></h2>
-<p><strong>Join failures</strong> lists computers the server turned away, with the reason. Only a <code>super-admin</code> can open it, because the rows belong to no workspace. The page header shows a fixed label <strong>All tenants</strong> for a <code>super-admin</code>, not a list to choose from. For anyone else it shows an error with "HTTP 403".</p>
+<p><strong>Monitor</strong> &gt; <strong>Alerts</strong> &gt; <strong>Join failures</strong> lists computers the server turned away, with the reason. Only a <code>super-admin</code> can open it, because the rows belong to no workspace. The page header shows a fixed label <strong>All tenants</strong> for a <code>super-admin</code>, not a list to choose from. For anyone else it shows an error with "HTTP 403".</p>
 <p><img alt="The Join failures page when no computer has been turned away: the message No failed enrolments, all devices connected." src="../../assets/screenshots/fleet-join-failures.png" /></p>
 <p><em>The page is empty when no computer has been refused. A refused computer appears as a row with the reason.</em></p>
 <table>
@@ -1957,7 +1957,7 @@
 </tbody>
 </table>
 <p>The page keeps at most 200 rows, one for each host name and reason. The rows live in the server's memory only, so <strong>restarting the server empties the page</strong>. The key is never stored on it. For each of the licence and trial reasons the computer keeps protecting its user on its own.</p>
-<p>The hint on this page that says "Send them a fresh token from Tenants → enrolment" means the <strong>Tokens</strong> tab.</p>
+<p>The hint on this page that says "Send them a fresh token from Tenants → enrolment" means the <strong>Enrollment tokens</strong> tab of <strong>Fleet</strong> &gt; <strong>Devices</strong>.</p>
 
 
 
