@@ -1388,6 +1388,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#which-value-a-computer-gets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which value a computer gets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#settings-for-one-computer" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1446,6 +1457,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Where Settings and Policies overlap">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-a-computer-in-two-groups-with-policies-published" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: a computer in two groups, with policies published
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -1478,6 +1506,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="What a computer does before it reaches the server">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#built-in-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Built-in values
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -1819,6 +1864,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#which-value-a-computer-gets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which value a computer gets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#settings-for-one-computer" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1877,6 +1933,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Where Settings and Policies overlap">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-a-computer-in-two-groups-with-policies-published" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: a computer in two groups, with policies published
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -1909,6 +1982,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="What a computer does before it reaches the server">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#built-in-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Built-in values
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -2001,7 +2091,7 @@
 <p class="admonition-title">Block stops the whole request</p>
 <p>In Block, a prompt or file upload with any detection is refused as a whole, and nothing else in it is replaced. The one exception is the organisation's keywords, which are replaced. The employee sees "Request blocked — PII detected" or "File upload blocked — PII detected".</p>
 </div>
-<p>A new workspace starts in <strong>Record only</strong>. In the settings the three modes are called <code>monitor</code>, <code>mask</code> and <code>protect</code>.</p>
+<p>A new workspace starts in <strong>Record only</strong>. In the settings the three modes are called <code>monitor</code>, <code>mask</code> and <code>protect</code>. Where a policy table shows a mode, <strong>Replace</strong> reads <code>mask</code>.</p>
 <h2 id="agent-config">Agent config<a class="headerlink" href="#agent-config" title="Permanent link">&para;</a></h2>
 <p>Open <strong>Protect</strong> &gt; <strong>Agent config</strong> and pick the workspace in <strong>Tenant</strong>. The page has two tabs: <strong>Configs</strong> (it opens first) and <strong>Config history</strong>. A note says "Changes stage locally until you publish."</p>
 <p><img alt="The top of Protect &gt; Agent config: the tabs Configs and Config history, the scope Tenant wide, the list of sections and the first card." src="../../assets/screenshots/fleet-config-tab.png" /></p>
@@ -2023,7 +2113,58 @@
 <p>For a group or a device override, the server refuses only the newer kinds of mistake: a priority, an inheritance, a merge mode or a list operation that is not valid. Any other value is checked by the same rules as the workspace, but a problem is only a <strong>warning</strong>. The save goes through, and the console says "The server's checks question these values (devices may not apply them)". Read the warnings: a computer may not apply such a value.</p>
 <p><img alt="The New group window after a save with a warning: the group adds a domain to extraTargetDomains, and the yellow notice says that no layer under it sets this list, so the add is not applied and the whole list must be set instead." src="../../assets/screenshots/fleet-group-warning.png" /></p>
 <p><em>The warning in the picture: an </em><em>add</em><em> to a list that no layer below sets has nothing to work on. Set the whole list in the first group, and let the groups above it add to it.</em></p>
-<p>A few sections must have the <strong>object</strong> form. For example, write <code>requestTimeout</code> as <code>{"requestTimeoutMs": 60000}</code>, not as <code>60000</code>; <code>customDlpPatterns</code> as <code>{"patterns": [...]}</code>; <code>userRiskProfiling</code> and <code>evalCapture</code> as <code>{"enabled": ...}</code>. For the workspace the server refuses the bare value. For a group or an override it only warns, and the computer may not apply it. A key the server does not know is stored and ignored by the agent, so a typo is not an error. The server sends a computer only the sections that computer says it supports.</p>
+<p>A few sections must have the <strong>object</strong> form. For example, write <code>requestTimeout</code> as <code>{"requestTimeoutMs": 60000}</code>, not as <code>60000</code>; <code>customDlpPatterns</code> as <code>{"patterns": [...]}</code>; <code>userRiskProfiling</code> and <code>evalCapture</code> as <code>{"enabled": ...}</code>. For the workspace the server refuses the bare value. For a group or an override it only warns, and the computer may not apply it. A key the server does not know is stored and ignored by the agent, so a typo is not an error. The one exception is the <code>capture</code> section: on the SS app an unknown key in it makes the app reject the whole section, and the computer does not confirm the config. The server sends a computer only the sections that computer says it supports.</p>
+<h3 id="which-value-a-computer-gets">Which value a computer gets<a class="headerlink" href="#which-value-a-computer-gets" title="Permanent link">&para;</a></h3>
+<p>For one computer the settings are laid one over another, from the weakest:</p>
+<ol>
+<li>The workspace config (<strong>Tenant wide</strong>).</li>
+<li>The groups the computer is directly in, in order of <strong>Priority</strong>: a higher number is stronger. Before each group come its parents, if the group has <strong>Inherit from parent group</strong> on.</li>
+<li>The device override.</li>
+<li>The published policies. They overwrite <a href="#where-settings-and-policies-overlap">four values only</a>.</li>
+</ol>
+<p>A single value comes from the strongest layer that sets it. A list can be added to, taken from or replaced. In <strong>Field by field</strong> a field that a layer leaves <strong>Not configured</strong> comes from the layer below. In <strong>Whole block</strong> a block that a layer sets replaces the inherited block entirely. More, with examples: <a href="devices-and-groups.html#how-the-settings-of-groups-are-used">How the settings of groups are used</a>.</p>
+<p>For example, the protection mode:</p>
+<table>
+<thead>
+<tr>
+<th>Workspace</th>
+<th>Group</th>
+<th>Override</th>
+<th>Policy</th>
+<th>The computer gets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Replace</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Replace</td>
+</tr>
+<tr>
+<td>Replace</td>
+<td>Block</td>
+<td>—</td>
+<td>—</td>
+<td>Block, from the group</td>
+</tr>
+<tr>
+<td>Replace</td>
+<td>Block</td>
+<td>Record only</td>
+<td>—</td>
+<td>Record only, from the override</td>
+</tr>
+<tr>
+<td>Replace</td>
+<td>Block</td>
+<td>Record only</td>
+<td>Mode Block</td>
+<td>Block, from the policy</td>
+</tr>
+</tbody>
+</table>
 <h3 id="settings-for-one-computer">Settings for one computer<a class="headerlink" href="#settings-for-one-computer" title="Permanent link">&para;</a></h3>
 <p>A device override changes settings for one computer without touching the rest.</p>
 <ol>
@@ -2050,6 +2191,42 @@
 <p><strong>Fleet</strong> &gt; <strong>Effective settings</strong> shows what a computer actually gets, and where each value comes from. Pick the workspace in <strong>Tenant</strong>, and in <strong>Show the result for</strong> choose <strong>The whole workspace</strong>, <strong>A group</strong> or <strong>A device</strong>. The tabs <strong>All</strong>, <strong>Policy</strong> and <strong>Config</strong> narrow the list, and <strong>Only values that differ from the organisation default</strong> hides the rest. The link <strong>History of these changes →</strong> opens the change history. For a group, the result is worked out as for a computer that is only in that group and has no override. The same result for one computer is on its device page, on the <strong>Config</strong> tab.</p>
 <p><img alt="The Effective settings page for the whole workspace: the list Show the result for, the link History of these changes, the block Layers, lowest first with Organisation default, the filters All, Policy and Config, and the tables Setting, Value and From." src="../../assets/screenshots/fleet-result-policy.png" /></p>
 <p>The block <strong>Layers, lowest first</strong> lists the layers in order. For a computer, a green line under the filters says which config and policy version the computer reports, for example "The device reports Applied cfg v1 and no policy version … it runs what is calculated here". If groups share a priority, a yellow line says they are ordered by name and the last one wins. The tables <strong>Setting | Value | From</strong> (for policies <strong>Control | Value | Decided by</strong>) name the source of each value: <strong>Organisation default</strong>, <strong>Group X (priority N)</strong>, <strong>Parent group X, inherited by Y</strong>, <strong>Device override</strong> or <strong>Published policies</strong>. A value that a layer weakened is marked "weaker". A value that a published policy overwrote reads "Overwritten by policy …; the config says …".</p>
+<p>The first policy table, for example <strong>Policy v3 · Organisation default</strong>, lists the controls that the policy decides. Each later table is one more policy that decides at least one value for this computer.</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default.access</code></td>
+<td>Whether services are allowed, for a service whose own row sets nothing</td>
+</tr>
+<tr>
+<td><code>default.warnFallback</code></td>
+<td>What a computer does where a policy says <strong>Warn</strong> and no one can be asked. The editor calls it <strong>If no one can be asked</strong>. It is <code>block</code> unless you set <strong>Allow</strong></td>
+</tr>
+<tr>
+<td><code>default.mode</code>, <code>default.textMode</code>, <code>default.fileMode</code></td>
+<td>The protection mode, for text and for files. Replace reads <code>mask</code></td>
+</tr>
+<tr>
+<td><code>default.uploads.images</code>, <code>.documents</code>, <code>.otherFiles</code></td>
+<td>Whether a kind of file may be uploaded</td>
+</tr>
+<tr>
+<td><code>default.dataTypes</code></td>
+<td>The types of data to look for</td>
+</tr>
+<tr>
+<td><code>perplexity.access</code>, <code>chatgpt.access</code>, …</td>
+<td>A control of one service, shown in the table of the policy that sets it</td>
+</tr>
+</tbody>
+</table>
+<p>A policy that decides nothing for this computer gets no table. When two policies in different groups set the same control, only the one that won is listed, with the strictest value. See <a href="policies.html#how-the-policies-of-a-computer-combine">How the policies of a computer combine</a>.</p>
 <h3 id="when-a-change-reaches-a-computer">When a change reaches a computer<a class="headerlink" href="#when-a-change-reaches-a-computer" title="Permanent link">&para;</a></h3>
 <p>A change to an override, a group or a policy wakes the computers that are waiting for it at once. An app that is connected for pushes picks it up within seconds. An app without that connection, or behind a system proxy service, checks about every 30 seconds, and other agents about every 60 seconds. The times come from reading the product's code, not from a measurement. The server can send a config again at the same version if the result for a computer changed.</p>
 <h3 id="where-settings-and-policies-overlap">Where Settings and Policies overlap<a class="headerlink" href="#where-settings-and-policies-overlap" title="Permanent link">&para;</a></h3>
@@ -2093,6 +2270,45 @@
 <p><img alt="The Firewall block of Effective settings after publishing: enabled true from Device override, extraTargetDomains with two domains from Group Pilot, learningMode false from Organisation default, mode monitor from Organisation default with the note Overwritten by policy Organisation default, ocrLanguage greek from Group Pilot, ocrMode monitor." src="../../assets/screenshots/fleet-result-policy-overwritten.png" /></p>
 <p>On the <strong>Config</strong> tab of the device page the same layers are shown under <strong>Result policy</strong>, with the values the policies decide, such as <code>chatgpt.access</code> and <code>claude-web.textMode</code>, and the line "Published policies (v2) are layered last". The link <strong>Open in Effective settings →</strong> opens the same result on <strong>Fleet</strong> &gt; <strong>Effective settings</strong>.</p>
 <p><img alt="The Config tab of a device: the rows chatgpt.access block and claude-web.textMode mask, both from Pilot policy, the line This device most recently applied config version v2, and the button Open tenant config editor." src="../../assets/screenshots/fleet-device-config-policies.png" /></p>
+<h4 id="example-a-computer-in-two-groups-with-policies-published">Example: a computer in two groups, with policies published<a class="headerlink" href="#example-a-computer-in-two-groups-with-policies-published" title="Permanent link">&para;</a></h4>
+<p>A test computer is directly in two groups, Backend and Sales EMEA, both with priority 20. Sales EMEA inherits its parent Sales. A policy for Backend blocks Perplexity, and the organisation default is published. Effective settings for this computer, after the third publish, reads like this:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Result</th>
+<th>Where it comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dlp.enabledTypes</code></td>
+<td>The 17 types of the organisation default</td>
+<td>"Overwritten by policy Organisation default; the config says …" and the shorter list of the workspace config</td>
+</tr>
+<tr>
+<td><code>firewall.mode</code></td>
+<td><code>mask</code></td>
+<td>"Overwritten by policy Organisation default; the config says mask". The two values are equal, and the note is still shown</td>
+</tr>
+<tr>
+<td><code>policy.rules</code></td>
+<td>One rule: block <code>perplexity.ai</code>, priority 400, reason "Perplexity is not permitted by your organisation's policy"</td>
+<td>Published policies. The config says nothing ("the config says —"). This is the policy of Backend, turned into a rule for the computer</td>
+</tr>
+<tr>
+<td><code>firewall.extraTargetDomains</code></td>
+<td>The domain of Sales and the domain of Sales EMEA</td>
+<td>Group Sales EMEA (priority 20), and its parent group Sales, inherited by Sales EMEA</td>
+</tr>
+<tr>
+<td><code>firewall.ocrLanguage</code></td>
+<td><code>latin</code></td>
+<td>Group Sales EMEA (priority 20). Backend sets another language, but both groups have priority 20, so they are ordered by name and the last one wins</td>
+</tr>
+</tbody>
+</table>
+<p>The yellow line "Groups Backend, Sales EMEA share priority 20: they are ordered by name, and the last one wins" is about the settings of <strong>Agent config</strong>, such as the two last rows. It does not apply to policies, where the strictest value wins. The green line says "The device reports Applied cfg v6 and policy v3".</p>
 <p>Some pairs look alike but are <strong>not</strong> linked. Both values reach the agent and work on their own.</p>
 <table>
 <thead>
@@ -2127,7 +2343,7 @@
 </table>
 <p>Apps older than the policy version of the product get a smaller result: the mode, the data types, the rules and the block of a service by whole host. They do not get modes per service, upload controls, keywords or the controls of coding agents.</p>
 <h3 id="config-history">Config history<a class="headerlink" href="#config-history" title="Permanent link">&para;</a></h3>
-<p>The tab <strong>Config history</strong> of <strong>Agent config</strong> shows every version of the config, who made it and when. Choose a <strong>Scope</strong>: <strong>Workspace config</strong>, <strong>Groups</strong>, <strong>Device overrides</strong> or <strong>Policies</strong> (by the name of the policy).</p>
+<p>The tab <strong>Config history</strong> of <strong>Agent config</strong> shows the kept versions of the config, who made it and when. Choose a <strong>Scope</strong>: <strong>Workspace config</strong>, <strong>Groups</strong>, <strong>Device overrides</strong> or <strong>Policies</strong> (by the name of the policy).</p>
 <p><img alt="The Config history tab: a list of versions on the left and, for the selected one, what changed with the old and the new value side by side, and the button Rollback to this version." src="../../assets/screenshots/fleet-config-history.png" /></p>
 <p><img alt="The Config history tab with the list Scope set to the group Company, the versions v1 to v3 on the left and, for v3, the changed block before and after." src="../../assets/screenshots/fleet-config-history-scope.png" /></p>
 <p>Select a version to compare it with the one before. <strong>Download CSV</strong> and <strong>Download JSON</strong> export the list. <strong>Rollback to this version</strong> makes a <strong>new</strong> version that is identical to the old one, and you can add a comment that goes into the admin log. </p>
@@ -2157,7 +2373,7 @@
 </tr>
 </tbody>
 </table>
-<p>A version that was replaced is deleted once it has been replaced for longer than the workspace's <strong>Config and policy history</strong> period, which is set on the retention tab of <strong>Administration</strong> &gt; <strong>Organisation</strong>. The version in force is always kept. For a group, an override or a set of policies saved before this feature, the first change records the earlier state as version 1, with the author "not recorded", so you can roll back to it.</p>
+<p>A version that was replaced is deleted once it has been replaced for longer than the workspace's <strong>Config and policy history</strong> period, which is set on <strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>Data &amp; retention</strong>. It is 365 days by default, and it cannot be shorter than 30 days or than the period for protection events. The version in force is always kept. For a group, an override or a set of policies saved before this feature, the first change records the earlier state as version 1, with the author "not recorded", so you can roll back to it.</p>
 <h3 id="what-each-setting-does-on-this-product">What each setting does on this product<a class="headerlink" href="#what-each-setting-does-on-this-product" title="Permanent link">&para;</a></h3>
 <p>The editor shows more sections than the agent uses. These are the ones this product reads.</p>
 <table>
@@ -2238,19 +2454,99 @@
 </tr>
 </tbody>
 </table>
-<p>These sections are for another product and do nothing here: <code>userRiskProfiling</code>, <code>evalCapture</code> and <code>deviceKeyRotation</code>. Do not turn on <code>learningMode</code> or <code>evalCapture</code> expecting a feature: current agents record no prompt because of them. The setting <code>updater.silentInstall</code> also does nothing: every update still asks the person to confirm. Inside <code>firewall</code>, the fields <code>otelEndpoint</code>, <code>port</code>, <code>targetDomains</code> and <code>learningMode</code> are ignored.</p>
+<p>A few settings work in only one of the two apps, the <strong>SS app</strong> and the <strong>generic app</strong>:</p>
+<ul>
+<li><code>firewall.port</code> sets the port of the local proxy in the SS app. The generic app ignores it.</li>
+<li><code>userRiskProfiling</code> decides in the SS app how much of the risk summary the status report carries. <code>deviceKeyRotation</code> turns on rotation of the device key in the SS app, but not where the firewall runs as a system service. The generic app ignores both.</li>
+<li><code>firewall.otelEndpoint</code> and <code>firewall.targetDomains</code> are passed on by the SS app but in effect not acted on, and the generic app ignores them. To add an AI service, use <code>extraTargetDomains</code>.</li>
+</ul>
+<p><code>evalCapture</code> and <code>learningMode</code> do nothing in either app. Do not turn them on expecting a feature: current agents record no prompt because of them. The setting <code>updater.silentInstall</code> also does nothing: every update still asks the person to confirm.</p>
 <p><strong><code>recognizers</code>.</strong> The field <code>countries</code> names the countries whose national identifiers (for example tax and ID numbers) computers look for. If the section is absent, computers look for every country. Only identifier checks are narrowed: names, e-mail addresses, phone numbers, card numbers and bank accounts are always checked. The help text says to "Leave empty to look for every country", but the server refuses an empty list. To look for every country, remove the section.</p>
 <div class="admonition warning">
 <p class="admonition-title">Files that cannot be read are allowed by default</p>
 <p><code>documentInspection.uninspectableAction</code> is <strong>allow</strong> unless you set it, so a file that the agent cannot read is sent on. Set it to <code>block</code> yourself if you want such files to be refused.</p>
 </div>
 <h3 id="what-a-computer-does-before-it-reaches-the-server">What a computer does before it reaches the server<a class="headerlink" href="#what-a-computer-does-before-it-reaches-the-server" title="Permanent link">&para;</a></h3>
-<p>After a restart, before its first check, a computer remembers only the <strong>protection mode</strong> the organisation set last. Everything else the organisation set starts again from the built-in values until the first check: the lists of text never to replace, the types of data, the policy rules, the thresholds and the secrets setting. A pause lapses too, so a paused computer protects again until it checks in. A computer with no server at all uses the built-in values: <strong>Record only</strong> and 20 types of data. A workspace starts with 17. Those two lists differ a little.</p>
+<p>After a restart, before its first check, a computer remembers only the <strong>protection mode</strong> the organisation set last. Everything else the organisation set starts again from the built-in values until the first check: the lists of text never to replace, the types of data, the policy rules, the thresholds and the secrets setting. A pause lapses too, so a paused computer protects again until it checks in. A computer with no server at all uses the built-in values: <strong>Record only</strong> and 20 types of data (19 in the SS app). A new workspace starts from a ready set with 17 types. These lists differ a little.</p>
+<h4 id="built-in-values">Built-in values<a class="headerlink" href="#built-in-values" title="Permanent link">&para;</a></h4>
+<p>A computer uses its own built-in value for every setting the server does not set: before it joins a workspace, before its first check after a restart, and for every setting left <strong>Not configured</strong>. The ones worth knowing:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Built-in value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>firewall.mode</code>, <code>firewall.enabled</code></td>
+<td><strong>Record only</strong>, protection on, no pause</td>
+</tr>
+<tr>
+<td><code>firewall.port</code></td>
+<td>8880 in the SS app, 8881 in the generic app, so both can run on one computer</td>
+</tr>
+<tr>
+<td><code>dlp.enabledTypes</code></td>
+<td>20 types in the generic app, 19 in the SS app. Once policies are published, the policy's data types replace this list</td>
+</tr>
+<tr>
+<td><code>secrets</code></td>
+<td>On, all five kinds. A <code>secrets</code> section published without <code>enabled</code> means off</td>
+</tr>
+<tr>
+<td><code>firewall.ocrMode</code>, <code>ocrLanguage</code></td>
+<td><code>off</code>, <code>english</code></td>
+</tr>
+<tr>
+<td><code>neverRedact</code>, <code>customExclusions</code>, <code>bypassDomains</code>, <code>extraTargetDomains</code></td>
+<td>Empty</td>
+</tr>
+<tr>
+<td><code>documentInspection</code></td>
+<td>One level into files and archives, up to 500 images in a document, and a file that cannot be read is <strong>allowed</strong></td>
+</tr>
+<tr>
+<td><code>requestTimeout</code></td>
+<td>120 seconds. After that a request whose check has not finished is sent on without inspection</td>
+</tr>
+<tr>
+<td><code>traceContent</code></td>
+<td><code>full</code></td>
+</tr>
+<tr>
+<td><code>capture</code></td>
+<td>Counters on, request details off</td>
+</tr>
+<tr>
+<td><code>runtimeLogs</code></td>
+<td>Off</td>
+</tr>
+<tr>
+<td><code>auditIdentity</code></td>
+<td>Records show the device ID, not the person's sign-in name</td>
+</tr>
+<tr>
+<td><code>resilience</code></td>
+<td>With no section, AI traffic goes through unprotected when the proxy stops. A section without a value blocks it</td>
+</tr>
+<tr>
+<td><code>updater.autoUpdateEnabled</code></td>
+<td>On in the generic app. The SS app checks for updates at start and every hour whatever this value is</td>
+</tr>
+<tr>
+<td>Policies (none published)</td>
+<td>Every service allowed, <strong>Record only</strong>, no rules</td>
+</tr>
+</tbody>
+</table>
+<p>A new workspace also sets: <code>mode</code> <code>monitor</code>, <code>ocrMode</code> <code>monitor</code> with <code>english</code>, the 17 types, secrets on, runtime logs on at level <code>info</code>, and automatic updates on.</p>
 <h2 id="policy-rules">Policy rules<a class="headerlink" href="#policy-rules" title="Permanent link">&para;</a></h2>
 <p><strong>Policy rules</strong> are advanced rules for a workspace or a group. Open <strong>Protect</strong> &gt; <strong>Policies</strong>, open the organisation default and select <strong>Open advanced rules</strong> at the bottom of the page.</p>
 <p><img alt="The advanced rules of a workspace with published policies, after four rules were added from a pack and before saving: the line unsaved changes with Revert and Save rules, the notice about published policies with the button Open Policies, the number of rules, the list Rules apply to set to Whole workspace, the buttons Add rule and Add from pack, and the rules with their priority, action, reason and condition, each with Edit and Delete." src="../../assets/screenshots/fleet-policy-rules.png" /></p>
 <p>A rule has an <strong>id</strong>, a <strong>priority</strong> (lower runs first), an <strong>action</strong> (<code>pass</code>, <code>mask</code>, <code>block</code>, <code>reroute</code> or <code>log</code>), a <strong>reason</strong> shown to the person on a block, and <strong>conditions</strong>. The first rule that matches wins. The <strong>Simulator</strong> tests a request against the rules in the browser. <strong>Revert</strong> and <strong>Save rules</strong> appear after a change. <strong>Add from pack</strong> adds the rules of an industry pack (Banking &amp; Financial Services, Healthcare (HIPAA) or Public Sector &amp; Government) to the list. Nothing is saved until you select <strong>Save rules</strong>.</p>
 <p>When the workspace has <a href="policies.html">published policies</a>, the rules on the <strong>Whole workspace</strong> scope are the <strong>organisation default's</strong> advanced rules. The page says "This tenant has published policies (v2). The rules here are the organisation default's advanced rules, and saving publishes them as a new version of the policies", and <strong>Open Policies</strong> goes back to the list. <strong>Save rules</strong> then publishes a new version of the policies, and the page says "Published policies v8 · 3 rules". A policy of a group or a computer that sets its own rules gets those instead. A blocked service or upload is refused before any rule runs. If the page was loaded from an older version, saving is refused: "Nothing was saved: this tenant has published policies (v8), and this page did not load its rules from them. Refresh, then make your change again."</p>
+<p>A policy that blocks a service also reaches the computer as a rule. In Effective settings it is listed under <code>policy.rules</code> with the source "Published policies", for example a rule that blocks one domain, with the reason shown to the person on the block page.</p>
 <p>On <strong>Agent config</strong>, the <code>policy</code> section shows a summary with the button <strong>Open policy builder</strong>, and <strong>Edit as JSON</strong>.</p>
 <table>
 <thead>

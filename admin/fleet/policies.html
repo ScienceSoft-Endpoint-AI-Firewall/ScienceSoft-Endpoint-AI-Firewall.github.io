@@ -1517,6 +1517,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="How the policies of a computer combine">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-a-computer-in-two-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: a computer in two groups
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1558,6 +1575,17 @@
     <span class="md-ellipsis">
       
         Roll out
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#see-what-a-computer-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See what a computer runs
       
     </span>
   </a>
@@ -1964,6 +1992,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="How the policies of a computer combine">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-a-computer-in-two-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: a computer in two groups
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2005,6 +2050,17 @@
     <span class="md-ellipsis">
       
         Roll out
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#see-what-a-computer-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See what a computer runs
       
     </span>
   </a>
@@ -2155,7 +2211,7 @@
 <td>Which MCP servers and skills Claude Code and Codex may use. See <a href="#ai-coding-agents">AI coding agents</a></td>
 </tr>
 <tr>
-<td><strong>Edit advanced rules</strong></td>
+<td><strong>Open advanced rules</strong></td>
 <td>Opens the rules builder. On the organisation default only. See <a href="settings.html#policy-rules">Policy rules</a></td>
 </tr>
 </tbody>
@@ -2221,13 +2277,14 @@
 </tr>
 </tbody>
 </table>
+<p>When nothing sets a control, <strong>Access</strong> is Allow, <strong>If no one can be asked</strong> is Block, the mode is Record only, and uploads are allowed.</p>
 <p>In a group policy a cell that is set shows "this policy" and a green <strong>changed</strong> badge. A cell that is not set says where its value comes from, for example "inherits Record only from Organisation default".</p>
 <p><img alt="The Services table of a group policy: the row ChatGPT has Access set to Block, marked this policy and changed, and the row Claude (web) has Text mode set to Replace. Every other cell reads Inherit and says that it inherits from the organisation default or the product default." src="../../assets/screenshots/fleet-policy-group-services.png" /></p>
 <p>A row that sets neither <strong>Text mode</strong> nor <strong>File mode</strong> uses its <strong>Mode</strong> for both. <strong>Inherit</strong> keeps the value from the row or policy below it, and the cell says where it comes from, for example "inherits Allow from the product default". <strong>Filter services</strong> searches all services, and <strong>Show N more services</strong> shows the rest.</p>
-<p><strong>Warn</strong> is offered for <strong>Access</strong> and for each upload control, not for <strong>Mode</strong>. No app shows the question to the person yet. A computer therefore does what <strong>If no one can be asked</strong> says: it blocks, unless you choose <strong>Allow</strong>. The cell under a Warn says so, for example "No app asks yet: blocked, as If no one can be asked says". <strong>Audit</strong> marks such a row "warned; no prompt shown".</p>
+<p><strong>Warn</strong> is offered for <strong>Access</strong> and for each upload control, not for <strong>Mode</strong>. It means that the app on the computer asks the person first. Where no one can be asked, for example in the local gateway that command-line AI tools use, the computer does what <strong>If no one can be asked</strong> says: it blocks, unless you choose <strong>Allow</strong>. <strong>Audit</strong> marks a row where no question was shown "warned; no prompt shown".</p>
 <div class="admonition warning">
 <p class="admonition-title">Some services cannot be blocked</p>
-<p>A service that shares an address with another service cannot be blocked at that address. The row says "Block not available".</p>
+<p>A service that shares an address with another service cannot be blocked at that address. If every address of the service is shared, for example Google Search (AI Mode), the row says "Block not available". <strong>Microsoft Copilot</strong> (web) is blocked at its Copilot and Bing addresses, but not at the shared Microsoft 365 address.</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Upload blocking is proven for four services only</p>
@@ -2263,7 +2320,7 @@
 </tr>
 <tr>
 <td><strong>Warn</strong></td>
-<td>Would ask the person. No app asks yet, so a computer treats a Warn as a <strong>Block</strong></td>
+<td>Asks the person where the app can ask, and otherwise acts as a <strong>Block</strong></td>
 </tr>
 <tr>
 <td><strong>Block</strong></td>
@@ -2297,6 +2354,7 @@
 <li>A keyword matches as a whole word, in what people type, in tool results and in the text of attached files. It is replaced by a placeholder. The records say that a keyword matched, never which word.</li>
 <li>The words of a group policy start from the organisation default's list. Every group's <strong>Adds</strong> join the list and every group's <strong>Takes out</strong> leave it. A removal by any group beats an add by another.</li>
 <li>A computer that does not report a policy version does not apply the list.</li>
+<li>Keywords are not applied on the local gateway used by command-line AI tools, nor in WebSocket traffic.</li>
 <li>Requests to the Anthropic API do not read a search result's source and title yet. The record says that the attachment was not inspected.</li>
 </ul>
 <h3 id="ai-coding-agents">AI coding agents<a class="headerlink" href="#ai-coding-agents" title="Permanent link">&para;</a></h3>
@@ -2330,16 +2388,12 @@
 <p class="admonition-title">Limits of this card</p>
 <ul>
 <li>On Claude Code you can also list blocked <strong>tools</strong>, with rules such as <code>Bash(curl:*)</code>. A group can add to a blocked list but never lift a block. Only a policy for one computer can remove an entry from a blocked list.</li>
-</ul>
-</div>
-<ul>
-<li>It governs Claude Code and Codex only. Cursor, VS Code, Windsurf and Claude Desktop are listed in <strong>Monitor</strong> &gt; <strong>Dev Tools</strong> but not governed here.<ul>
+<li>It governs Claude Code and Codex only. Cursor, VS Code, Windsurf and Claude Desktop are listed in <strong>Monitor</strong> &gt; <strong>Dev Tools</strong> but not governed here.</li>
 <li>The managed settings are written only on computers where the product's system service is installed. Without it the app can only report, and remove servers from the person's own settings, which the person can undo.</li>
 <li>Codex has no managed block list. Allowed skills are "Not checked on Codex devices yet". Claude Code has no managed list of allowed skills.</li>
 <li>A blocked list is the union of all groups' lists. A group never lifts a block.</li>
 </ul>
-</li>
-</ul>
+</div>
 <h3 id="presets">Presets<a class="headerlink" href="#presets" title="Permanent link">&para;</a></h3>
 <p>The card <strong>Start from a policy preset</strong> fills in a policy in one step. Everything it sets stays editable. Use <strong>General</strong> or an <strong>Industry</strong> preset for the organisation default, and a <strong>Role</strong> preset for a group policy. It is not offered on a policy for one computer or for people.</p>
 <table>
@@ -2364,7 +2418,85 @@
 </tr>
 </tbody>
 </table>
-<p>A preset sets <strong>Text mode</strong>, <strong>File mode</strong> and data types, and it can also set blocked services, upload controls and keywords. For example <strong>Contractors</strong> sets both modes to Block, and <strong>Executives</strong> sets both to Replace.</p>
+<p>A preset sets <strong>Text mode</strong>, <strong>File mode</strong> and the data types it names. <strong>No preset blocks a service, sets upload controls or adds keywords.</strong> A preset adds its data types to the default list and never removes a type.</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Preset</th>
+<th>Text / File</th>
+<th>Data types</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General</td>
+<td>Monitor prompts, mask files</td>
+<td>Record only / Replace</td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td>Industry</td>
+<td>Banking, Legal</td>
+<td>Replace / Replace</td>
+<td>Personal + Financial</td>
+</tr>
+<tr>
+<td>Industry</td>
+<td>Healthcare</td>
+<td>Replace / Replace</td>
+<td>Personal + Health</td>
+</tr>
+<tr>
+<td>Industry</td>
+<td>Public sector</td>
+<td>Replace / Replace</td>
+<td>Personal + trade licence and VAT number</td>
+</tr>
+<tr>
+<td>Role</td>
+<td>Business analysts</td>
+<td>Record only / Replace</td>
+<td>Personal + Financial</td>
+</tr>
+<tr>
+<td>Role</td>
+<td>Sales</td>
+<td>Replace / Replace</td>
+<td>Personal</td>
+</tr>
+<tr>
+<td>Role</td>
+<td>Accountants</td>
+<td>Replace / Replace</td>
+<td>Personal + Financial + VAT number</td>
+</tr>
+<tr>
+<td>Role</td>
+<td>Customer support, Executives</td>
+<td>Replace / Replace</td>
+<td>Personal + Financial</td>
+</tr>
+<tr>
+<td>Role</td>
+<td>HR</td>
+<td>Replace / Replace</td>
+<td>Personal + Health</td>
+</tr>
+<tr>
+<td>Role</td>
+<td>Developers</td>
+<td>Replace / Replace</td>
+<td>unchanged (secret scanning follows the <strong>Secrets</strong> setting)</td>
+</tr>
+<tr>
+<td>Role</td>
+<td>Contractors</td>
+<td>Block / Block</td>
+<td>Personal + Financial + Health</td>
+</tr>
+</tbody>
+</table>
 <p>Choose a preset to see <strong>What applying it changes in this policy</strong>, line by line. Only the values that differ are listed. For example, <strong>Monitor prompts, mask files</strong> on a policy whose text mode is already Record only changes one line: "File mode: Record only → Replace".</p>
 <p><img alt="The card Start from a policy preset with Monitor prompts, mask files chosen: Text mode Record only and File mode Replace, the list What applying it changes in this policy with one line, File mode from Record only to Replace, and the button Apply preset." src="../../assets/screenshots/fleet-policy-preset-diff.png" /></p>
 <p>Select <strong>Apply preset</strong>. The screen then says that the preset is applied to this draft and that you must publish to send it to devices. Nothing is sent until you publish. The cells that the preset set are marked <strong>changed</strong> in the Services table.</p>
@@ -2413,6 +2545,8 @@
 </tbody>
 </table>
 <p><strong>A group policy overrides the organisation default even when it is looser.</strong> Only groups the computer is in <strong>directly</strong> count. A computer in no group gets the organisation default. A policy cannot extend another policy: inheritance between policies is not available.</p>
+<h3 id="example-a-computer-in-two-groups">Example: a computer in two groups<a class="headerlink" href="#example-a-computer-in-two-groups" title="Permanent link">&para;</a></h3>
+<p>A computer is directly in two groups. <strong>Backend policy</strong> sets the <strong>Access</strong> of Perplexity to Block. <strong>Sales EMEA policy</strong> sets the <strong>Access</strong> of Perplexity to Allow. The strictest value wins, so the computer gets Block for Perplexity, and it makes no difference which policy was published first. The block page names the policy that decided. To check a result, use the tester or <a href="#see-what-a-computer-runs">See what a computer runs</a>.</p>
 <p>A published policy also <strong>overwrites</strong> a few values of the computer's <a href="settings.html#where-settings-and-policies-overlap">settings</a>: the mode, the data types and the advanced rules. Set those in a policy, not on <strong>Agent config</strong>.</p>
 <h2 id="test-publish-and-roll-out">Test, publish and roll out<a class="headerlink" href="#test-publish-and-roll-out" title="Permanent link">&para;</a></h2>
 <h3 id="the-tester">The tester<a class="headerlink" href="#the-tester" title="Permanent link">&para;</a></h3>
@@ -2429,6 +2563,12 @@
 <p>If you open the policy list with an old copy, publishing is refused with "Refresh to load v&lt;N&gt;, then make your change again." Only an <code>admin</code> or <code>super-admin</code> can publish.</p>
 <h3 id="roll-out">Roll out<a class="headerlink" href="#roll-out" title="Permanent link">&para;</a></h3>
 <p>The column <strong>Running</strong> and the rollout card count the computers by the version they report. A computer is counted only when it reports back the new version. Lifting a service block, or deleting a rule, reaches computers at their next check.</p>
+<p>Every publish creates the next version, whatever it changes. In the example above the organisation default is <code>v1</code>, Backend policy made <code>v2</code> and Sales EMEA policy made <code>v3</code>.</p>
+<p><strong>The rollout card does not refresh by itself.</strong> Right after a publish it can read "0 of 1 devices running it", with "1 report no policy version" for a computer that has not yet reported, or "1 still report an earlier version" after a later publish. Reload the page after a minute or two. The card then reads "1 of 1" and "1 report v3". If the count stays low after a few minutes, select <strong>See devices</strong> and check that the computer is online.</p>
+<h3 id="see-what-a-computer-runs">See what a computer runs<a class="headerlink" href="#see-what-a-computer-runs" title="Permanent link">&para;</a></h3>
+<p>Open <strong>Fleet</strong> &gt; <strong>Effective settings</strong>, choose <strong>A device</strong> and select the computer. The page shows the policies and the settings that apply to it, and where each value comes from. A green line says which versions the computer reported, for example "The device reports Applied cfg v6 and policy v3, checked in 31s ago — it runs what is calculated here".</p>
+<p>A table under a policy lists what it decides, with the columns <strong>Control</strong>, <strong>Value</strong> and <strong>Decided by</strong>. Under a setting that a published policy replaced, the page says "Overwritten by policy …; the config says …". Policies do not use priority: the strictest value wins.</p>
+<p>Select <strong>Policy</strong> or <strong>Config</strong> to show one kind, or <strong>Only values that differ from the organisation default</strong>.</p>
 <h2 id="what-a-computer-enforces">What a computer enforces<a class="headerlink" href="#what-a-computer-enforces" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2456,7 +2596,7 @@
 </tr>
 <tr>
 <td><strong>Document types</strong></td>
-<td>Applied by computers on an app that supports them. With <strong>Enforce document rules</strong> off they only record. A Warn is carried out as Block</td>
+<td>Applied by computers on an app that supports them. With <strong>Enforce document rules</strong> off they only record. A Warn asks the person where the app can ask, and otherwise acts as a Block</td>
 </tr>
 <tr>
 <td><strong>AI coding agents</strong></td>
@@ -2464,6 +2604,11 @@
 </tr>
 </tbody>
 </table>
+<p>What the person sees on the computer:</p>
+<ul>
+<li><strong>A blocked service</strong> opens the block page, which names the policy that blocked it.</li>
+<li><strong>Replaced data</strong> shows a notification, for example "2 details were replaced" with "Email addresses and card numbers went as placeholders in ChatGPT, and the real values were put back in the answer you read". In the app, <strong>Activity</strong> &gt; <strong>Conversations</strong> marks the request <strong>Replaced</strong>, names what was found, such as email addresses and card numbers, and shows the text as typed and as it left the computer. What was typed stays on that computer.</li>
+</ul>
 <div class="admonition warning">
 <p class="admonition-title">Record only is not completely hands-off</p>
 <p>In <strong>Record only</strong>, the request is sent unchanged apart from <strong>machine secrets</strong> and the organisation's <strong>keywords</strong>, which are still replaced.</p>
@@ -2476,7 +2621,7 @@
 <h2 id="policies-for-people">Policies for people<a class="headerlink" href="#policies-for-people" title="Permanent link">&para;</a></h2>
 <p>A policy can name <strong>people</strong> and <strong>user groups</strong> in <strong>Applies to</strong> and <strong>Except</strong>. The list then reads, for example, "Applies to the people in Interns (4 people), and 2 people named one by one".</p>
 <ul>
-<li>The <strong>console cannot create or change</strong> people or user groups. A policy for people reaches the server only through the API (<code>/api/v2/admin/tenants/&lt;workspace&gt;/policies</code> with the people in <code>appliesTo</code>, and <code>/user-groups</code> for the groups). The console shows such a policy, with its name and how many computers can apply it.</li>
+<li>The <strong>console cannot create or change</strong> people or user groups. A policy for people reaches the server only through the API. The console shows such a policy, with its name and how many computers can apply it.</li>
 <li>A person is the operating-system sign-in name that the computer reports.</li>
 <li>A policy for people can set <strong>Access</strong>, <strong>Mode</strong>, <strong>Text mode</strong>, <strong>File mode</strong>, upload controls, document types and keywords. It cannot set data types, advanced rules or AI coding agents.</li>
 <li>A person's policy applies on any enrolled computer where they sign in, once that computer has reported them. Only computers whose app applies policies for people do this. The <strong>Running</strong> column says "X of Y devices apply policies for people". For each control, the stricter of the person's value and the computer's value wins. If only one sets it, that one wins, even if it is looser.</li>

@@ -2115,9 +2115,57 @@ sudo<span class="w"> </span>aifw<span class="w"> </span>setup<span class="w">   
 <td><strong>Yes</strong></td>
 </tr>
 <tr>
+<td></td>
+<td><code>aifw setup --only &lt;steps&gt;</code></td>
+<td>Runs only the named setup steps, to repair one part</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
 <td>Moving to a newer version</td>
-<td><code>aifw upgrade [--version &lt;v&gt;]</code></td>
+<td><code>aifw upgrade [&lt;version&gt;]</code> or <code>aifw upgrade --version &lt;v&gt;</code></td>
 <td>Moves the server to a newer version. Backs up first, keeps data</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td></td>
+<td><code>aifw upgrade --harden</code></td>
+<td>Also applies the missing sign-in security settings, without asking. For scripted upgrades</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>Sign-in with ADFS</td>
+<td><code>aifw adfs status</code></td>
+<td>Shows whether people sign in with your organisation's ADFS, and with what settings</td>
+<td>No</td>
+</tr>
+<tr>
+<td></td>
+<td><code>aifw adfs enable</code>, <code>set</code>, <code>metadata</code>, <code>mfa</code>, <code>disable</code></td>
+<td>Turns ADFS sign-in on, changes it, or turns it off</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>Your own sign-in service</td>
+<td><code>aifw keycloak status</code>, <code>aifw keycloak check</code></td>
+<td>Shows which sign-in service administrators use, or checks that your organisation's own one is usable</td>
+<td>No</td>
+</tr>
+<tr>
+<td></td>
+<td><code>aifw keycloak use-external</code>, <code>aifw keycloak use-bundled</code></td>
+<td>Switches between your organisation's own sign-in service and the server's own</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>Trusted root certificates</td>
+<td><code>aifw ca list</code></td>
+<td>Shows the root certificates that the server and its sign-in service trust</td>
+<td>No</td>
+</tr>
+<tr>
+<td></td>
+<td><code>aifw ca add &lt;file&gt;</code> / <code>aifw ca remove &lt;name&gt;</code></td>
+<td>Trusts your organisation's root certificate, or stops trusting it</td>
 <td><strong>Yes</strong></td>
 </tr>
 <tr>
@@ -2145,6 +2193,30 @@ sudo<span class="w"> </span>aifw<span class="w"> </span>setup<span class="w">   
 <td><strong>Yes</strong> (adds files only)</td>
 </tr>
 <tr>
+<td>Clean-up</td>
+<td><code>aifw cleanup</code></td>
+<td>Removes old product images and stale build cache. Runs every day by itself</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>Monitoring</td>
+<td><code>aifw monitoring retention</code></td>
+<td>Shows or changes how long metrics and logs are kept</td>
+<td>Only with options</td>
+</tr>
+<tr>
+<td></td>
+<td><code>aifw monitoring data-dir</code></td>
+<td>Shows or changes where metrics and logs are kept, for example on a separate disk</td>
+<td>Only with options</td>
+</tr>
+<tr>
+<td></td>
+<td><code>aifw monitoring logs</code></td>
+<td>Shows or changes whether central logs are on, and from which level</td>
+<td>Only with options</td>
+</tr>
+<tr>
 <td>The tool itself</td>
 <td><code>aifw --version</code></td>
 <td>Prints the version of <code>aifw</code></td>
@@ -2153,7 +2225,7 @@ sudo<span class="w"> </span>aifw<span class="w"> </span>setup<span class="w">   
 <tr>
 <td></td>
 <td><code>aifw --help</code></td>
-<td>Prints the help (also what you get with no arguments)</td>
+<td>Prints the help</td>
 <td>No</td>
 </tr>
 <tr>
@@ -2164,7 +2236,7 @@ sudo<span class="w"> </span>aifw<span class="w"> </span>setup<span class="w">   
 </tr>
 </tbody>
 </table>
-<p>The marks in the output are the same everywhere: <code>✓</code> passed, <code>!</code> a recommendation, <code>✗</code> a requirement that is not met.</p>
+<p>The marks in the output are the same everywhere: <code>✓</code> passed, <code>!</code> a recommendation (the server works), <code>✗</code> a requirement that is not met. <code>could not check</code> is also a <code>✗</code>: the check could not run, so nothing is known either way. A run with any <code>✗</code> ends with <code>This server is not ready yet</code>. A run with only recommendations ends with <code>Ready, with N recommendation(s) to consider</code>.</p>
 <h2 id="aifw-versions"><code>aifw versions</code><a class="headerlink" href="#aifw-versions" title="Permanent link">&para;</a></h2>
 <p>Lists the versions that the software registry holds, newest first. Changes nothing.</p>
 <p>A version that is not in the list cannot be installed or upgraded to. If the version you need is missing, it has not been published yet: wait for it, or contact support. Older versions stay in the list and stay installable.</p>
@@ -2176,20 +2248,22 @@ Available server versions (newest first):
 <p>Run this after <code>install.sh</code> has finished. It performs the installation, and it is also the repair command.</p>
 <p>The order:</p>
 <ol>
-<li><strong>The questions.</strong> It asks for the server type, the public address, how HTTPS works, the version, whether the emergency token field appears on the sign-in page, the license file, your email, the name of the first workspace, and an optional limit on SSH addresses. It then prints the answers back and asks for a yes. Nothing on the server has changed yet.</li>
+<li><strong>The questions.</strong> It asks for the server type, the public address, how HTTPS works, the root certificate of your organisation to trust (optional), the version, whether the emergency token field appears on the sign-in page, the license file, your email, the name of the first workspace, an optional limit on SSH addresses and, on a standard server, whether people sign in with your organisation's ADFS. It then prints the answers back and asks for a yes. Nothing on the server has changed yet.</li>
 <li><strong>The machine checks.</strong> If a requirement is not met, setup stops and prints what to fix. Nothing has changed yet.</li>
 <li><strong>The phases,</strong> one at a time, printing each step as it runs.</li>
 <li><strong>The security posture.</strong> The checks that did not pass, each with a fix. The installation has already succeeded. These are open items, not failures.</li>
 </ol>
 <p>Running it again is safe. Each step looks at the server before it changes anything, so a second run changes only what has drifted. The questions offer your previous answers.</p>
 <p><code>setup</code> is the only command that configures the sign-in service. When a check says the administrator sign-in failed, run <code>sudo aifw setup</code>. An upgrade does not do this.</p>
-<p><strong>What a repeat run can and cannot change.</strong> A repeat run is safe when your answers are the same. Setup refuses to change the public address, the version or the administrator e-mail of a server that is already set up, because the sign-in service, the database and the enrolled computers already hold those values. It stops and names the setting that differs. To move to a newer version, use <code>aifw upgrade</code>. You can change how HTTPS is handled by running setup again with the new choice. To renew the licence, run setup again and give the path of the new license file; press Enter to keep the installed one.</p>
+<p><strong>What a repeat run can and cannot change.</strong> A repeat run is safe when your answers are the same. Setup refuses to change the public address, the version or the administrator e-mail of a server that is already set up, because the sign-in service, the database and the enrolled computers already hold those values. It stops and names the setting that differs. To move to a newer version, use <code>aifw upgrade</code>. You can switch between automatic certificates and your own certificate by running setup again with the new choice. A move to or from your own load balancer is not possible on an installed server: restore the snapshot that you took before the installation and install again. To renew the licence, run setup again and give the path of the new license file; press Enter to keep the installed one.</p>
 <p>There is no command that changes the public address of a configured server. If you gave a wrong address and have not used the server yet, restore the snapshot that you took before the installation, and run setup again with the right address.</p>
 <p>Options:</p>
 <ul>
 <li><code>--check</code> prints what would change and changes nothing. Use it before a repeat run on a live server.</li>
 <li><code>--answers &lt;file&gt;</code> runs without questions, reading the answers from a file. See <a href="install.html#step-4-run-setup">Install the server</a>.</li>
+<li><code>--only &lt;steps&gt;</code> runs only the named steps, to repair one part of the server.</li>
 </ul>
+<p>On a server that is already set up, ADFS sign-in is managed with <code>aifw adfs</code>, and trusted root certificates with <code>aifw ca</code>.</p>
 <p>Also: setup turns on the automatic security updates of the system.</p>
 <p>Example of a first installation on a server that gets its own certificates (the questions come before this and are not shown):</p>
 <div class="highlight"><pre><span></span><code># aifw setup
@@ -2246,25 +2320,50 @@ Phase 8 of 8 — Finish and verify
 … Turn on daily backups
 ✓ Turn on daily backups — done
 </code></pre></div>
-<p><em>(The example is shortened: a real run prints every step of every phase.)</em></p>
+<p><em>(The example is shortened: a real run prints every step of every phase. It is from an earlier version: a current run checks ports 80, 443, 8080, 8090 and 3000, also shows the steps for trusted root certificates and monitoring, and ends with the security posture.)</em></p>
 <h2 id="aifw-upgrade"><code>aifw upgrade</code><a class="headerlink" href="#aifw-upgrade" title="Permanent link">&para;</a></h2>
 <p>Moves the server to a newer version. It takes a backup first, and your data stays.</p>
-<p>Run it without <code>--version</code> and, in a terminal, a menu lets you pick a version. Without a terminal (a script or a timer) it only names the newest stable version and changes nothing. Run it with <code>--version 2.2.8</code> to take a named one.</p>
+<table>
+<thead>
+<tr>
+<th>You run</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sudo aifw upgrade</code> in a terminal</td>
+<td>A list of published versions opens, newest first, with pre-releases marked. Choose one. If you cancel, nothing is changed</td>
+</tr>
+<tr>
+<td><code>sudo aifw upgrade 2.3.9</code> in a terminal</td>
+<td>The same list, with that version already selected</td>
+</tr>
+<tr>
+<td><code>sudo aifw upgrade --version 2.3.9</code></td>
+<td>Goes straight to that version, without the list</td>
+</tr>
+<tr>
+<td><code>sudo aifw upgrade</code> without a terminal (a script or a timer)</td>
+<td>It does not upgrade. It prints the newest stable version and the command to run, says <code>Nothing was changed.</code> and ends with exit code 1. A script must name the version</td>
+</tr>
+</tbody>
+</table>
 <p>Four limits:</p>
 <ol>
-<li><strong>It cannot reach a version that is not published.</strong> Run <code>aifw versions</code> first. If the target is the version already running, it stops with <code>This server is already on &lt;version&gt; — nothing to do</code>. Nothing was changed.</li>
+<li><strong>It cannot reach a version that is not published.</strong> Run <code>aifw versions</code> first. If the target is the version already running, it says <code>This server is already on &lt;version&gt; — there is nothing to upgrade.</code> It takes no backup and restarts nothing.</li>
 <li><strong>Going back to an older version is guarded.</strong> Database changes only move forward, so older software would run against data that a newer version has already changed. In a terminal the command warns you and asks for a yes. Without a terminal, in a script, it refuses. If you must go back, restore the snapshot or the backup that you took before the upgrade.</li>
 <li><strong>It does not set up sign-in.</strong> The server keeps the sign-in setup it had. Run <code>sudo aifw setup</code> for that.</li>
-<li><strong>It does not move third-party software.</strong> The database, the sign-in service, the web front end and the monitoring stay where they are. They move when the product pins newer versions of them.</li>
+<li><strong>It does not move third-party software.</strong> The database, the sign-in service, the web front end and the monitoring stay where they are. They move when the product pins newer versions of them. The upgrade also does not turn on central logs or move the folder for metrics and logs. Use <code>aifw monitoring</code> for that.</li>
 </ol>
-<p>The run ends with the security posture, the same list that <code>security-audit</code> prints.</p>
+<p>The run ends with the security posture, the same list that <code>security-audit</code> prints. After it, the upgrade lists the sign-in security settings that <code>setup</code> applies and this server still lacks. In a terminal it asks before it applies them, and the default answer is no. In a script, add <code>--harden</code> to apply them without asking. Key-only SSH sign-in is never turned on this way: only a person who answers yes in a terminal does that, because an administrator who still signs in with a password would be locked out.</p>
 <div class="admonition warning">
 <p class="admonition-title">Upgrade the server before the agents</p>
 <p>Deploy the server first, or at the same time as the first agent of a new version. An older server drops the parts of a newer agent's data that it does not recognise. It can also report findings that are not findings. Nothing checks the order for you.</p>
 </div>
 <p>Two lines are worth recognising:</p>
 <div class="highlight"><pre><span></span><code>The installer updated itself — continuing the upgrade with the new version
-This server is already on &lt;version&gt; — nothing to do
+This server is already on &lt;version&gt; — there is nothing to upgrade.
 </code></pre></div>
 <p>The first means the tool replaced its own program and ran once more. That is normal. The second is a success: nothing newer is published.</p>
 <h3 id="the-upgrade-step-by-step">The upgrade, step by step<a class="headerlink" href="#the-upgrade-step-by-step" title="Permanent link">&para;</a></h3>
@@ -2287,6 +2386,8 @@ This server is already on &lt;version&gt; — nothing to do
 <p>Reports whether the server is working. Changes nothing.</p>
 <p>It runs the health checks that the stack performs on itself, then prints the services, the free disk space, the age of the last backup, whether the sign-in address matches the configuration, and how long the web certificate is still valid.</p>
 <p>One health check would create a workspace. <code>status</code> skips it and says so.</p>
+<p>The example below is from an earlier version. A current server also prints <strong>Alerts are e-mailed</strong>, <strong>Central logs</strong> and <strong>Metrics and logs storage</strong>, and, as recommendations, whether the update feed holds a release for devices and whether the daily clean-up of old images is on.</p>
+<p>The sign-in row only compares the public address with the configuration. It does not sign in as an administrator. That is why <code>status</code> can be green while <code>security-audit</code> cannot check the sign-in settings.</p>
 <div class="highlight"><pre><span></span><code># aifw status
 Server status:
 Server check:
@@ -2300,7 +2401,7 @@ Server check:
 </code></pre></div>
 <h3 id="aifw-security-audit"><code>aifw security-audit</code><a class="headerlink" href="#aifw-security-audit" title="Permanent link">&para;</a></h3>
 <p>Reports the security posture. Changes nothing.</p>
-<p>It checks the firewall and SSH settings, file permissions, whether <code>credentials.txt</code> is still on the server, license enforcement, demo accounts, the sign-in service settings (lockout, password rules and authenticator enrolment for the administrator), the stored registry sign-in and pending system updates.</p>
+<p>It checks the firewall and SSH settings, file permissions, whether <code>credentials.txt</code> is still on the server, license enforcement, the emergency sign-in token, demo accounts, the sign-in service settings (lockout, password rules and authenticator enrolment for the administrator), ADFS sign-in when it is on, the trusted organisation certificates, the stored registry sign-in and pending system updates.</p>
 <p>The last line says <code>This server is not ready yet</code> in two different cases: a posture that is not hardened, or a check that could not run at all. The <code>✗</code> rows say which. <strong><code>could not check</code> means nothing is known either way.</strong> It is not a pass.</p>
 <p>Abridged example. The long "What to do" texts are shortened:</p>
 <div class="highlight"><pre><span></span><code># aifw security-audit
@@ -2329,7 +2430,7 @@ This server is not ready yet: 1 requirement(s) unmet, 4 recommendation(s).
 <h2 id="aifw-backup"><code>aifw backup</code><a class="headerlink" href="#aifw-backup" title="Permanent link">&para;</a></h2>
 <p>Dumps the database and the settings. The database of the sign-in service is included. Dumps older than 30 days are deleted.</p>
 <p>Set <code>AIFW_BACKUP_REMOTE</code> and the dump is also copied off the machine. <code>setup</code> installs a timer that takes a backup every day. <code>upgrade</code> takes one before anything moves. Run the command by hand before a risky change.</p>
-<p>In a terminal, <code>aifw backup</code> opens a menu with <strong>Backup</strong> and <strong>Restore</strong>. Without a terminal (a timer or a script) it makes a backup, as described here. It adds files and deletes its own old dumps. Nothing else is written.</p>
+<p>In a terminal, <code>sudo aifw</code> opens a menu in which <strong>Backup and restore</strong> has <strong>Backup</strong> and <strong>Restore</strong>. Without a terminal (a timer or a script) <code>aifw backup</code> makes a backup, as described here. It adds files and deletes its own old dumps. Nothing else is written.</p>
 <div class="highlight"><pre><span></span><code># aifw backup
 Backing up the database (this can take a minute)...
 Note: backups live only on this server. An off-server copy protects against losing the machine.
@@ -2343,10 +2444,11 @@ Backup done: /opt/ai-firewall/backups/backup-2026-10-06T08-45-59.sql.gz (0.1 MB)
 aifw 2.2.8
 </code></pre></div>
 <h3 id="aifw-help"><code>aifw --help</code><a class="headerlink" href="#aifw-help" title="Permanent link">&para;</a></h3>
-<p>Lists every command with a one-line description. <code>aifw</code> with no arguments prints the same.</p>
+<p>Lists every command with a one-line description. Use it to see what the <code>aifw</code> program in front of you actually has. In a terminal, <code>aifw</code> with no arguments does not print this list: it opens a menu of the same commands (choose one and press Enter). Without a terminal it prints the list.</p>
 <h3 id="aifw-preflight"><code>aifw preflight</code><a class="headerlink" href="#aifw-preflight" title="Permanent link">&para;</a></h3>
 <p>Runs the machine checks on their own, without starting an installation. Changes nothing. <code>setup</code> runs the same checks as its first step and stops if a requirement is not met, so there is rarely a reason to type it. On a running server, <code>doctor</code> includes it.</p>
-<p>It checks: administrator rights, machine type, operating system, number of processors, memory (4 GB minimum, 8 GB recommended), free disk space (20 GB minimum), <code>systemd</code>, Docker installed and running, Docker Compose, whether the registry can be reached, and ports 80, 443 and 8090.</p>
+<p>It checks: administrator rights, machine type, operating system, number of processors, memory (4 GB minimum, 8 GB recommended), disk size (100 GB recommended; a smaller disk is a recommendation, not a stop), free disk space (20 GB minimum), <code>systemd</code>, Docker installed and running, Docker Compose version 2 (2.24.4 or newer when your organisation's own sign-in service is used), whether the registry can be reached, and ports 80, 443, 8080, 8090 and 3000 (8080 is not checked when your organisation's own sign-in service is used).</p>
+<p>The example is from an earlier version, before the disk size row and the extra ports:</p>
 <div class="highlight"><pre><span></span><code># aifw preflight
 Server check:
 ✓ Administrator rights
@@ -2384,9 +2486,14 @@ Server check:
 <td>Run <code>aifw versions</code>. It lists everything that can be installed</td>
 </tr>
 <tr>
-<td>This server is already on a version — nothing to do</td>
+<td>This server is already on a version — there is nothing to upgrade</td>
 <td><code>upgrade</code> resolved to the version already running</td>
 <td>Nothing is wrong. The newer version is not published yet</td>
+</tr>
+<tr>
+<td><code>upgrade</code> in a script prints a version and <code>Nothing was changed.</code>, exit code 1</td>
+<td>The command ran without a terminal and without <code>--version</code></td>
+<td>Name the version: <code>sudo aifw upgrade --version &lt;version&gt;</code></td>
 </tr>
 <tr>
 <td>The version is OLDER than the version this server runs</td>
@@ -2394,7 +2501,7 @@ Server check:
 <td>Check the version. Do not force it</td>
 </tr>
 <tr>
-<td>A check warns that port 80, 443 or 8090 is in use</td>
+<td>A check warns that port 80, 443, 8080, 8090 or 3000 is in use</td>
 <td>A program other than the product holds the port</td>
 <td>Find out which program before you continue</td>
 </tr>

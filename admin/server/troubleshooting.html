@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Fixes for common ScienceSoft On-Device AI Firewall server problems: install.sh failures, registry access, preflight errors, secure web access and sign-in redirects.">
+        <meta name="description" content="Fixes for common ScienceSoft On-Device AI Firewall server problems: install.sh failures, registry access, preflight errors, secure web access, sign-in redirects and common health-check warnings.">
       
       
       
@@ -1076,6 +1076,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#a-health-check-is-not-green" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A health check is not green
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#i-lost-credentialstxt" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1817,6 +1828,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#a-health-check-is-not-green" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A health check is not green
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#i-lost-credentialstxt" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1864,6 +1886,7 @@ docker<span class="w"> </span>ps
 <p><code>aifw status</code> says if the installation is healthy. <code>docker ps</code> shows each container. A container that is restarting or <code>unhealthy</code> is where to look first:</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>logs<span class="w"> </span>&lt;container-name&gt;<span class="w"> </span>--tail<span class="w"> </span><span class="m">200</span>
 </code></pre></div>
+<p>What the checks mean is in <a href="aifw-reference.html#checking-a-running-server">aifw commands</a>. Where each log is kept is in <a href="operate.html#server-logs">Operate and upgrade</a>.</p>
 <h2 id="installsh-does-nothing-or-fails-with-a-strange-error"><code>install.sh</code> does nothing, or fails with a strange error<a class="headerlink" href="#installsh-does-nothing-or-fails-with-a-strange-error" title="Permanent link">&para;</a></h2>
 <p>The script may have Windows line endings, for example if you copied it from a Windows computer. Convert it and run it again:</p>
 <div class="highlight"><pre><span></span><code>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;s/\r$//&#39;</span><span class="w"> </span>install.sh
@@ -1923,6 +1946,69 @@ bash<span class="w"> </span>install.sh
 </ul>
 <h2 id="computers-get-policy-changes-late">Computers get policy changes late<a class="headerlink" href="#computers-get-policy-changes-late" title="Permanent link">&para;</a></h2>
 <p>A proxy that buffers responses, or an idle timeout that is too short, delays the streams. See <a href="reverse-proxy.html#what-the-proxy-must-do">Reverse proxy</a>.</p>
+<h2 id="a-health-check-is-not-green">A health check is not green<a class="headerlink" href="#a-health-check-is-not-green" title="Permanent link">&para;</a></h2>
+<p><code>aifw status</code>, <code>aifw security-audit</code> and <code>aifw doctor</code> often show the same few rows. None of them means the server is broken.</p>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>What it means</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>✗ No demo accounts in the sign-in service — could not check</code>, <code>✗ Portal sign-in is restricted to the browser flow — could not check</code></td>
+<td>Both need an administrator session in the sign-in service. The sign-in step was never applied on this server</td>
+<td>Run <code>sudo aifw setup</code>. One run clears both. <code>aifw upgrade</code> does not run these steps, so the rows survive an upgrade</td>
+</tr>
+<tr>
+<td><code>! Web ports free</code> — already in use</td>
+<td>A program that is not part of the product holds the port. The product's own services are recognised and named</td>
+<td>Find out which program holds the port</td>
+</tr>
+<tr>
+<td><code>! SSH password sign-in disabled (keys only)</code></td>
+<td>Password sign-in to the server is still allowed</td>
+<td>Confirm that sign-in with a key works first. Only then answer yes to hardening in setup. The other order locks you out</td>
+</tr>
+<tr>
+<td><code>! SSH reachable only from addresses you trust</code></td>
+<td>Port 22 accepts connections from any address</td>
+<td>Limit it to your administrators' addresses, on the server's firewall or in the cloud security group. Check that you can still sign in before you remove the old rule</td>
+</tr>
+<tr>
+<td><code>! Credentials sheet moved to a password manager</code></td>
+<td><code>credentials.txt</code> is still on the server</td>
+<td>Move its contents to a password manager, then delete the file</td>
+</tr>
+<tr>
+<td><code>! System packages current</code></td>
+<td>Some security updates are waiting to install</td>
+<td>Usually nothing: they install by themselves. A kernel update needs a restart</td>
+</tr>
+<tr>
+<td><code>! Third-party software up to date</code></td>
+<td>Software that the server runs beside its own services has a newer version</td>
+<td>Nothing is wrong on the server. It moves when the product pins a newer version</td>
+</tr>
+<tr>
+<td><code>! Disk size (recommended 100 GB)</code></td>
+<td>The disk is smaller than 100 GB. The server works, but the disk fills sooner</td>
+<td>Attach a larger disk, or keep metrics and logs on a separate disk: <code>sudo aifw monitoring data-dir &lt;folder&gt;</code></td>
+</tr>
+<tr>
+<td><code>! Alerts are e-mailed</code></td>
+<td>The mail settings or the alert recipient are missing, or the monitoring has not loaded them yet. Alerts fire, but nobody is told</td>
+<td>Set the mail settings and <code>AIFW_ALERT_EMAIL_TO</code> in <code>/opt/ai-firewall/docker/.env</code>, then run <code>sudo aifw setup --only monitoring.files,monitoring.reload</code></td>
+</tr>
+</tbody>
+</table>
+<p>Two green rows still carry a caveat:</p>
+<ul>
+<li><strong>The firewall row</strong> covers the traffic of the machine itself. Ports published by containers bypass the firewall rules. To see what is actually open, run <code>docker ps --format "{{.Names}} {{.Ports}}"</code>.</li>
+<li><strong>The emergency sign-in token row</strong> passes because the token is present. The token field is shown on the sign-in page, so guard the token like a master key.</li>
+</ul>
 <h2 id="i-lost-credentialstxt">I lost <code>credentials.txt</code><a class="headerlink" href="#i-lost-credentialstxt" title="Permanent link">&para;</a></h2>
 <p>The file is meant to be deleted after you save its contents. Running <code>aifw setup</code> again writes a new <code>credentials.txt</code> from the current settings. Delete it again after you copy what you need.</p>
 <ul>

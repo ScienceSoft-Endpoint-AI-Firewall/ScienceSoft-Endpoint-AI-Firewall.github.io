@@ -1835,9 +1835,10 @@
 <p>Every page has one header: the title on the left, then the <strong>Tenant</strong> list (the workspace you are looking at), a <strong>Window</strong> list on dashboards, the page's own buttons, and <strong>Sign out</strong> on the right. There are no <strong>Back</strong> buttons: use the menu or the browser's Back button.</p>
 <p><img alt="The portal Overview of a workspace: the blocks Protection now, AI Activity and Needs action with counters, and the left menu with its groups." src="../../assets/screenshots/portal-overview.png" /></p>
 <p>The line under your name at the bottom of the menu says what the server grants your account: <strong>Super admin</strong>, <strong>Tenant admin · &lt;workspace&gt;</strong> or <strong>Read-only</strong>.</p>
-<p>On <strong>Agent config</strong> and <strong>Policies</strong>, your changes stay in your browser until you publish them. <strong>Discard</strong> throws them away.</p>
+<p><strong>Search</strong> at the bottom of the menu (<strong>Ctrl+K</strong>, or <strong>⌘K</strong> on a Mac) finds workspaces and devices, or jumps to a page.</p>
+<p>On <strong>Agent config</strong> and <strong>Policies</strong>, your changes stay in your browser until you publish them. <strong>Discard</strong> throws them away. If you leave the page with unsaved changes, the portal asks whether to save or discard them.</p>
 <h2 id="the-menu">The menu<a class="headerlink" href="#the-menu" title="Permanent link">&para;</a></h2>
-<p>The left menu has two entries on top, <strong>Get started</strong> and <strong>Overview</strong>, and then groups. A group opens as a list when you select it. The words are the portal's own.</p>
+<p>The left menu has <strong>Overview</strong> on top and then groups. A group opens as a list when you select it. The words are the portal's own. <strong>Get started</strong> appears above the groups only on a trial server, for a person whose account has no workspace yet. Which entries and tabs you see depends on your role.</p>
 <table>
 <thead>
 <tr>
@@ -1904,8 +1905,8 @@
 </tr>
 <tr>
 <td><strong>Administration</strong> &gt; <strong>Organisation</strong></td>
-<td>Status of the workspace, who can sign in, retention, integrations and the log of administrator changes. Tabs: <strong>Overview</strong>, <strong>People</strong>, <strong>Data &amp; retention</strong>, <strong>Integrations</strong>, <strong>Admin log</strong></td>
-<td><a href="workspaces.html">Workspaces</a>, <a href="audit.html#what-administrators-changed">Audit and evidence</a></td>
+<td>Status of the workspace, who can sign in, people, retention and legal holds, integrations and the log of administrator changes. Tabs: <strong>Overview</strong>, <strong>People</strong>, <strong>Data &amp; retention</strong>, <strong>Integrations</strong>, <strong>Admin log</strong></td>
+<td><a href="workspaces.html">Workspaces</a>, <a href="workspaces.html#data-and-retention">Data and retention</a>, <a href="audit.html#what-administrators-changed">Audit and evidence</a></td>
 </tr>
 <tr>
 <td><strong>Administration</strong> &gt; <strong>License</strong></td>
@@ -1932,7 +1933,8 @@
 <tr>
 <th>What you want to do</th>
 <th><code>admin</code> of the workspace</th>
-<th><code>analyst</code> or <code>auditor</code></th>
+<th><code>analyst</code></th>
+<th><code>auditor</code></th>
 <th><code>super-admin</code></th>
 </tr>
 </thead>
@@ -1940,29 +1942,48 @@
 <tr>
 <td>Read the screens of the workspace</td>
 <td>Yes</td>
-<td>Yes</td>
+<td>Yes, except the administrator-only screens</td>
+<td>Yes, except the administrator-only screens</td>
 <td>Yes, in all workspaces</td>
 </tr>
 <tr>
-<td>Change settings, policies, groups, enrolment keys and devices</td>
+<td>Publish the organisation's policies; approve or reject an exception request</td>
 <td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Change agent settings, groups, enrolment keys and devices</td>
+<td>Yes</td>
+<td><strong>No</strong></td>
 <td><strong>No</strong></td>
 <td>Yes</td>
 </tr>
 <tr>
-<td>Approve or reject an exception request</td>
+<td>Read what people wrote (recorded conversations)</td>
+<td>Yes</td>
 <td>Yes</td>
 <td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Place or release a legal hold</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
 <td>Yes</td>
 </tr>
 <tr>
 <td>Suspend, unsuspend or convert a workspace</td>
 <td>Yes</td>
 <td>No</td>
+<td>No</td>
 <td>Yes</td>
 </tr>
 <tr>
 <td>Create a workspace, delete a revoked device record</td>
+<td>No</td>
 <td>No</td>
 <td>No</td>
 <td>Yes</td>
@@ -1971,10 +1992,12 @@
 <td>Create, disable or reset the password of a workspace login</td>
 <td>No</td>
 <td>No</td>
+<td>No</td>
 <td>Yes</td>
 </tr>
 <tr>
-<td>See <strong>Join failures</strong>, <strong>Releases</strong> and the <strong>Platform</strong> group</td>
+<td>See <strong>Join failures</strong>, <strong>Releases</strong>, the <strong>Destinations</strong> tab of <strong>Policies</strong> and the <strong>Platform</strong> group</td>
+<td>No</td>
 <td>No</td>
 <td>No</td>
 <td>Yes</td>
@@ -1983,8 +2006,8 @@
 </table>
 <p>An <code>admin</code>, <code>analyst</code> or <code>auditor</code> sees only the workspace in their sign-in. A <code>super-admin</code> sees all workspaces.</p>
 <div class="admonition warning">
-<p class="admonition-title">The buttons look active for everyone, but the server refuses</p>
-<p>The portal does not hide or grey out the buttons that change things. An <code>analyst</code> or an <code>auditor</code> who presses <strong>Publish</strong>, <strong>Mint token</strong> or <strong>Revoke</strong> gets a refusal from the server (HTTP 403) and nothing changes. The menu line under the name says <strong>Read-only</strong> for them, but the chip on some pages still reads "read-write". Give people the role that fits the job, and tell analysts and auditors that their access is read-only.</p>
+<p class="admonition-title">Some buttons look active, but the server refuses</p>
+<p>The portal does not hide or grey out every button that changes things. An <code>analyst</code> or an <code>auditor</code> who presses a button their role does not allow, for example <strong>Mint token</strong> or <strong>Revoke</strong>, gets a refusal from the server (HTTP 403) and nothing changes. The menu line under the name says <strong>Read-only</strong> for them, but the chip on some pages still reads "read-write". Give people the role that fits the job, and tell analysts and auditors what their role allows.</p>
 </div>
 <p>The emergency token on the sign-in page has the highest rights on the server, but the portal shows <strong>Read-only</strong> for it and disables most change buttons. Use a personal account for changes.</p>
 <h2 id="what-refreshes-itself">What refreshes itself<a class="headerlink" href="#what-refreshes-itself" title="Permanent link">&para;</a></h2>

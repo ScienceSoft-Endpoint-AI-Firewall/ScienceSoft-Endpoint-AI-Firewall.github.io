@@ -1364,17 +1364,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#where-the-agent-finds-the-key" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Where the agent finds the key
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#computers-that-could-not-join" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1773,17 +1762,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#where-the-agent-finds-the-key" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Where the agent finds the key
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#computers-that-could-not-join" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1862,24 +1840,9 @@
 <h2 id="revoke-a-key">Revoke a key<a class="headerlink" href="#revoke-a-key" title="Permanent link">&para;</a></h2>
 <p>Select <strong>Revoke</strong> on the row and confirm. The key stops working for <strong>new</strong> joins at once. Computers that already joined keep working and keep their own credential. Revoking a key does not remove any computer. See <a href="devices-and-groups.html#revoke-or-remove-a-computer">Devices and groups</a> to stop one.</p>
 <h2 id="what-happens-when-a-computer-joins">What happens when a computer joins<a class="headerlink" href="#what-happens-when-a-computer-joins" title="Permanent link">&para;</a></h2>
-<ol>
-<li>The agent sends the key, its host name and a few facts about the computer to the server.</li>
-<li>The server checks the key. A key that is unknown, revoked or expired is refused, and so is a key of a suspended workspace.</li>
-<li>The server checks the licence and, for a trial workspace, the device limit.</li>
-<li>The server makes a <strong>device ID</strong> and a <strong>device key</strong> for this computer. The device key is shown to the agent once. The server keeps only its hash.</li>
-<li>The agent stores the device key in the system keychain. From then on it uses only that key.</li>
-</ol>
-<p>Joining writes no row in the administrators' log. The computer appears in <strong>Devices</strong>.</p>
-<p><strong>The same computer joining again</strong> gets the same device ID and a new device key, and its old key stops working. <strong>A revoked computer that joins again with a key that still works is let back in</strong>, and its revocation is cleared. So revoking a computer does not keep it out while an active key exists. Revoke the key as well.</p>
-<h2 id="where-the-agent-finds-the-key">Where the agent finds the key<a class="headerlink" href="#where-the-agent-finds-the-key" title="Permanent link">&para;</a></h2>
-<p>On a computer, the agent looks in this order and uses the first source that works:</p>
-<ol>
-<li>The file <code>enrollment.json</code> in the machine-wide folder. This is what your deployment writes: see <a href="../agents/windows.html">Windows</a> and <a href="../agents/macos.html">macOS</a>.</li>
-<li>A file in the user's own app folder, or a join made in the app's own join screen.</li>
-<li>Values built into the installer.</li>
-<li>The environment variables <code>AI_FIREWALL_FLEET_URL</code> and <code>AI_FIREWALL_ENROLLMENT_TOKEN</code>. These are the lowest priority and do not override the others.</li>
-</ol>
-<p>If the key from one source is refused, the agent tries the next. It needs both the server address and the key. With only one of them, it works on its own, as <strong>Local only</strong>.</p>
+<p>The agent sends the key and a few facts about the computer to the server. The server checks the key, the licence and, for a trial workspace, the device limit. If all is well, the computer gets a credential of its own and appears in <strong>Devices</strong>. From then on it uses only that credential. A key that is unknown, revoked or expired is refused, and so is a key of a suspended workspace.</p>
+<p>Your deployment gives the agent the server address and the key. See <a href="../agents/windows.html">Windows</a> and <a href="../agents/macos.html">macOS</a>. A computer that has only one of the two works on its own, as <strong>Local only</strong>.</p>
+<p><strong>A revoked computer that joins again with a key that still works is let back in</strong>, and its revocation is cleared. So revoking a computer does not keep it out while an active key exists. Revoke the key as well.</p>
 <h2 id="computers-that-could-not-join">Computers that could not join<a class="headerlink" href="#computers-that-could-not-join" title="Permanent link">&para;</a></h2>
 <p><strong>Monitor</strong> &gt; <strong>Alerts</strong> &gt; <strong>Join failures</strong> lists computers the server turned away, with the reason. Only a <code>super-admin</code> can open it, because the rows belong to no workspace. The page header shows a fixed label <strong>All tenants</strong> for a <code>super-admin</code>, not a list to choose from. For anyone else it shows an error with "HTTP 403".</p>
 <p><img alt="The Join failures page when no computer has been turned away: the message No failed enrolments, all devices connected." src="../../assets/screenshots/fleet-join-failures.png" /></p>
@@ -1935,8 +1898,8 @@
 <td>Make a new key</td>
 </tr>
 <tr>
-<td><strong>Organisation is suspended</strong></td>
-<td>Unsuspend the workspace</td>
+<td><strong>Organization is suspended</strong></td>
+<td>Unsuspend the workspace. See <a href="workspaces.html#suspend-a-workspace">Suspend a workspace</a></td>
 </tr>
 <tr>
 <td><strong>Incomplete join request</strong></td>
@@ -1957,7 +1920,7 @@
 </tbody>
 </table>
 <p>The page keeps at most 200 rows, one for each host name and reason. The rows live in the server's memory only, so <strong>restarting the server empties the page</strong>. The key is never stored on it. For each of the licence and trial reasons the computer keeps protecting its user on its own.</p>
-<p>The hint on this page that says "Send them a fresh token from Tenants → enrolment" means the <strong>Enrollment tokens</strong> tab of <strong>Fleet</strong> &gt; <strong>Devices</strong>.</p>
+<p>Older portal versions showed the hint "Send them a fresh token from Tenants → enrolment" on this page. It means the <strong>Enrollment tokens</strong> tab of <strong>Fleet</strong> &gt; <strong>Devices</strong>. Current versions say "Send them a fresh token from Devices › Enrollment tokens."</p>
 
 
 

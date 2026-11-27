@@ -1022,6 +1022,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#a-backup-for-a-move-to-another-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A backup for a move to another server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#set-it-up-once" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1083,10 +1094,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#scenario-a-a-new-server" class="md-nav__link">
+  <a href="#restore-from-the-menu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scenario A: a new server
+        Restore from the menu
       
     </span>
   </a>
@@ -1094,21 +1105,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#scenario-b-the-same-server-damaged-data" class="md-nav__link">
+  <a href="#move-to-a-new-server" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scenario B: the same server, damaged data
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#load-the-database-dump" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Load the database dump
+        Move to a new server
       
     </span>
   </a>
@@ -1864,6 +1864,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#a-backup-for-a-move-to-another-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A backup for a move to another server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#set-it-up-once" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1925,10 +1936,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#scenario-a-a-new-server" class="md-nav__link">
+  <a href="#restore-from-the-menu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scenario A: a new server
+        Restore from the menu
       
     </span>
   </a>
@@ -1936,21 +1947,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#scenario-b-the-same-server-damaged-data" class="md-nav__link">
+  <a href="#move-to-a-new-server" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scenario B: the same server, damaged data
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#load-the-database-dump" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Load the database dump
+        Move to a new server
       
     </span>
   </a>
@@ -2008,8 +2008,8 @@
 <p>It deletes the data volumes, including the database. Use <code>docker compose stop</code> or <code>down</code> <strong>without</strong> <code>-v</code>. Nothing on this page removes a volume.</p>
 </div>
 <div class="admonition warning">
-<p class="admonition-title">Restore is a manual procedure</p>
-<p>On a terminal, <code>aifw backup</code> opens a menu with <strong>Backup</strong> and <strong>Restore</strong>. The manual steps below show what a restore does and cover a move to a new server. They have been proven only in part. <strong>Rehearse the whole procedure on a test server before you rely on it.</strong></p>
+<p class="admonition-title">Rehearse a restore</p>
+<p>On a terminal, <code>sudo aifw</code> opens a menu: choose <strong>Backup and restore</strong>, which has <strong>Backup</strong> and <strong>Restore</strong>. A restore and a move to a new server have been proven only in part. <strong>Rehearse the whole procedure on a test server before you rely on it.</strong></p>
 </div>
 <h2 id="what-holds-your-data">What holds your data<a class="headerlink" href="#what-holds-your-data" title="Permanent link">&para;</a></h2>
 <table>
@@ -2067,7 +2067,7 @@
 </tr>
 <tr>
 <td>Policy presets, secrets folder</td>
-<td><code>presets/</code>, <code>secrets/</code> in the install folder</td>
+<td><code>presets/</code>, <code>secrets/</code> next to <code>.env</code> in the <code>docker</code> folder of the install folder</td>
 <td>Policy presets, optional secret files</td>
 <td>High</td>
 <td>No</td>
@@ -2106,23 +2106,33 @@
 <h3 id="why-env-must-travel-with-the-database">Why <code>.env</code> must travel with the database<a class="headerlink" href="#why-env-must-travel-with-the-database" title="Permanent link">&para;</a></h3>
 <p>A database dump alone cannot be restored into a working server. The dump restores the database account password hashes, and the passwords in <code>.env</code> must match them. The keys of the sign-in service and the shared secrets in <code>.env</code> must match the restored database too. Keep the <code>.env</code> copy as carefully as a password vault. It holds every credential of the server.</p>
 <h2 id="make-a-backup">Make a backup<a class="headerlink" href="#make-a-backup" title="Permanent link">&para;</a></h2>
-<p>All commands run on the server, with <code>sudo</code>.</p>
+<p>All commands run on the server, with <code>sudo</code>. You need free disk space for the compressed dump and the volume archives (check with <code>df -h</code>), a place outside the server, and a running database (check with <code>docker ps --filter name=ai-firewall-pg</code>).</p>
 <h3 id="what-aifw-backup-does">What <code>aifw backup</code> does<a class="headerlink" href="#what-aifw-backup-does" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>aifw<span class="w"> </span>backup
 </code></pre></div>
 <ol>
 <li>Dumps <strong>both databases and all roles</strong> into <code>/opt/ai-firewall/backups/backup-&lt;time&gt;.sql.gz</code>. A failed or empty dump is deleted, and the command fails.</li>
 <li>Copies <code>docker/.env</code> to <code>/opt/ai-firewall/backups/backup-&lt;time&gt;.env</code>, readable by the administrator only.</li>
-<li>Deletes its own backups older than <strong>30 days</strong>.</li>
-<li>If <code>AIFW_BACKUP_REMOTE</code> is set, copies <strong>only the <code>.sql.gz</code> file</strong> to that place with <code>scp</code>. A failed copy shows a warning.</li>
+<li>Deletes its own backups older than <strong>30 days</strong>. Only the default folder is cleaned.</li>
+<li>If <code>AIFW_BACKUP_REMOTE</code> is set, copies <strong>only the <code>.sql.gz</code> file</strong> to that place with <code>scp</code>. A failed copy shows a warning, and the local backup stays valid.</li>
 </ol>
 <p><strong>The <code>.env</code> copy stays on the server.</strong> Move it to your backup storage yourself.</p>
 <p><code>aifw upgrade</code> makes the same backup before it changes anything, and stops if the backup fails.</p>
+<h3 id="a-backup-for-a-move-to-another-server">A backup for a move to another server<a class="headerlink" href="#a-backup-for-a-move-to-another-server" title="Permanent link">&para;</a></h3>
+<p>In the backup menu, <strong>Backup</strong> &gt; <strong>Take full Database backup</strong> asks what the backup is for:</p>
+<ul>
+<li><strong>Backup of this server</strong>: for a restore on this server later, after a failure or a bad upgrade.</li>
+<li><strong>For moving to another server</strong>: adds <code>-transfer</code> to the names of both files. Its <code>.env</code> copy holds the passwords, keys and addresses of this server, so only the administrator can read it. Keep it safe.</li>
+</ul>
+<p>Then accept the folder (by default <code>/opt/ai-firewall/backups</code>) or type another one. The path must start with <code>/</code>. Old backups are deleted only in the default folder.</p>
 <h3 id="set-it-up-once">Set it up once<a class="headerlink" href="#set-it-up-once" title="Permanent link">&para;</a></h3>
 <ol>
 <li>
-<p>Choose a place <strong>outside the server</strong>. Add this line to <code>/opt/ai-firewall/docker/.env</code>, and make sure the administrator's SSH key is allowed on that machine:</p>
+<p>Choose a place <strong>outside the server</strong>. Add this line to <code>/opt/ai-firewall/docker/.env</code>, and make sure the SSH key of <code>root</code> on the server is allowed on that machine. The copy is made by <code>scp</code> run as <code>root</code>:</p>
 <div class="highlight"><pre><span></span><code>AIFW_BACKUP_REMOTE=&lt;user&gt;@&lt;backup-host&gt;:/path/to/backups/
+</code></pre></div>
+<p>Then accept the host key of that machine once:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ssh<span class="w"> </span>&lt;user&gt;@&lt;backup-host&gt;<span class="w"> </span><span class="nb">true</span>
 </code></pre></div>
 </li>
 <li>
@@ -2140,7 +2150,7 @@ ls<span class="w"> </span>-lh<span class="w"> </span>/opt/ai-firewall/backups/
 </li>
 </ol>
 <h3 id="save-what-aifw-backup-does-not">Save what <code>aifw backup</code> does not<a class="headerlink" href="#save-what-aifw-backup-does-not" title="Permanent link">&para;</a></h3>
-<p>Copy the volumes and files from the table above, and move the <code>.env</code> copy and the archives off the server.</p>
+<p>Copy the volumes and files from the table above, and move the <code>.env</code> copy and the archives off the server. If a folder or file named below does not exist on your server (for example <code>caddy</code> without bundled HTTPS), remove its name from the command.</p>
 <div class="highlight"><pre><span></span><code><span class="nv">STACK</span><span class="o">=</span>/opt/ai-firewall/docker
 <span class="nv">BK</span><span class="o">=</span>/var/backups/ai-firewall/<span class="k">$(</span>date<span class="w"> </span>+%F_%H%M<span class="k">)</span>
 sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$BK</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">700</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$BK</span><span class="s2">&quot;</span>
@@ -2156,7 +2166,11 @@ sudo<span class="w"> </span>tar<span class="w"> </span>czf<span class="w"> </spa
 sudo<span class="w"> </span>cp<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$STACK</span><span class="s2">&quot;</span>/docker-compose*.yml<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$BK</span><span class="s2">&quot;</span>/
 sudo<span class="w"> </span>tar<span class="w"> </span>czf<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$BK</span><span class="s2">/install-files.tgz&quot;</span><span class="w"> </span>-C<span class="w"> </span>/opt/ai-firewall<span class="w"> </span>provision-manifest.json<span class="w"> </span>proxy-snippets
 </code></pre></div>
-<p>Then copy <code>$BK</code> and the <code>.env</code> copy to storage outside the server.</p>
+<p>The setup state of the server needs a copy too. This archive also holds the credentials sheet, the version of the installation files, the trial settings and the Caddy folder:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tar<span class="w"> </span>czf<span class="w"> </span>/opt/ai-firewall/backups/provisioner-files-<span class="k">$(</span>date<span class="w"> </span>+%F<span class="k">)</span>.tgz<span class="w"> </span>-C<span class="w"> </span>/opt/ai-firewall<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>provision-manifest.json<span class="w"> </span>.payload-version<span class="w"> </span>credentials.txt<span class="w"> </span>proxy-snippets<span class="w"> </span>docker/.trial-delta.env<span class="w"> </span>docker/caddy
+</code></pre></div>
+<p>Then copy <code>$BK</code>, the <code>.env</code> copy and the archives to storage outside the server.</p>
 <h3 id="check-that-a-backup-is-good">Check that a backup is good<a class="headerlink" href="#check-that-a-backup-is-good" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2193,178 +2207,68 @@ sudo<span class="w"> </span>tar<span class="w"> </span>czf<span class="w"> </spa
 </tbody>
 </table>
 <h2 id="restore">Restore<a class="headerlink" href="#restore" title="Permanent link">&para;</a></h2>
+<div class="admonition danger">
+<p class="admonition-title">A restore erases the databases</p>
+<p>A restore <strong>completely erases</strong> both databases of the server and replaces them with the backup. Take a fresh backup of this server first. The restore menu does this work in the right order for you.</p>
+</div>
 <h3 id="before-you-start">Before you start<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Use the same or a newer version.</strong> The database is upgraded on start. A version older than the dump is not supported. The version is in the <code>.env</code> copy.</li>
 <li><strong>Keep the same public address.</strong> The address is stored in the database, in the sign-in service and in <code>.env</code>, and the agents have it in their settings. Changing it is not covered here.</li>
-<li><strong>The order matters.</strong> Load the databases <strong>before</strong> the sign-in service and the server start against them. Otherwise the sign-in service creates a new empty realm, and the server migrates an empty database. Setup and upgrade start everything at once, so load the database by hand.</li>
-<li>You need: the database dump, the <code>.env</code> copy, the volume and file archives, and the registry access details from your welcome email.</li>
+<li>You need the database dump (<code>.sql.gz</code>) and its <code>.env</code> copy from the same backup.</li>
 </ul>
-<p>Variables used below:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">STACK</span><span class="o">=</span>/opt/ai-firewall/docker
-<span class="nv">BK</span><span class="o">=</span>/path/to/the/unpacked/backup
-<span class="nv">COMPOSE</span><span class="o">=</span><span class="s2">&quot;docker compose --project-directory </span><span class="nv">$STACK</span><span class="s2"> --env-file </span><span class="nv">$STACK</span><span class="s2">/.env -f </span><span class="nv">$STACK</span><span class="s2">/docker-compose.prod.yml&quot;</span>
-<span class="c1"># with bundled HTTPS, add:  -f $STACK/docker-compose.tls.yml</span>
-<span class="nv">PG_USER</span><span class="o">=</span>ai_firewall<span class="w">        </span><span class="c1"># or the PG_USER value from the .env copy</span>
-</code></pre></div>
-<h3 id="scenario-a-a-new-server">Scenario A: a new server<a class="headerlink" href="#scenario-a-a-new-server" title="Permanent link">&para;</a></h3>
+<h3 id="restore-from-the-menu">Restore from the menu<a class="headerlink" href="#restore-from-the-menu" title="Permanent link">&para;</a></h3>
+<p>The menu restores the databases of a server that is already set up and running. It lists the backups in <code>/opt/ai-firewall/backups</code>, newest first, with the time, the size and a tag (<strong>this server</strong> or <strong>for another server</strong>). To use a backup taken elsewhere, copy its <code>.sql.gz</code> file and the <code>.env</code> copy beside it into that folder first.</p>
 <ol>
-<li><strong>Prepare the server.</strong> Ubuntu 24.04, the same network rules as the old one. Install the same version of the setup tool with <code>install.sh</code>.</li>
-<li>
-<p><strong>Put the <code>.env</code> back before you run setup.</strong> Setup never rewrites an existing <code>.env</code>. It only adds missing keys.</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/opt/ai-firewall/docker
-sudo<span class="w"> </span>install<span class="w"> </span>-m<span class="w"> </span><span class="m">600</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$BK</span><span class="s2">&quot;</span>/backup-*.env<span class="w"> </span>/opt/ai-firewall/docker/.env
-sudo<span class="w"> </span>tar<span class="w"> </span>xzf<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$BK</span><span class="s2">/files.tgz&quot;</span><span class="w"> </span>-C<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$STACK</span><span class="s2">&quot;</span>
-sudo<span class="w"> </span>cp<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$BK</span><span class="s2">&quot;</span>/docker-compose*.yml<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$STACK</span><span class="s2">&quot;</span>/
-sudo<span class="w"> </span>tar<span class="w"> </span>xzf<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$BK</span><span class="s2">/install-files.tgz&quot;</span><span class="w"> </span>-C<span class="w"> </span>/opt/ai-firewall
-</code></pre></div>
-<p>The compose files (<code>docker-compose.prod.yml</code>, and <code>docker-compose.tls.yml</code> for bundled HTTPS) are not part of <code>aifw backup</code>. On a new server they exist only after setup has run, so step 4 needs the copies that you saved.</p>
-</li>
-<li>
-<p><strong>Sign in to the registry</strong> with the access details from your welcome email, so the images can be downloaded. <code>install.sh</code> does this.</p>
-</li>
-<li>
-<p><strong>Start only the database,</strong> and wait until it is ready. On an empty volume it starts, restarts once and sets itself up, so wait twice:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">$COMPOSE</span><span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>postgres
-<span class="k">until</span><span class="w"> </span>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ai-firewall-pg<span class="w"> </span>pg_isready<span class="w"> </span>-U<span class="w"> </span><span class="nv">$PG_USER</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>sleep<span class="w"> </span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
-sleep<span class="w"> </span><span class="m">5</span>
-<span class="k">until</span><span class="w"> </span>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ai-firewall-pg<span class="w"> </span>pg_isready<span class="w"> </span>-U<span class="w"> </span><span class="nv">$PG_USER</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>sleep<span class="w"> </span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
-</code></pre></div>
-</li>
-<li>
-<p><strong>Load the dump</strong> (see <a href="#load-the-database-dump">Load the database dump</a>).</p>
-</li>
-<li>
-<p><strong>Restore the data volumes.</strong> Create them first, then unpack:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">$COMPOSE</span><span class="w"> </span>up<span class="w"> </span>--no-start
-<span class="k">for</span><span class="w"> </span>v<span class="w"> </span><span class="k">in</span><span class="w"> </span>capture-data<span class="w"> </span>briefs-data<span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-v<span class="w"> </span>ai-firewall_<span class="si">${</span><span class="nv">v</span><span class="si">}</span>:/data<span class="w"> </span>-v<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$BK</span><span class="s2">&quot;</span>:/backup<span class="w"> </span>debian:stable-slim<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;tar xzf /backup/</span><span class="si">${</span><span class="nv">v</span><span class="si">}</span><span class="s2">.tgz --numeric-owner -C /data &amp;&amp; chown -R 10005:10005 /data&quot;</span>
-<span class="k">done</span>
-</code></pre></div>
-</li>
-<li>
-<p><strong>Start everything,</strong> then run setup again to put back the host settings (the backup timer and the checks). It finds the existing <code>.env</code> and keeps it:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">$COMPOSE</span><span class="w"> </span>up<span class="w"> </span>-d
-sudo<span class="w"> </span>aifw<span class="w"> </span>setup
-</code></pre></div>
-</li>
-<li>
-<p><strong>Point traffic at the new server.</strong> Change the DNS record, or the target of your load balancer or proxy.</p>
-</li>
-<li><strong>Check</strong> (see <a href="#check-after-a-restore">Check after a restore</a>). Switch off the old server only when the checks pass.</li>
+<li>Run <code>sudo aifw</code>, choose <strong>Backup and restore</strong>, then <strong>Restore</strong>. If the folder holds no backups, the <strong>Restore</strong> row says so.</li>
+<li>Choose the backup. If you chose a backup made <strong>for moving to another server</strong>, the menu asks whether to restore <strong>Database only</strong> or <strong>Database and sign-in admin</strong>. The second choice brings the sign-in admin and the enrolment token of the other server from the saved <code>.env</code> into this server's <code>docker/.env</code>. Use it <strong>only</strong> if the database comes from another server. All other settings stay those of this server. The file before the change is kept beside it as <code>.env.before-restore-&lt;time&gt;</code>.</li>
+<li>Type <code>YES</code> to confirm.</li>
 </ol>
-<p>Images are not loaded from a file. They are downloaded from the software registry, with the registry sign-in that <code>install.sh</code> stored, when you run <code>aifw setup</code> or <code>docker compose up</code>.</p>
-<p>When you run <code>sudo aifw setup</code> in step 7, give the same public address, version and administrator e-mail that the restored <code>.env</code> holds. Setup keeps the restored <code>.env</code> and refuses a different address, version or e-mail. Setup writes <code>credentials.txt</code> again. Delete it after you save what you need.</p>
-<h3 id="scenario-b-the-same-server-damaged-data">Scenario B: the same server, damaged data<a class="headerlink" href="#scenario-b-the-same-server-damaged-data" title="Permanent link">&para;</a></h3>
+<p>The restore stops the services that use the database and the daily backup timer, erases every database, loads the dump, sets the database account password back to the one in this server's <code>.env</code>, and starts the services again. A failed restore still starts the services again and says that the data may be incomplete: restore another backup, or the same one again after the cause is fixed. When it ends, do the checks below.</p>
+<p>The menu does <strong>not</strong> restore the data volumes (<code>capture-data</code>, <code>briefs-data</code>), the policy presets, the certificates or the compose files. If you need them back, restore them from the copies that you saved (see <a href="#save-what-aifw-backup-does-not">Save what <code>aifw backup</code> does not</a>).</p>
+<h3 id="move-to-a-new-server">Move to a new server<a class="headerlink" href="#move-to-a-new-server" title="Permanent link">&para;</a></h3>
 <ol>
-<li>
-<p><strong>Take a safety dump of the current state first.</strong> It is the only way back if the restore goes wrong:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>aifw<span class="w"> </span>backup
-</code></pre></div>
-</li>
-<li>
-<p><strong>Stop everything except the database.</strong> Do not use <code>down -v</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">$COMPOSE</span><span class="w"> </span>stop<span class="w"> </span>control-plane<span class="w"> </span>keycloak<span class="w"> </span>admin-portal<span class="w"> </span>grafana<span class="w"> </span>prometheus
-</code></pre></div>
-</li>
-<li>
-<p><strong>Put back the matching <code>.env</code></strong> if it changed since the backup (for example after credentials were changed):</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>install<span class="w"> </span>-m<span class="w"> </span><span class="m">600</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$BK</span><span class="s2">&quot;</span>/backup-*.env<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$STACK</span><span class="s2">/.env&quot;</span>
-<span class="nv">$COMPOSE</span><span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>postgres
-</code></pre></div>
-</li>
-<li>
-<p><strong>Load the dump</strong> (next section).</p>
-</li>
-<li><strong>Restore files and volumes only if they are damaged,</strong> as in Scenario A, step 6.</li>
-<li><strong>Start the server</strong> with the same or a newer version: <code>$COMPOSE up -d</code>. Then check.</li>
+<li>Set up the new server with <code>install.sh</code> and <code>aifw setup</code>, on the <strong>same version</strong> and with the <strong>same public address</strong> as the old one.</li>
+<li>Take a backup on the old server with <strong>For moving to another server</strong>, and copy both files into <code>/opt/ai-firewall/backups</code> on the new server.</li>
+<li>Restore it from the menu with <strong>Database and sign-in admin</strong>.</li>
+<li>Point traffic at the new server: change the DNS record, or the target of your load balancer or proxy. Switch off the old server only when the checks below pass.</li>
 </ol>
-<h3 id="load-the-database-dump">Load the database dump<a class="headerlink" href="#load-the-database-dump" title="Permanent link">&para;</a></h3>
-<p>The dump already holds the commands that create the roles and both databases. Remove the existing databases first, then load the dump while connected to the maintenance database:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-i<span class="w"> </span>ai-firewall-pg<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span><span class="nv">$PG_USER</span><span class="w"> </span>-d<span class="w"> </span>postgres<span class="w"> </span><span class="s">&lt;&lt;&#39;SQL&#39;</span>
-<span class="s">SELECT pg_terminate_backend(pid) FROM pg_stat_activity</span>
-<span class="s">WHERE datname IN (&#39;ai_firewall&#39;,&#39;keycloak&#39;) AND pid &lt;&gt; pg_backend_pid();</span>
-<span class="s">DROP DATABASE IF EXISTS keycloak;</span>
-<span class="s">DROP DATABASE IF EXISTS ai_firewall;</span>
-<span class="s">SQL</span>
-
-gunzip<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$BK</span><span class="s2">&quot;</span>/backup-*.sql.gz<span class="w"> </span><span class="p">|</span><span class="w"> </span>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-i<span class="w"> </span>ai-firewall-pg<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span><span class="nv">$PG_USER</span><span class="w"> </span>-d<span class="w"> </span>postgres<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>/tmp/restore.log
-grep<span class="w"> </span>-i<span class="w"> </span>error<span class="w"> </span>/tmp/restore.log
-</code></pre></div>
-<p><strong>Expected error:</strong> <code>role "ai_firewall" already exists</code>. Later lines still set the right password hash. <strong>Any other error</strong> means the restore is incomplete. Stop, find the cause, and go back to the safety dump if needed.</p>
-<p>Quick check before you start the rest:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ai-firewall-pg<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span><span class="nv">$PG_USER</span><span class="w"> </span>-d<span class="w"> </span>ai_firewall<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;SELECT count(*) FROM tenants;&quot;</span>
-docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ai-firewall-pg<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span><span class="nv">$PG_USER</span><span class="w"> </span>-d<span class="w"> </span>keycloak<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;SELECT name FROM realm;&quot;</span>
-</code></pre></div>
-<p>The first must give the number of workspaces you expect. The second must list <code>master</code> and <code>ai-firewall</code>.</p>
 <h3 id="check-after-a-restore">Check after a restore<a class="headerlink" href="#check-after-a-restore" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
-<th>#</th>
 <th>Check</th>
-<th>Command</th>
+<th>How</th>
 <th>Expected</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1</td>
-<td>Containers are healthy</td>
-<td><code>docker ps --format '{{.Names}} {{.Status}}'</code></td>
-<td>The database, sign-in service, portal and server are <code>healthy</code></td>
-</tr>
-<tr>
-<td>2</td>
 <td>The server is alive</td>
 <td><code>curl -fsS http://localhost:8090/health</code></td>
 <td><code>{"status":"ok"}</code></td>
 </tr>
 <tr>
-<td>3</td>
-<td>The database is reachable</td>
-<td><code>curl -fsS http://localhost:8090/ready</code></td>
-<td><code>{"status":"ready"}</code></td>
-</tr>
-<tr>
-<td>4</td>
-<td>The database was upgraded</td>
-<td><code>docker logs ai-firewall-control-plane 2&gt;&amp;1 \| grep -i migrat</code></td>
-<td>Pending changes applied, no failure</td>
-</tr>
-<tr>
-<td>5</td>
 <td>The built-in checks</td>
 <td><code>sudo aifw status &amp;&amp; sudo aifw doctor</code></td>
 <td>All pass, including the sign-in address and the backup age</td>
 </tr>
 <tr>
-<td>6</td>
-<td>The sign-in address</td>
-<td><code>curl -fsS https://&lt;your-address&gt;/keycloak/realms/ai-firewall/.well-known/openid-configuration</code></td>
-<td>The <code>issuer</code> starts with your public address</td>
+<td>The licence</td>
+<td>The <strong>License</strong> page of the admin console</td>
+<td>The licence is <strong>Active</strong> or <strong>In grace</strong></td>
 </tr>
 <tr>
-<td>7</td>
-<td>The console is closed</td>
-<td><code>curl -s -o /dev/null -w '%{http_code}' https://&lt;your-address&gt;/keycloak/admin/</code></td>
-<td><code>404</code></td>
-</tr>
-<tr>
-<td>8</td>
 <td>The portal</td>
 <td>Sign in at <code>https://&lt;your-address&gt;/admin/</code></td>
 <td>Your workspaces, devices and policies are there</td>
 </tr>
 <tr>
-<td>9</td>
 <td>The audit chain</td>
 <td>The chain check in the portal</td>
 <td>It verifies. A gap from the restore shows as a re-anchor, not as tampering</td>
 </tr>
 <tr>
-<td>10</td>
 <td>Agents</td>
 <td>The device list in the portal</td>
 <td>Devices report again within minutes</td>

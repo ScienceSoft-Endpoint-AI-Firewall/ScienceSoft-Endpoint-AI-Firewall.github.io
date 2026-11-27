@@ -1432,6 +1432,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-long-data-is-kept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How long data is kept
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-status-report-and-the-list-of-sign-in-names" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1762,6 +1773,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-long-data-is-kept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How long data is kept
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-status-report-and-the-list-of-sign-in-names" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1879,14 +1901,14 @@
 
 <h1 id="what-the-workspace-records">What the workspace records<a class="headerlink" href="#what-the-workspace-records" title="Permanent link">&para;</a></h1>
 <p>Protection happens on the employee's computer. The agent checks each request there, before it leaves. The private values that it finds are <strong>not</strong> collected: the agent replaces them on the computer before anything is sent to the workspace.</p>
-<p>The workspace does receive a record, and you should tell your employees what it contains. This page lists it in plain words.</p>
+<p>The workspace does receive a record, and you should tell your employees what it contains. This page lists it in plain words. The periods in the table are the defaults. The periods in force for your workspace are set and shown on <a href="workspaces.html#data-and-retention">Data &amp; retention</a>.</p>
 <h2 id="what-reaches-the-workspace">What reaches the workspace<a class="headerlink" href="#what-reaches-the-workspace" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
 <th>What</th>
 <th>Where you see it</th>
-<th>How long</th>
+<th>How long (default)</th>
 <th>Notes</th>
 </tr>
 </thead>
@@ -1912,32 +1934,110 @@
 <tr>
 <td><strong>Counters.</strong> How many requests were checked, how they were handled, how long scanning took, and how the two detectors agreed</td>
 <td><strong>Monitor</strong> &gt; <strong>Audit</strong> &gt; <strong>Capture</strong>, the device tab <strong>Capture</strong></td>
-<td></td>
+<td>90 days</td>
 <td>No message text</td>
 </tr>
 <tr>
 <td><strong>Agent log lines</strong></td>
 <td>The device tab <strong>Logs</strong></td>
-<td>Not stated</td>
+<td>7 days. Set by the server operator</td>
 <td>On for a new workspace, at level <code>info</code>. A partial filter removes e-mail addresses, phone numbers, card numbers and file names. Host names and error messages go as written</td>
 </tr>
 <tr>
 <td><strong>Developer tools.</strong> The tools found on the computer: their configuration file <strong>paths</strong>, the commands and arguments that start them, the names (never the values) of related environment variables, and risk flags</td>
 <td><strong>Monitor</strong> &gt; <strong>Dev Tools</strong></td>
-<td></td>
+<td>No period of its own on <strong>Data &amp; retention</strong></td>
 <td>The paths start in the user's home folder, so they contain the operating-system account name. There is no switch to turn this off. The report can also carry a verdict on which MCP servers and skills your policy does not allow. See <a href="policies.html#ai-coding-agents">AI coding agents</a></td>
 </tr>
 <tr>
 <td><strong>What administrators changed:</strong> who, when, which action</td>
 <td><strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>Admin log</strong></td>
-<td>Not stated</td>
+<td>2555 days. Set by the server operator</td>
 <td>See <a href="audit.html#what-administrators-changed">Audit and evidence</a></td>
 </tr>
 </tbody>
 </table>
+<h2 id="how-long-data-is-kept">How long data is kept<a class="headerlink" href="#how-long-data-is-kept" title="Permanent link">&para;</a></h2>
+<p>A workspace administrator sets most periods on <strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>Data &amp; retention</strong> (see <a href="workspaces.html#data-and-retention">Data and retention</a>). The server operator sets a few for every workspace. The values below are the product defaults. The operator can change the defaults and the allowed ranges for the whole server, and the page then shows the operator's values.</p>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Default</th>
+<th>Allowed</th>
+<th>Who sets it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protection events (audit)</td>
+<td>90 days</td>
+<td>30–3650</td>
+<td>Workspace administrator</td>
+</tr>
+<tr>
+<td>Conversation content</td>
+<td>30 days</td>
+<td>1–3650</td>
+<td>Workspace administrator</td>
+</tr>
+<tr>
+<td>Device telemetry, AI Activity capture data</td>
+<td>90 days</td>
+<td>1–3650</td>
+<td>Workspace administrator</td>
+</tr>
+<tr>
+<td>Users seen on devices</td>
+<td>90 days after last seen</td>
+<td>1–3650</td>
+<td>Workspace administrator</td>
+</tr>
+<tr>
+<td>Exception requests</td>
+<td>90 days after the request is closed. Open requests are never deleted</td>
+<td>1–3650</td>
+<td>Workspace administrator</td>
+</tr>
+<tr>
+<td>Removed or revoked devices</td>
+<td>90 days after uninstall or revoke</td>
+<td>1–3650</td>
+<td>Workspace administrator</td>
+</tr>
+<tr>
+<td>Config and policy history</td>
+<td>365 days after a newer version replaces it. The version in force is never deleted</td>
+<td>30–3650</td>
+<td>Workspace administrator</td>
+</tr>
+<tr>
+<td>Agent runtime logs</td>
+<td>7 days</td>
+<td>—</td>
+<td>Server operator</td>
+</tr>
+<tr>
+<td>Admin audit log, system audit log</td>
+<td>2555 days</td>
+<td>—</td>
+<td>Server operator</td>
+</tr>
+<tr>
+<td>Daily usage totals</td>
+<td>1825 days</td>
+<td>—</td>
+<td>Server operator</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Conversation content is never kept longer than protection events, and the config and policy history never shorter: a value that breaks this is refused when you save.</li>
+<li>A <strong>legal hold</strong> keeps one computer's data past these periods until it is released. It does not keep agent runtime logs.</li>
+</ul>
 <h2 id="the-status-report-and-the-list-of-sign-in-names">The status report and the list of sign-in names<a class="headerlink" href="#the-status-report-and-the-list-of-sign-in-names" title="Permanent link">&para;</a></h2>
 <p>Every enrolled computer sends a status report about every 30 seconds. It carries the host name, the <strong>operating-system user name</strong>, a machine ID, versions, the protection state and counters. The device page shows the latest report.</p>
-<p>The server also keeps a <strong>list of the sign-in names</strong> that computers report in the workspace, with when each name was first and last seen on each computer. It uses the list for <a href="policies.html#policies-for-people">policies for people</a>. The server writes the list whatever you set for <a href="#who-the-audit-record-names">who audit records name</a>, and <strong>nothing deletes it</strong>. The portal has no screen for it. It is available only through the API.</p>
+<p>The server also keeps a <strong>list of the sign-in names</strong> that computers report in the workspace, with when each name was first and last seen on each computer. It uses the list for <a href="policies.html#policies-for-people">policies for people</a>. The server writes the list whatever you set for <a href="#who-the-audit-record-names">who audit records name</a>. It is shown on <strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>People</strong> and is kept as <strong>Users seen on devices</strong>: 90 days after a name was last seen, by default.</p>
 <h2 id="who-the-audit-record-names">Who the audit record names<a class="headerlink" href="#who-the-audit-record-names" title="Permanent link">&para;</a></h2>
 <p>An audit event carries either the person or only the computer. The setting is <code>auditIdentity.employeeNoticeAcknowledged</code> on <strong>Protect</strong> &gt; <strong>Agent config</strong>.</p>
 <ul>
@@ -2014,7 +2114,7 @@
 <li><strong>Patterns</strong> (for example card numbers): a find below <strong>0.4</strong> is recorded, with its type and its tag in the preview, but it is <strong>not replaced or blocked</strong> in Replace and Block. The original value is sent on to the AI service.</li>
 </ul>
 <h2 id="what-is-not-covered-by-a-switch">What is not covered by a switch<a class="headerlink" href="#what-is-not-covered-by-a-switch" title="Permanent link">&para;</a></h2>
-<p>There is no setting that makes an agent send the text of a prompt to the server. The <code>learningMode</code> and <code>evalCapture</code> switches that the editor still shows record no prompt on current versions.</p>
+<p>There is no setting that makes an agent send the text of a prompt to the server. The <code>learningMode</code> and <code>evalCapture</code> switches that the editor still shows record no prompt on current versions. One exception: on the SS app 2.2.5 and earlier, a "Mark as false positive" report made while <code>learningMode</code> is on sends the workspace the detected value itself. Keep <code>learningMode</code> off.</p>
 <p>Request counts and details such as host and path, without any text, can be sent for the <strong>Capture</strong> tab of <strong>Audit</strong>. That is off by default: it needs <code>capture.metadataEnabled</code>.</p>
 <h2 id="what-the-server-itself-fetches">What the server itself fetches<a class="headerlink" href="#what-the-server-itself-fetches" title="Permanent link">&para;</a></h2>
 <p>By default the server downloads public vulnerability advisory data (the OSV lists for npm and Python packages) about a minute after it starts and then once a day. It is a download only. The setting ADVISORY_REFRESH=off on the server stops all contact and uses only the files already in its folder. If your servers must not reach the internet, set it.</p>
@@ -2022,8 +2122,7 @@
 <ul>
 <li><strong>Users</strong>, <strong>Risk</strong> and <strong>Reports</strong> are worked out from the newest <strong>500</strong> audit events of the workspace, whatever window you choose, and the page gives no warning. On a busy workspace a 30-day or 90-day report covers much less than its title. Do not present them as complete.</li>
 <li><strong>Risk</strong> is not a score out of 100. It adds 5 for each block, 2 for each mask and 0.5 for each log.</li>
-<li><strong>Audit</strong> shows the last 90 days. There is no export on the <strong>Events</strong> tab.</li>
-<li>The agent log lines and the counters that the server keeps are meant to be deleted after 30 and 90 days, but nothing on the server does it. Treat their retention as not enforced. Ask your ScienceSoft representative.</li>
+<li><strong>Audit</strong> keeps protection events for the period set on <strong>Data &amp; retention</strong>, 90 days by default. There is no export on the <strong>Events</strong> tab.</li>
 </ul>
 
 

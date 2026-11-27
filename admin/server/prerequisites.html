@@ -1855,8 +1855,8 @@
 </tr>
 <tr>
 <td><strong>Memory</strong></td>
-<td>4 GB for the product itself, plus what the operating system needs</td>
-<td>8 GB in total</td>
+<td>4 GB for the product itself, not counting the operating system. Plan extra memory on top for it</td>
+<td>8 GB in total, for production load</td>
 </tr>
 <tr>
 <td><strong>Free disk</strong></td>
@@ -1871,12 +1871,15 @@
 </tbody>
 </table>
 <ul>
-<li>The installer is tested on Ubuntu 24.04. On a newer release it continues, but shows a warning.</li>
+<li>The installer is tested on Ubuntu 24.04. On another system it continues, but shows a warning.</li>
+<li>Below the minimum memory or free disk, setup stops. Below the recommended values it only warns.</li>
 <li>The installer adds Docker Engine and the Docker Compose plugin if they are missing.</li>
-<li>The server needs a <strong>static IP address</strong> or a DHCP reservation.</li>
+<li>The server needs a <strong>static IP address</strong> or a DHCP reservation. To set a static address, configure it with netplan (<code>/etc/netplan/*.yaml</code>: the address, gateway and name servers of your network), then run <code>netplan apply</code>.</li>
 </ul>
 <h2 id="the-network">The network<a class="headerlink" href="#the-network" title="Permanent link">&para;</a></h2>
-<p>The server needs internet access during the installation. It downloads software from the vendor's private container registry and, depending on the version, from public container registries. Once a day the running server also downloads public vulnerability advisory data (OSV) for the Developer Tool Inventory. Set <code>ADVISORY_REFRESH=off</code> on the server to stop it, and the server then uses only the files already in its data folder.</p>
+<p>The server needs internet access during the installation. It downloads software from the vendor's private container registry and, depending on the version, from public container registries (Docker Hub, Quay).</p>
+<p>Firewall rules between the server and the managed computers must let the computers reach the server's HTTPS address.</p>
+<p>Once a day the running server also downloads public vulnerability advisory data (OSV) for the Developer Tool Inventory. Set <code>ADVISORY_REFRESH=off</code> on the server to stop it, and the server then uses only the files already in its data folder.</p>
 <h3 id="ports">Ports<a class="headerlink" href="#ports" title="Permanent link">&para;</a></h3>
 <p>The ports you need depend on how HTTPS is handled (see <a href="install.html#how-https-is-handled">Install the server</a>):</p>
 <table>
@@ -1905,15 +1908,17 @@
 </tr>
 </tbody>
 </table>
-<p>The ports must be free before setup. Setup turns on the server's firewall (<code>ufw</code>) with these rules.</p>
-<p>Setup always allows SSH first, on the port that <code>sshd</code> uses. If you give setup one address for SSH, only that address can connect. The port of the sign-in console (8080) is never opened to the network. It is reachable only on the server itself, through an SSH tunnel.</p>
+<p>The ports must be free before setup. Setup turns on the server's firewall (<code>ufw</code>) with these rules and blocks everything else.</p>
+<p>Setup always allows SSH first, on the port that <code>sshd</code> uses. If you give setup one address for SSH, only that address can connect. The ports of the sign-in console (8080) and of the dashboards (3000) are never opened to the network. They are reachable only on the server itself, through an SSH tunnel.</p>
 <h3 id="a-name-for-the-server">A name for the server<a class="headerlink" href="#a-name-for-the-server" title="Permanent link">&para;</a></h3>
 <p>Choose the address users and devices will use, for example <code>https://ai-firewall.example.com</code>. It must be a full <code>https://</code> address, with no path and no trailing slash. A DNS record for it must exist.</p>
 <h2 id="before-you-start">Before you start<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
 <ol>
-<li><strong>Take a snapshot or backup of the server.</strong> If you need to change an installation parameter later, restore the snapshot and run setup again from a clean state.</li>
+<li><strong>Take a snapshot or backup of the server</strong>, immediately before the installation. This is required: setup cannot change the public address, the version or the first administrator later. To change one of them, restore the snapshot and run setup again from a clean state.</li>
 <li>Have the <strong>license file</strong> and the <strong>registry access details</strong> at hand.</li>
+<li>Copy <code>install.sh</code> to the server.</li>
 <li>If you will use your own certificate, have the <strong>certificate and its key</strong> on the server, readable by the user who runs the installation.</li>
+<li>If the server's certificate, or the certificate of your ADFS server, comes from your own certificate authority, keep that authority's <strong>root certificate</strong> (PEM) on the server too.</li>
 <li>If you will use your own load balancer, <strong>set it up first</strong>. See <a href="reverse-proxy.html">Reverse proxy</a>.</li>
 <li>Decide the <strong>email address</strong> of the first administrator.</li>
 </ol>

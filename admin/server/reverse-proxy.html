@@ -1845,6 +1845,14 @@
 <td>Request size</td>
 <td>Allow request bodies of at least 8 MB. Computers upload audit data in bodies of up to 8 MB. nginx refuses bodies over 1 MB by default</td>
 </tr>
+<tr>
+<td>Admin access by network</td>
+<td>If only your offices or VPN may reach the admin side, filter on the proxy. The server's own filter is not available in this mode</td>
+</tr>
+<tr>
+<td>Metrics paths</td>
+<td>The paths <code>/metrics</code> and <code>/metrics/fleet</code> answer without a sign-in. Block them on the proxy for outside addresses</td>
+</tr>
 </tbody>
 </table>
 <p>You do not need to do anything for the sign-in service console. The server refuses it on the public address. Administrators reach it through an SSH tunnel (see <a href="sign-in.html">Sign-in and roles</a>).</p>

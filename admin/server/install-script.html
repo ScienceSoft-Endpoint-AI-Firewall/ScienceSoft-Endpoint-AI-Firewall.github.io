@@ -1818,8 +1818,7 @@ sudo<span class="w"> </span>aifw<span class="w"> </span>setup
 </code></pre></div>
 <h2 id="download">Download<a class="headerlink" href="#download" title="Permanent link">&para;</a></h2>
 <p>Get the current script from the ScienceSoft repository: <a href="https://github.com/ScienceSoft-Endpoint-AI-Firewall/utilities/blob/main/server/install.sh">install.sh</a>. The same file is in your welcome email.</p>
-<p><strong>You need the registry access name and token from your welcome email to run it.</strong> The software cannot be downloaded without them. The script does not contain them.</p>
-<p>The script does not contain the registry access name or token. It contains the address of the software registry, which you can override with <code>AIFW_REGISTRY</code>.</p>
+<p><strong>You need the registry access name and token from your welcome email to run it.</strong> The software cannot be downloaded without them. The script does not contain them. It contains the address of the software registry, which you can override with <code>AIFW_REGISTRY</code>.</p>
 <h2 id="before-you-start">Before you start<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
 <ul>
 <li>An <strong>Ubuntu server</strong>. Ubuntu 24.04 LTS is the tested system. On another system the script prints a note and continues. Intel/AMD (x86_64) and ARM (aarch64) processors are supported.</li>
@@ -1851,6 +1850,7 @@ aifw &lt;version&gt;
 
 Next step:  sudo aifw setup
 </code></pre></div>
+<p>You can check the command at any time with <code>aifw --version</code>.</p>
 </li>
 <li>
 <p>Check the server, then set it up. See <a href="install.html">Install the server</a> and the <a href="aifw-reference.html">aifw command reference</a>:</p>
@@ -1864,9 +1864,9 @@ sudo<span class="w"> </span>aifw<span class="w"> </span>setup
 <li>Checks that you run it as administrator.</li>
 <li>Notes the operating system. It continues on a system other than Ubuntu 24.04.</li>
 <li>Checks the processor type. Anything other than x86_64 or aarch64 stops the script <strong>before anything is changed</strong>.</li>
-<li>Installs <strong>Docker Engine</strong> and the <strong>Docker Compose</strong> component if they are missing. Docker comes from the Ubuntu package archive.</li>
+<li>Installs <strong>Docker Engine</strong> and the <strong>Docker Compose</strong> component if they are missing, from the Ubuntu package archive, and starts Docker.</li>
 <li>Signs in to the software registry with your access name and token, and checks them.</li>
-<li>Downloads the installer image for this processor type and takes the <code>aifw</code> command out of it.</li>
+<li>Downloads the installer image for this processor type, checks that it matches the machine, and takes the <code>aifw</code> command out of it.</li>
 <li>Puts <code>aifw</code> at <code>/usr/local/bin/aifw</code> and prints its version.</li>
 </ol>
 <p>It does <strong>not</strong> set up the server. That is <code>aifw setup</code>.</p>
@@ -1891,7 +1891,7 @@ sudo<span class="w"> </span>aifw<span class="w"> </span>setup
 </tr>
 <tr>
 <td><code>AIFW_VERSION</code></td>
-<td>The version of the installer to download. By default: the version this server already runs, or the newest published version on a new server</td>
+<td>The version of the installer to download. By default: the newest published version</td>
 </tr>
 <tr>
 <td><code>AIFW_REGISTRY</code></td>
@@ -1910,10 +1910,11 @@ sudo<span class="w"> </span>aifw<span class="w"> </span>setup
 <p class="admonition-title">A command line is not private</p>
 <p>Other users of the server can see a command line for a moment, and it can stay in the shell history. Prefer the questions on the screen, unless the installation is automated and the secret comes from a secret store.</p>
 </div>
-<p>To install a specific version:</p>
+<p>To install a specific version of the <code>aifw</code> command, including an earlier one:</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span><span class="nv">AIFW_VERSION</span><span class="o">=</span>&lt;version&gt;<span class="w"> </span>bash<span class="w"> </span>install.sh
 </code></pre></div>
-<p>Running the script again is safe. It repairs a damaged <code>aifw</code> command. On a server that already works it keeps the version that server runs. To change the version, use <code>aifw upgrade</code>.</p>
+<p>The version you then give to <code>aifw setup</code> must be the same as the version of the installed <code>aifw</code> command.</p>
+<p>Running the script again is safe. It repairs a damaged <code>aifw</code> command. On a server that already works, always set <code>AIFW_VERSION</code> to the version the server runs, otherwise the script installs the newest <code>aifw</code> command. To change the version of a server that already works, do not run the script again: use <code>aifw upgrade</code>.</p>
 <h2 id="if-something-goes-wrong">If something goes wrong<a class="headerlink" href="#if-something-goes-wrong" title="Permanent link">&para;</a></h2>
 <p>The script stops with a line that starts with <strong>"Problem:"</strong>.</p>
 <table>
@@ -1941,6 +1942,10 @@ sudo<span class="w"> </span>aifw<span class="w"> </span>setup
 <td>Check the internet access and proxy settings of the server</td>
 </tr>
 <tr>
+<td>The Docker Compose component was installed but Docker still cannot find it</td>
+<td>Reinstall the component with <code>apt-get install --reinstall docker-compose-v2</code>, then run the script again. If it repeats, check the Docker installation with <code>docker compose version</code></td>
+</tr>
+<tr>
 <td>Both the access name and the token are needed</td>
 <td>Both are in your welcome email. Ask your ScienceSoft contact if you cannot find them</td>
 </tr>
@@ -1957,6 +1962,14 @@ sudo<span class="w"> </span>aifw<span class="w"> </span>setup
 <td>There is no build for this processor type. Ask your ScienceSoft contact, or use an Intel/AMD server</td>
 </tr>
 <tr>
+<td>The downloaded installer image is built for another processor type than this machine</td>
+<td>Run the script again. If it repeats, ask your ScienceSoft contact</td>
+</tr>
+<tr>
+<td>Could not unpack the installer image</td>
+<td>Check that Docker is healthy with <code>docker info</code> and that there is free disk space, then run the script again</td>
+</tr>
+<tr>
 <td>Could not write the <code>aifw</code> command</td>
 <td>The disk is full or read-only. Check it with <code>df -h /usr/local/bin</code></td>
 </tr>
@@ -1966,7 +1979,7 @@ sudo<span class="w"> </span>aifw<span class="w"> </span>setup
 </tr>
 </tbody>
 </table>
-<p>After you fix the cause, run the script again. For problems with setup, see <a href="troubleshooting.html">Troubleshooting</a>.</p>
+<p>When a package installation fails, the script also prints the last lines of the package manager's log. After you fix the cause, run the script again. For problems with setup, see <a href="troubleshooting.html">Troubleshooting</a>.</p>
 <h2 id="security-notes">Security notes<a class="headerlink" href="#security-notes" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Read the script before you run it as administrator.</strong> It is a short, plain shell script.</li>

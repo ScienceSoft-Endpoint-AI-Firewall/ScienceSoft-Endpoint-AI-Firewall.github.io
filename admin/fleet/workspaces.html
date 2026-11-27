@@ -1322,6 +1322,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Device limit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-trial-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Trial panel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1329,6 +1346,17 @@
     <span class="md-ellipsis">
       
         Suspend a workspace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-and-retention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data and retention
       
     </span>
   </a>
@@ -1759,6 +1787,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Device limit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-trial-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Trial panel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1766,6 +1811,17 @@
     <span class="md-ellipsis">
       
         Suspend a workspace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-and-retention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data and retention
       
     </span>
   </a>
@@ -1843,6 +1899,10 @@
 <td><strong>Fleet</strong> &gt; <strong>Effective settings</strong></td>
 </tr>
 <tr>
+<td>How long data is kept, legal holds</td>
+<td><strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>Data &amp; retention</strong></td>
+</tr>
+<tr>
 <td>Log of administrator changes</td>
 <td><strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>Admin log</strong></td>
 </tr>
@@ -1867,11 +1927,11 @@
 <tbody>
 <tr>
 <td><strong>Workspace name</strong></td>
-<td>A short name in lower case with digits and hyphens, for example <code>finance</code>. It cannot be changed or deleted later. A name that exists already is refused.</td>
+<td>A short name of lower-case letters, digits and hyphens, for example <code>finance</code>. The form turns capital letters into lower case as you type. Keep the name 3 to 63 characters long and do not start or end it with a hyphen: the Setup guide checks this rule, but this form does not. It cannot be changed or deleted later. A name that exists already is refused.</td>
 </tr>
 <tr>
 <td><strong>Region</strong></td>
-<td>A label. Pick any value. The server does not use it to choose where data is kept, and nothing changes with it.</td>
+<td>A label picked from a list, for example <code>eu-central-1</code>. Pick any value. The server does not use it to choose where data is kept, and nothing changes with it.</td>
 </tr>
 <tr>
 <td><strong>Fleet endpoint</strong></td>
@@ -1879,17 +1939,17 @@
 </tr>
 <tr>
 <td><strong>Device limit (optional)</strong></td>
-<td>Leave empty for no limit. See <a href="#device-limit">Device limit</a>.</td>
+<td>Leave empty for no limit, or type a whole number from 1 to 100,000 to cap a pilot. See <a href="#device-limit">Device limit</a>.</td>
 </tr>
 </tbody>
 </table>
-<p>Select <strong>Provision</strong>. If it fails, the message starts with "Provision failed".</p>
+<p>Select <strong>Provision</strong>. If it fails, the message starts with "Provision failed". On a new server the Setup guide can create the first workspace too.</p>
 <div class="admonition note">
 <p class="admonition-title">A workspace cannot be deleted</p>
-<p>There is no way to delete a workspace in the portal. You can suspend it.</p>
+<p>There is no way to delete a workspace in the portal. You can <a href="#suspend-a-workspace">suspend it</a>.</p>
 </div>
 <h2 id="what-a-new-workspace-starts-with">What a new workspace starts with<a class="headerlink" href="#what-a-new-workspace-starts-with" title="Permanent link">&para;</a></h2>
-<p>A new workspace gets a starting set of settings, chosen once, when it is created. Your server uses the set called <code>production-monitoring</code>. Changing the set later does not change workspaces that exist.</p>
+<p>A new workspace gets a starting set of settings, chosen once, when it is created. A standard server uses the set called <code>production-monitoring</code>; a trial server uses the set <code>trial</code>. Changing the set on the server later does not change workspaces that exist.</p>
 <table>
 <thead>
 <tr>
@@ -1900,7 +1960,11 @@
 <tbody>
 <tr>
 <td>Protection mode</td>
-<td><strong>Record only</strong>: the agent records what it finds and changes nothing</td>
+<td><strong>Record only</strong> (<code>monitor</code> in the settings): the agent records what it finds and changes nothing</td>
+</tr>
+<tr>
+<td>Text in images (OCR)</td>
+<td>Record only, English</td>
 </tr>
 <tr>
 <td>Types of data</td>
@@ -1908,7 +1972,7 @@
 </tr>
 <tr>
 <td>Secrets</td>
-<td>On, for five kinds of secret</td>
+<td>On, for five kinds of secret: API keys, private keys, JWTs, database connection strings and secrets in environment files</td>
 </tr>
 <tr>
 <td>Agent log lines</td>
@@ -1930,21 +1994,69 @@
 <p><img alt="The Overview tab of Administration &gt; Organisation: the status card with the chips active and Audit: device only, the Suspend tenant button, the panel Who can sign in, and the counters for devices, audit entries and tokens." src="../../assets/screenshots/fleet-overview.png" /></p>
 <p><em>The picture shows a test workspace. Names, addresses and IDs are examples.</em></p>
 <p>The chip reads <strong>Audit: person named</strong> or <strong>Audit: device only</strong>. It tells you only what the audit records carry. Every enrolled computer still reports its operating-system user name and host name to the server, and the device page shows them. See <a href="what-is-recorded.html">What the workspace records</a>.</p>
+<ul>
+<li><strong>Status.</strong> On an active workspace the card says "Tenant is active. Agents enrol + heartbeat normally." The chip <strong>active</strong> turns into <strong>suspended</strong> after <strong>Suspend tenant</strong>.</li>
+<li><strong>Counters.</strong> <strong>Online</strong>, <strong>Stale</strong>, <strong>Offline</strong> and <strong>Revoked</strong> count the computers by status. <strong>Total devices</strong> counts the computers, <strong>Audit entries</strong> the entries of the <strong>Admin log</strong>, and <strong>Active tokens</strong> and <strong>All tokens</strong> the enrolment keys (all = active, revoked and expired). Each counter opens the screen it is counted from, for example <strong>Online</strong> opens the device list filtered to online computers.</li>
+<li>A line under the counters says when the workspace was provisioned and when a computer was last active.</li>
+</ul>
 <h2 id="device-limit">Device limit<a class="headerlink" href="#device-limit" title="Permanent link">&para;</a></h2>
-<p>A device limit is meant for a pilot. Type a number to stop the workspace accepting more computers than that.</p>
+<p>A device limit is meant for a pilot. Type a number to stop the workspace accepting more computers than that. The portal accepts a whole number from 1 to 100,000. Anything else is refused before the workspace is created.</p>
 <ul>
 <li>A workspace with a limit becomes a <strong>trial workspace</strong> with no end date. A <strong>Trial</strong> panel then appears on <strong>Overview</strong>.</li>
 <li>A computer counts toward the limit if it is not revoked and was seen in the last 30 days. A computer that is uninstalled still counts until it has been silent for 30 days, or you revoke it.</li>
-<li>When the limit is full, the next computer is refused. It keeps protecting its user on its own, as a standalone app.</li>
+<li>When the limit is full, the next computer is refused, with the reason "Trial device limit reached" in <a href="enrolment-keys.html#computers-that-could-not-join">Join failures</a>. It keeps protecting its user on its own, as a standalone app.</li>
 <li>To lift the limit, select <strong>Convert to a paid workspace</strong> in the <strong>Trial</strong> panel. This ends the limit and the trial period. Computers keep working. An <code>admin</code> of the workspace can do this.</li>
 </ul>
 <p>There is no control in the portal to set an end date or to change the limit later. Ask your ScienceSoft representative.</p>
+<h3 id="the-trial-panel">The Trial panel<a class="headerlink" href="#the-trial-panel" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Part of the panel</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chip and summary</td>
+<td><strong>Trial active</strong>, <strong>Trial ending soon</strong>, <strong>Trial ended</strong> or <strong>Trial, no end date</strong>, with a sentence that explains it</td>
+</tr>
+<tr>
+<td><strong>Ends</strong></td>
+<td>The end date and how long is left, "Already ended", or "No end date recorded"</td>
+</tr>
+<tr>
+<td><strong>Devices in use</strong></td>
+<td>"N of LIMIT", with a bar. It counts computers active in the last 30 days</td>
+</tr>
+<tr>
+<td><strong>Renewal requests</strong></td>
+<td>Requests to continue sent from computers of the workspace. Only fleet-wide administrators see them</td>
+</tr>
+<tr>
+<td><strong>Convert to a paid workspace</strong></td>
+<td>Ends the trial period and its device limit. There is no confirmation question</td>
+</tr>
+</tbody>
+</table>
+<p><strong>When a trial ends.</strong> A trial with an end date stops on that date. The workspace then stops sending data to the server: no new computers, no reporting, no central policy. The computers already installed keep protecting their users locally. To bring them back, convert the workspace or have the trial extended.</p>
+<p>A banner above <strong>Devices</strong> and on the <strong>License</strong> page says where the trial stands. When 7 days or less are left, it warns that on the end date no new devices can join and the workspace stops recording what its devices send. <strong>Administration</strong> &gt; <strong>License</strong> also has a table <strong>Trial workspaces</strong> with each trial's standing, end date, device limit and whether it asked to continue.</p>
 <h2 id="suspend-a-workspace">Suspend a workspace<a class="headerlink" href="#suspend-a-workspace" title="Permanent link">&para;</a></h2>
 <p>On <strong>Overview</strong>, <strong>Suspend tenant</strong> and <strong>Unsuspend tenant</strong> stop and start new joins. An <code>admin</code> of the workspace can do both. There is no confirmation question.</p>
 <div class="admonition warning">
 <p class="admonition-title">Suspending does not stop computers that have already joined</p>
-<p>A suspended workspace refuses only <strong>new</strong> computers. Computers that have joined keep reporting, receiving settings and being protected. No block-all configuration is sent to them. To stop one computer, <a href="devices-and-groups.html#revoke-or-remove-a-computer">revoke it</a> and revoke the keys that could bring it back.</p>
+<p>A suspended workspace refuses only <strong>new</strong> computers. Computers that have joined keep reporting, receiving settings and being protected. No block-all configuration is sent to them, although the status card of a suspended workspace says "existing devices get BLOCK ALL config". To stop one computer, <a href="devices-and-groups.html#revoke-or-remove-a-computer">revoke it</a> and revoke the keys that could bring it back.</p>
 </div>
+<p>A computer refused because the workspace is suspended appears in <a href="enrolment-keys.html#computers-that-could-not-join">Join failures</a> with the reason "Organization is suspended".</p>
+<h2 id="data-and-retention">Data and retention<a class="headerlink" href="#data-and-retention" title="Permanent link">&para;</a></h2>
+<p><strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>Data &amp; retention</strong> shows what the workspace receives from its computers and how long each kind of data is kept.</p>
+<ul>
+<li>The text at the top says that the original message never leaves the device. It names two limits: in <strong>Record only</strong> only machine secrets are replaced before a request goes to the AI service, and computers on app versions older than 2.2.6 may have sent values as typed.</li>
+<li><strong>What this workspace receives now</strong> is a read-only card: <strong>Conversation content</strong>, <strong>Capture statistics</strong>, <strong>Request metadata</strong>, <strong>Device logs</strong> and <strong>Evaluation capture</strong>. <strong>Edit in Agent config</strong> opens the settings behind it.</li>
+<li><strong>Retention periods</strong> lists each kind of data with its period, the <strong>Default</strong> and the <strong>Allowed</strong> range. To change a period, type the number of days and select <strong>Save</strong>. Only an administrator can change the periods. The periods and their defaults are in <a href="what-is-recorded.html#how-long-data-is-kept">How long data is kept</a>.</li>
+<li><strong>Set by the server operator</strong> lists the periods that are the same for every workspace and cannot be changed here: the admin and system audit logs, daily usage totals and device runtime logs. A period without limit is shown as "Kept forever".</li>
+<li><strong>Legal holds</strong> keep one computer's data past these periods, until the hold is released. An <code>admin</code> or an <code>auditor</code> can place and release a hold. A hold does not keep device runtime logs.</li>
+</ul>
 <h2 id="who-can-sign-in">Who can sign in<a class="headerlink" href="#who-can-sign-in" title="Permanent link">&para;</a></h2>
 <p><strong>Overview</strong> has a panel <strong>Who can sign in</strong>. It lists the people who can open this workspace and checks each one.</p>
 <table>

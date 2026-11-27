@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Everyday aifw commands, backups, upgrade and rollback for the ScienceSoft On-Device AI Firewall server.">
+        <meta name="description" content="Everyday aifw commands, health-check marks, backups, upgrade and rollback, monitoring and server logs for the ScienceSoft On-Device AI Firewall server.">
       
       
       
@@ -1025,6 +1025,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#server-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Server logs
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1806,6 +1817,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#server-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Server logs
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1860,7 +1882,31 @@
 </tr>
 </tbody>
 </table>
-<p><code>aifw security-audit</code> checks the safety of the server: the firewall, the SSH settings, file permissions, the license, the sign-in service settings and pending system updates. It changes nothing. <code>aifw doctor</code> runs the machine checks, the health checks and the security checks, and prints one numbered list of findings with a fix beside each. It changes nothing too. Both end with a summary line, and return a non-zero exit code if a requirement is not met.</p>
+<p><code>aifw security-audit</code> checks the safety of the server: the firewall, the SSH settings, file permissions, the license, the emergency sign-in token, the sign-in service settings and pending system updates. It changes nothing. <code>aifw doctor</code> runs the machine checks, the health checks and the security checks, and prints one numbered list of findings with a fix beside each. It changes nothing too. Both end with a summary line, and return a non-zero exit code if a requirement is not met.</p>
+<p>The marks in the output:</p>
+<table>
+<thead>
+<tr>
+<th>Mark</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>✓</code></td>
+<td>The check ran and passed. Nothing to do.</td>
+</tr>
+<tr>
+<td><code>!</code></td>
+<td>A recommendation. The check ran and answered no. The server works.</td>
+</tr>
+<tr>
+<td><code>✗</code></td>
+<td>A requirement is not met. This also covers <code>could not check</code>: the check could not run, so nothing is known either way. Treat it as unfinished work, not as a pass.</td>
+</tr>
+</tbody>
+</table>
+<p>Several rows can have one cause. Fix the cause, not the rows. The rows that are most often not green are explained in <a href="troubleshooting.html#a-health-check-is-not-green">Troubleshooting</a>.</p>
 <h2 id="backups">Backups<a class="headerlink" href="#backups" title="Permanent link">&para;</a></h2>
 <p>The database holds everything: workspaces, devices, audit history and usage statistics. Back it up and keep the backups <strong>away from the server</strong>.</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>aifw<span class="w"> </span>backup
@@ -1879,9 +1925,12 @@ sudo<span class="w"> </span>aifw<span class="w"> </span>status
 </code></pre></div>
 <ul>
 <li>Take a snapshot or a backup first. <code>aifw upgrade</code> also makes a backup before it changes anything, and stops if that backup fails.</li>
+<li>Without <code>--version</code>, in a terminal, the command opens a list of versions to choose from. Without a terminal (in a script or a timer) it changes nothing, prints the command to run, and ends with exit code 1. A script must name the version.</li>
+<li>If the server already runs the chosen version, the command says that there is nothing to upgrade. It takes no backup and restarts nothing.</li>
 <li>The database is upgraded automatically. Updates are additive, so a server upgrade does not reject or lose data from computers that already use ScienceSoft On-Device AI Firewall.</li>
 <li>After the upgrade, check <code>https://&lt;your-address&gt;/health</code>.</li>
-<li><code>aifw upgrade</code> does not apply new sign-in settings. After an upgrade that adds them, run <code>sudo aifw setup</code> once. See <a href="aifw-reference.html#aifw-upgrade">aifw commands</a>.</li>
+<li><code>aifw upgrade</code> does not apply new sign-in settings by itself. At the end it lists the missing ones and, in a terminal, offers to apply them (the default answer is no). In a script, add <code>--harden</code> to apply them without asking. Key-only SSH sign-in is never turned on this way. If the sign-in checks still say <code>could not check</code>, run <code>sudo aifw setup</code> once. See <a href="aifw-reference.html#aifw-upgrade">aifw commands</a>.</li>
+<li><code>aifw upgrade</code> does not turn on central logs and does not move the folder for metrics and logs.</li>
 </ul>
 <h2 id="roll-back">Roll back<a class="headerlink" href="#roll-back" title="Permanent link">&para;</a></h2>
 <p>If the new version does not work, go back to the previous one:</p>
@@ -1891,7 +1940,13 @@ sudo<span class="w"> </span>aifw<span class="w"> </span>status
 <h2 id="re-running-setup">Re-running setup<a class="headerlink" href="#re-running-setup" title="Permanent link">&para;</a></h2>
 <p>Running <code>aifw setup</code> again is safe. It checks every part of the installation and repairs what has drifted, without touching your data, and offers your previous answers. Use <code>aifw setup --check</code> first to see what would change. Setup does not change the public address, the version or the administrator e-mail of a server that is already set up. It stops and names the setting. To move to a newer version, use <code>aifw upgrade</code>. See <a href="install.html#step-4-run-setup">Install the server</a>.</p>
 <h2 id="monitoring">Monitoring<a class="headerlink" href="#monitoring" title="Permanent link">&para;</a></h2>
-<p>The installation includes Grafana (dashboards), Prometheus (metrics, kept for 30 days by default), Alertmanager (alerts), and Loki and Alloy (logs). None of them is on the public address. <code>sudo aifw monitoring retention</code> changes how long metrics and logs are kept. Prometheus is reachable only inside the server's own network, so you cannot open it from outside.</p>
+<p>The installation includes Grafana (dashboards), Prometheus (metrics, kept for 30 days by default), Alertmanager (alerts), Loki (central logs) and Alloy (the collection agent). None of them is on the public address. Prometheus is reachable only inside the server's own network, so you cannot open it from outside.</p>
+<div class="admonition warning">
+<p class="admonition-title">Two paths answer without a sign-in</p>
+<p>The paths <code>/metrics</code> and <code>/metrics/fleet</code> of the server answer without a sign-in, also through the public address. The bundled web server does not restrict them. They carry only aggregate counters and the identifiers of workspaces and devices. If the server can be reached from the internet, block these two paths on your own reverse proxy or firewall.</p>
+</div>
+<p><strong>Central logs are off by default.</strong> Loki runs but stays empty, and Alloy collects only the metrics until you turn central logs on with <code>sudo aifw monitoring logs --on</code>. Then the logs of the server's own services are kept on the server and can be searched in Grafana.</p>
+<p><code>sudo aifw monitoring retention</code> changes how long metrics and logs are kept. <code>sudo aifw monitoring data-dir &lt;folder&gt;</code> keeps them in another folder, for example on a separate disk.</p>
 <ul>
 <li><strong>The dashboard</strong> "ai-firewall — Production Overview" shows whether the server answers, how long <code>/health</code> takes, the database connections and size, and how many computers are in a degraded protection state.</li>
 <li><strong>Alert rules ship with the server</strong>, for example a disk, memory or database problem, a stopped service, many computers that stopped reporting, and a computer whose protection has been degraded for a long time. Alerts are sent by e-mail to the address in <code>AIFW_ALERT_EMAIL_TO</code> (by default the administrator address given at setup), through the mail settings of the server. The alert for many computers that stopped reporting is sent only in working hours.</li>
@@ -1900,7 +1955,7 @@ sudo<span class="w"> </span>aifw<span class="w"> </span>status
 <p>Grafana is reached through an SSH tunnel, in the same way as the Keycloak console. It is published on the server's own loopback address only, never on the network.</p>
 <ol>
 <li>
-<p>On your own computer, open the tunnel and keep it running:</p>
+<p>On your own computer, open the tunnel and keep it running. Local port 3000 must be free, and the local port must stay <code>3000</code>: Grafana builds its sign-in address from it, so a tunnel on another local port breaks the sign-in.</p>
 <div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>-N<span class="w"> </span>-L<span class="w"> </span><span class="m">3000</span>:127.0.0.1:3000<span class="w"> </span>&lt;user&gt;@&lt;server&gt;
 </code></pre></div>
 </li>
@@ -1908,9 +1963,63 @@ sudo<span class="w"> </span>aifw<span class="w"> </span>status
 <p>Open <code>http://127.0.0.1:3000</code> in your browser. Use exactly that address, with <code>127.0.0.1</code>, not <code>localhost</code>.</p>
 </li>
 <li>Sign in with your personal account through Keycloak. Only <code>super-admin</code> accounts are accepted. Every other role is refused, because the dashboard shows the computers of every workspace.</li>
-<li>In an emergency, you can sign in with the local account <code>admin</code>. Its password is in the settings file as <code>GRAFANA_ADMIN_PASSWORD</code>, and in <code>credentials.txt</code> if you kept it.</li>
+<li>In an emergency, you can sign in with the local account <code>admin</code>. Its password is in the settings file as <code>GRAFANA_ADMIN_PASSWORD</code>, and in <code>credentials.txt</code> if you kept it. This account works also when Keycloak is down.</li>
 </ol>
 <p><code>aifw upgrade</code> sets this up on a server that was installed earlier. If its sign-in step fails, the upgrade still finishes. It then prints a warning with the cause and the <code>aifw setup</code> command that completes it.</p>
+<h2 id="server-logs">Server logs<a class="headerlink" href="#server-logs" title="Permanent link">&para;</a></h2>
+<p>The server's services run as Docker containers, and each container keeps its own log. Run the commands on the server, with <code>sudo</code> if your account is not in the <code>docker</code> group.</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>What to look for</th>
+<th>How to read it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The server (<code>ai-firewall-control-plane</code>)</td>
+<td>5xx errors, rejected audit batches, database update errors at start</td>
+<td><code>docker logs --since 1h ai-firewall-control-plane</code></td>
+</tr>
+<tr>
+<td>The admin portal (<code>ai-firewall-admin-portal</code>)</td>
+<td>4xx and 5xx errors</td>
+<td><code>docker logs ai-firewall-admin-portal</code></td>
+</tr>
+<tr>
+<td>The sign-in service (<code>ai-firewall-keycloak</code>)</td>
+<td>Failed sign-ins, start-up errors</td>
+<td><code>docker logs ai-firewall-keycloak</code></td>
+</tr>
+<tr>
+<td>The database (<code>ai-firewall-pg</code>)</td>
+<td>Errors, connection limit</td>
+<td><code>docker logs ai-firewall-pg</code></td>
+</tr>
+<tr>
+<td>All services at once</td>
+<td></td>
+<td><code>docker compose -f /opt/ai-firewall/docker/docker-compose.prod.yml logs</code></td>
+</tr>
+<tr>
+<td>The machine and the backup job</td>
+<td>Disk space, container restarts, out-of-memory kills, SSH sign-ins, a backup that failed or did not run</td>
+<td><code>journalctl</code>, <code>docker events</code>, <code>df -h</code></td>
+</tr>
+<tr>
+<td>Your own reverse proxy, if you have one</td>
+<td>502 and 504 errors, TLS errors</td>
+<td>The proxy's own logs, on the proxy host</td>
+</tr>
+<tr>
+<td>Diagnostic logs of a computer</td>
+<td>Agent errors</td>
+<td>The device page in the admin portal, tab <strong>Logs</strong>. See <a href="../fleet/devices-and-groups.html">Devices and groups</a></td>
+</tr>
+</tbody>
+</table>
+<p>Container logs are rotated, so old lines disappear after a while. To keep the logs of the server's own services and search them in Grafana, turn on central logs (see <a href="#monitoring">Monitoring</a>).</p>
 
 
 
