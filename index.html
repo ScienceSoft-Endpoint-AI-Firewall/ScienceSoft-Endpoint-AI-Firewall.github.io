@@ -93,7 +93,7 @@
         
           { "@type": "Question", "name": "Does our data go to ScienceSoft?", "acceptedAnswer": { "@type": "Answer", "text": "No. In a normal installation you run the server yourself, on your own machine, so what the program records stays with you. In a trial, the server may be run by ScienceSoft, and then ScienceSoft can see what that trial workspace records." } },
         
-          { "@type": "Question", "name": "We already have a DLP system. Why do we need this as well?", "acceptedAnswer": { "@type": "Answer", "text": "They do different jobs. A classic DLP decides whether a file or a paste may leave the company at all. We work only on the path to AI services, and you choose what happens there. There are three settings: Record only (nothing is changed, everything is recorded), Replace (private details are replaced before the message leaves the computer, so people keep using AI) and Block (the message is stopped). Policies then apply them to each AI service and each type of data. By default replaced details become labels such as [PERSON]; an administrator can switch on realistic stand-ins instead, so the AI sees a normal-looking name, and the employee gets the answer with the real values put back. Wherever a policy replaces or blocks, the real values do not reach the AI provider. The two complement each other. Because both tools look at what leaves the computer, the pilot is the place to check that they run side by side without conflict: try it on a test computer that has your DLP configuration." } },
+          { "@type": "Question", "name": "We already have a DLP system. Why do we need this as well?", "acceptedAnswer": { "@type": "Answer", "text": "They do different jobs. A classic DLP decides whether a file or a paste may leave the company at all. We work only on the path to AI services, and you choose what happens there. There are three settings: Record only (nothing is changed, everything is recorded), Replace (private details are replaced before the message leaves the computer, so people keep using AI) and Block (the message is stopped). Policies then apply them to each AI service and each type of data. By default replaced details become realistic stand-ins, so the AI sees a normal-looking name, and the employee gets the answer with the real values put back; an administrator can choose labels such as [PERSON] instead. Wherever a policy replaces or blocks, the real values do not reach the AI provider. The two complement each other. Because both tools look at what leaves the computer, the pilot is the place to check that they run side by side without conflict: try it on a test computer that has your DLP configuration." } },
         
           { "@type": "Question", "name": "Will it slow down our AI tools?", "acceptedAnswer": { "@type": "Answer", "text": "The check runs on the computer itself, before the message leaves, and replies stream back without waiting. Long conversations and large attachments take longer, and a picture takes longer still, because its text has to be read first. In the trial you can measure the delay on your own computers." } },
         
@@ -284,7 +284,7 @@
         <h1>Shadow AI is already at work in your company. Find it, and protect what it is sent.</h1>
         <p class="lp-lead">
           <strong>ScienceSoft On-Device AI Firewall</strong> is a small program on each work computer.
-          It shows which of 38 AI services your people use: ChatGPT, Claude, Gemini and more.
+          It shows which of 40 AI services your people use: ChatGPT, Claude, Gemini and more.
           When someone sends a message, a file or a picture to one of them,
           it finds personal and confidential details and <em>hides them first</em>.
           The AI still gets the question, without the private part.
@@ -311,7 +311,7 @@
       <p class="lp-sub">Teams try new AI tools every week, often with personal accounts and without asking. They only want to work faster. But a chat window does not warn anyone that a message holds a client's name, a price list or a card number, and once it is sent you cannot take it back. Nor can you show a client or an auditor how it was handled, if you never knew it happened.</p>
 
       <div class="lp-cards lp-cards--3">
-        <div class="lp-card lp-reveal"><div class="lp-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.6-6.5 9.5-6.5S21.5 12 21.5 12 17.9 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>See which AI tools are used</h3><p>The program recognises requests to 38 AI services. You see how many go to each one, and from how many people.</p></div>
+        <div class="lp-card lp-reveal"><div class="lp-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.6-6.5 9.5-6.5S21.5 12 21.5 12 17.9 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>See which AI tools are used</h3><p>The program recognises requests to 40 AI services. You see how many go to each one, and from how many people.</p></div>
         <div class="lp-card lp-reveal"><div class="lp-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2.2"/><circle cx="15.5" cy="12" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></div><h3>Decide what is allowed</h3><p>Allow an AI service with private details replaced, or block it. The decision is yours, for each service.</p></div>
         <div class="lp-card lp-reveal"><div class="lp-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="m9.8 14.5 2 2 3.6-4"/></svg></div><h3>Show how it was handled</h3><p>Every checked request leaves a record. It helps you show a client or an auditor how AI use was handled.</p></div>
       </div>
@@ -427,7 +427,7 @@
             <path class="d-cloud" d="M40 94h96a30 30 0 0 0 4-60 42 42 0 0 0-80-10 36 36 0 0 0-20 70z"/>
             <text class="d-cloud-t" x="86" y="64" text-anchor="middle">AI tool</text>
           </g>
-          <text class="d-lab" x="794" y="262" text-anchor="middle">38 AI services,</text>
+          <text class="d-lab" x="794" y="262" text-anchor="middle">40 AI services,</text>
           <text class="d-lab" x="794" y="280" text-anchor="middle">for example</text>
           <image class="d-logo" href="assets/ai-logos/claude.svg" x="736" y="298" width="28" height="28" aria-hidden="true"/>
           <image class="d-logo d-logo--mono" href="assets/ai-logos/openai.svg" x="780" y="298" width="28" height="28" aria-hidden="true"/>
@@ -685,7 +685,7 @@
   <section class="lp-section" id="tools">
     <div class="lp-wrap">
       <h2 class="lp-h2">Works with the AI tools your people use.</h2>
-      <p class="lp-sub">At the time of writing, 38 AI services are covered: chat apps and the programming interfaces (APIs) of AI vendors. The list grows with new versions.</p>
+      <p class="lp-sub">At the time of writing, 40 AI services are covered: chat apps and the programming interfaces (APIs) of AI vendors. The list grows with new versions.</p>
       <ul class="lp-logos">
         <li><img src="assets/ai-logos/claude.svg" alt="" width="40" height="40" loading="lazy"><span>Claude</span></li>
         <li><img class="lp-logo--mono" src="assets/ai-logos/openai.svg" alt="" width="40" height="40" loading="lazy"><span>ChatGPT</span></li>
@@ -815,7 +815,7 @@
         
         <details class="lp-faq__item">
           <summary>We already have a DLP system. Why do we need this as well?</summary>
-          <p>They do different jobs. A classic DLP decides whether a file or a paste may leave the company at all. We work only on the path to AI services, and you choose what happens there. There are three settings: Record only (nothing is changed, everything is recorded), Replace (private details are replaced before the message leaves the computer, so people keep using AI) and Block (the message is stopped). Policies then apply them to each AI service and each type of data. By default replaced details become labels such as [PERSON]; an administrator can switch on realistic stand-ins instead, so the AI sees a normal-looking name, and the employee gets the answer with the real values put back. Wherever a policy replaces or blocks, the real values do not reach the AI provider. The two complement each other. Because both tools look at what leaves the computer, the pilot is the place to check that they run side by side without conflict: try it on a test computer that has your DLP configuration.</p>
+          <p>They do different jobs. A classic DLP decides whether a file or a paste may leave the company at all. We work only on the path to AI services, and you choose what happens there. There are three settings: Record only (nothing is changed, everything is recorded), Replace (private details are replaced before the message leaves the computer, so people keep using AI) and Block (the message is stopped). Policies then apply them to each AI service and each type of data. By default replaced details become realistic stand-ins, so the AI sees a normal-looking name, and the employee gets the answer with the real values put back; an administrator can choose labels such as [PERSON] instead. Wherever a policy replaces or blocks, the real values do not reach the AI provider. The two complement each other. Because both tools look at what leaves the computer, the pilot is the place to check that they run side by side without conflict: try it on a test computer that has your DLP configuration.</p>
         </details>
         
         <details class="lp-faq__item">

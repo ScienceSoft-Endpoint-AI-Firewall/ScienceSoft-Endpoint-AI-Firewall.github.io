@@ -1052,6 +1052,34 @@
   
   
     <li class="md-nav__item">
+      <a href="mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="windows.html" class="md-nav__link">
         
   
@@ -1199,6 +1227,17 @@
     <span class="md-ellipsis">
       
         What the installer does
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updates
       
     </span>
   </a>
@@ -1784,6 +1823,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#remove-the-agent" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1812,6 +1862,10 @@
 
 
 <h1 id="macos">macOS<a class="headerlink" href="#macos" title="Permanent link">&para;</a></h1>
+<div class="admonition warning">
+<p class="admonition-title">Do not roll out to Macs with an MDM yet</p>
+<p>An MDM can install the package, but a person must approve the certificate on each Mac. Until then the Mac keeps AI services blocked. See <a href="mdm.html#macos-do-not-roll-out-with-an-mdm-yet">Deploy with an MDM</a>.</p>
+</div>
 <p>ScienceSoft On-Device AI Firewall for macOS runs on <strong>Apple silicon</strong> Macs (M1 or newer). There is no Intel version.</p>
 <h2 id="the-installer">The installer<a class="headerlink" href="#the-installer" title="Permanent link">&para;</a></h2>
 <table>
@@ -1834,7 +1888,7 @@
 </table>
 <p>Use the <code>.pkg</code> for managed deployment. It installs for the whole Mac, never for one user only.</p>
 <h2 id="the-enrolment-key-goes-in-a-file-not-in-the-command">The enrolment key goes in a file, not in the command<a class="headerlink" href="#the-enrolment-key-goes-in-a-file-not-in-the-command" title="Permanent link">&para;</a></h2>
-<p>On macOS the installer takes <strong>no arguments</strong>. The enrolment key and the server address are read from a file that you create <strong>before</strong> you run the installer:</p>
+<p>On macOS the installer takes <strong>no arguments</strong>. The enrolment key and the server address are read from a file that you create, best <strong>before</strong> you run the installer:</p>
 <div class="highlight"><pre><span></span><code>/Library/Application Support/ai-firewall/enrollment.json
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">&quot;fleetUrl&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://ai-firewall.example.com&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;token&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;enrolment-key&gt;&quot;</span><span class="p">}</span>
@@ -1842,17 +1896,18 @@
 <ul>
 <li>The address must be <code>https://</code>. The key must be plain text without spaces.</li>
 <li>The file must belong to <code>root</code>, group <code>wheel</code>, and be readable by <code>root</code> only (mode <code>0600</code>). It holds the key.</li>
-<li>The installer copies the address and the key into a protected settings file. The file <code>enrollment.json</code> stays on the Mac with the key in it. Keep it readable by <code>root</code> only, or delete it after the install if your policy asks for that.</li>
+<li>The installer gives the address and the key to the protection service. Then it removes the key from <code>enrollment.json</code>. The address stays in the file.</li>
 <li>The installer ignores an address or key that it considers invalid, and the Mac is then not enrolled. Use printable ASCII only. The key can be up to 4096 characters and the address up to 2048. The address must not contain <code>?</code>, <code>#</code>, <code>@</code> or <code>..</code>.</li>
-<li>The file is read when the package is installed. To change the address or the key later, write the new file and install the package again.</li>
+<li>Write the file before you install the package. A file written after the install is also read, as long as the Mac has not joined your workspace. To move a Mac that has already joined, write the new file and install the package again.</li>
 </ul>
-<p>Your management tool must create this file on every Mac <strong>before</strong> it installs the package.</p>
+<p>Your management tool should create this file on every Mac <strong>before</strong> it installs the package.</p>
 <h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
 <p>From the command line, as an administrator:</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>installer<span class="w"> </span>-pkg<span class="w"> </span>AI-Firewall-&lt;version&gt;-arm64.pkg<span class="w"> </span>-target<span class="w"> </span>/
 </code></pre></div>
 <p>The target must be <code>/</code>, the system volume.</p>
 <h2 id="jamf-pro">Jamf Pro<a class="headerlink" href="#jamf-pro" title="Permanent link">&para;</a></h2>
+<p>Use this only for a small pilot, where a person then approves the certificate on each Mac. See the warning at the top of this page.</p>
 <ol>
 <li>Upload the <code>.pkg</code> to Jamf.</li>
 <li>Add a script, or a file-deployment step, that creates <code>enrollment.json</code> as described above, with your server address and key.</li>
@@ -1864,24 +1919,33 @@
 <h2 id="what-the-installer-does">What the installer does<a class="headerlink" href="#what-the-installer-does" title="Permanent link">&para;</a></h2>
 <p>It runs as root and:</p>
 <ul>
-<li>creates a certificate for this Mac and trusts it in the System keychain. If trusting fails, your MDM must deliver a trust profile, or an administrator must approve it;</li>
+<li>creates a certificate for this Mac and tries to trust it in the System keychain. From an install script, macOS refuses this without a person. The certificate is different on each Mac, so one profile from your MDM cannot trust it for the whole fleet. Until a person who can give an administrator password approves it, the Mac keeps AI services blocked. The installer log <code>/var/log/install.log</code> says <code>CA trust: trusted</code> or <code>CA trust: NOT trusted</code>;</li>
 <li>installs the background services;</li>
 <li>sets the <strong>automatic proxy configuration</strong> of every network connection to the local firewall. <strong>This replaces an automatic proxy setting that your company already has.</strong></li>
 </ul>
-<p>The agent needs no Full Disk Access, Accessibility, Screen Recording or other privacy permission, and it installs no system extension or network extension. It installs launch daemons from the package. The one approval it can need is trust for its certificate, as described above: from an install script, macOS does not let the certificate be trusted without an MDM trust profile or an administrator's approval. On macOS 13 and later the system may also show a notice that background items were added. That notice is not a request for approval.</p>
+<p>The agent needs no Full Disk Access, Accessibility, Screen Recording or other privacy permission. It installs launch daemons from the package. The one approval it needs is trust for its certificate, as described above: a person who can give an administrator password opens the <code>.pkg</code> on the Mac and approves the prompt. This also works after an install from an MDM. The package also carries a network extension. It is used only if your workspace chooses <strong>Kernel extension</strong> for Macs; then macOS asks the person at each Mac to allow it, with an administrator password. A Mac does not report kernel mode as in force while its protection is not running. On macOS 13 and later the system may also show a notice that background items were added. That notice is not a request for approval.</p>
 <p>ScienceSoft On-Device AI Firewall does not provide a configuration profile (<code>.mobileconfig</code>). The profiles that you may find for other ScienceSoft products do not work with it.</p>
+<h2 id="updates">Updates<a class="headerlink" href="#updates" title="Permanent link">&para;</a></h2>
+<p>The app's own updater installs only a build that is newer than the one installed.</p>
+<p><strong>When protection is down, AI requests wait and then fail.</strong> While the protection service is stopped or restarting, for example during an update, AI requests are held and then fail. They do not go to the AI service unprotected. Chrome and Firefox take about 30 seconds to give up, so for that time a page can seem to hang.</p>
+<div class="admonition warning">
+<p class="admonition-title">Update when people are not using AI tools</p>
+<p>The update that installs 2.4.8 is not fully covered: while the installer restarts the protection service, AI requests from Safari and other apps that use Apple's networking can go out unprotected, not inspected and not recorded, for some seconds. About 13 seconds were measured on an earlier update. Later updates close most of this gap, but not all of it.</p>
+</div>
 <h2 id="remove-the-agent">Remove the agent<a class="headerlink" href="#remove-the-agent" title="Permanent link">&para;</a></h2>
 <p>Run the uninstall script that comes with the app, as root:</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span><span class="s2">&quot;/Applications/AI Firewall.app/Contents/Resources/uninstall.command&quot;</span>
 </code></pre></div>
 <p>It removes the app, the services, the certificate and the proxy setting if it points at ScienceSoft On-Device AI Firewall. It also removes the managed Claude Code and Codex settings of the firewall and, for the user who runs it, puts back the MCP servers and skills that the agent had removed from those tools.</p>
-<p><strong>The script asks you to type <code>remove</code>, and there is no switch to skip that.</strong> If it runs with no terminal, as it does in many management tools, it stops without changing anything, and it still returns exit code 0, so your tool shows success. Give it the answer on standard input:</p>
+<p><strong>The script asks you to type <code>remove</code>, and there is no switch to skip that.</strong> If it runs with no terminal, as it does in many management tools, it stops without changing anything and returns exit code 1. Give it the answer on standard input:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span>remove<span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span><span class="s2">&quot;/Applications/AI Firewall.app/Contents/Resources/uninstall.command&quot;</span>
 </code></pre></div>
 <p>Try this on a pilot Mac first.</p>
 <ul>
-<li><strong>The script always returns 0.</strong> Check the result in its output: for each item the last lines say that it is gone, or <code>STILL PRESENT</code> followed by the path.</li>
-<li><strong>Run by a tool as root, it cannot clean the home folders of the people who use the Mac.</strong> It removes the app, the services, the certificate in the System keychain and the proxy setting. The per-user data of each user (history, preferences, logs and the user's keychain entry) stays, and the user can remove it.</li>
+<li><strong>After a full run the script returns 0.</strong> Check the result in its output: for each item the last lines say that it is gone, or <code>STILL PRESENT</code> followed by the path.</li>
+<li><strong>Run by a tool as root,</strong> it also removes the data of the person who is signed in at the Mac at that moment. Other accounts on the Mac keep theirs. If nobody is signed in, no person's data is removed. The trust setting of the certificate stays, because removing it needs an administrator's approval at the Mac; the output says so.</li>
+<li>If the kernel extension was turned on, macOS asks for an administrator's password to remove it. A restart finishes the removal.</li>
+<li><strong>Use your MDM's script payload.</strong> Its "Remove App" or package "Uninstall" action deletes files and does not run this script.</li>
 <li><strong>Notice to your server.</strong> An uninstall reports the removal to the server only when it runs as root on a Mac that was installed from the package. In any other case the Mac stops reporting. Remove it from the portal.</li>
 </ul>
 

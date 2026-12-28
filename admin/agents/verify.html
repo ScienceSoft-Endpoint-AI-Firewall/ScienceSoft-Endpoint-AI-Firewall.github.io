@@ -1052,6 +1052,34 @@
   
   
     <li class="md-nav__item">
+      <a href="mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="windows.html" class="md-nav__link">
         
   
@@ -1768,11 +1796,19 @@
 <tbody>
 <tr>
 <td>The enrolment file exists</td>
-<td><code>%PROGRAMDATA%\ai-firewall\enrollment.json</code></td>
+<td><code>%PROGRAMDATA%\ai-firewall\enrollment.json</code>. After the install it holds the server address, but no longer the key. Only SYSTEM and Administrators can read it, so open it from an administrator's command prompt.</td>
 </tr>
 <tr>
 <td>The outcome of the installation</td>
 <td><code>%PROGRAMDATA%\ai-firewall\install-enrolment.log</code> says whether enrolment worked, or why it was skipped. It never contains the key.</td>
+</tr>
+<tr>
+<td>The protection service runs</td>
+<td>In an administrator's command prompt, <code>sc query ai-firewall-session-host</code> says <code>RUNNING</code>. Do not rely on the installer's exit code alone.</td>
+</tr>
+<tr>
+<td>The installer's events</td>
+<td>Application event log, source <strong>AI Firewall</strong>: event 124 (no server address), 169 (uninstall) and 170 (installer start).</td>
 </tr>
 <tr>
 <td>The app is connected</td>
@@ -1791,7 +1827,11 @@
 <tbody>
 <tr>
 <td>The file that you wrote</td>
-<td><code>/Library/Application Support/ai-firewall/enrollment.json</code></td>
+<td><code>/Library/Application Support/ai-firewall/enrollment.json</code>. It no longer contains the key after the install.</td>
+</tr>
+<tr>
+<td>The certificate was trusted</td>
+<td><code>/var/log/install.log</code> has the line <code>CA trust: trusted</code>.</td>
 </tr>
 <tr>
 <td>The app is connected</td>
@@ -1826,6 +1866,11 @@
 <td>Allow the address of your server from the computers.</td>
 </tr>
 <tr>
+<td>A Windows computer got its settings file after the install, but does not join</td>
+<td>The file or its folder can be changed by other accounts, or other accounts can read the key</td>
+<td>Let only SYSTEM and Administrators change the file and read the key. <code>%PROGRAMDATA%\ai-firewall\session-host-run.log</code> names the reason. See <a href="mdm.html#a-settings-file-instead-of-switches">A settings file instead of switches</a>.</td>
+</tr>
+<tr>
 <td>It joined once, and is now shown as offline</td>
 <td>The computer is off, or cannot reach the server</td>
 <td>Wait. Check the network.</td>
@@ -1839,6 +1884,16 @@
 <td>Computers installed before you replaced the key do not join</td>
 <td>They were installed with the old key</td>
 <td>Reinstall them with the new key.</td>
+</tr>
+<tr>
+<td>A Mac is in the portal, but AI tools do not open</td>
+<td>The certificate is not trusted: nobody approved it</td>
+<td>A person who can give an administrator password opens the <code>.pkg</code> on the Mac and approves the prompt. See <a href="mdm.html#macos-do-not-roll-out-with-an-mdm-yet">Deploy with an MDM</a>.</td>
+</tr>
+<tr>
+<td>The MDM says installed (code 3), but protection is off</td>
+<td>The installer could not finish locking down the app</td>
+<td>Reinstall into the default folder. On computers with App Control or restricted PowerShell, wait for a later version.</td>
 </tr>
 </tbody>
 </table>

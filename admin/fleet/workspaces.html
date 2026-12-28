@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Create and manage workspaces in the ScienceSoft On-Device AI Firewall admin portal: names, device limit, what a new workspace starts with, suspending, who can sign in, and the licence.">
+        <meta name="description" content="Create and manage workspaces in the ScienceSoft On-Device AI Firewall admin portal: seat limit, suspending and disabling, sign-in, people and user groups, retention, the SIEM export and the licence.">
       
       
       
@@ -1050,6 +1050,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../agents/mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../agents/windows.html" class="md-nav__link">
         
   
@@ -1314,15 +1342,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#device-limit" class="md-nav__link">
+  <a href="#seat-limit" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Device limit
+        Seat limit
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Device limit">
+    <nav class="md-nav" aria-label="Seat limit">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1353,6 +1381,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#disable-a-workspace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Disable a workspace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#data-and-retention" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1371,6 +1410,45 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#people-and-user-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        People and user groups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#send-audit-to-your-siem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Send audit to your SIEM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Send audit to your SIEM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#for-the-person-who-builds-the-collector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For the person who builds the collector
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1779,15 +1857,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#device-limit" class="md-nav__link">
+  <a href="#seat-limit" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Device limit
+        Seat limit
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Device limit">
+    <nav class="md-nav" aria-label="Seat limit">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1818,6 +1896,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#disable-a-workspace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Disable a workspace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#data-and-retention" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1836,6 +1925,45 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#people-and-user-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        People and user groups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#send-audit-to-your-siem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Send audit to your SIEM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Send audit to your SIEM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#for-the-person-who-builds-the-collector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For the person who builds the collector
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1868,7 +1996,7 @@
 
 
 <h1 id="workspaces">Workspaces<a class="headerlink" href="#workspaces" title="Permanent link">&para;</a></h1>
-<p>A workspace holds one organisation's computers, settings, keys and records. Setup creates the first one, named <code>main</code> unless you chose another name. Most servers need only that one.</p>
+<p>A workspace holds one organisation's computers, settings, keys and records. Setup creates the first one, named <code>main</code> unless you chose another name. Most servers need only that one. On a new server, the first administrator account belongs to the workspace the computers enrol into. An account added later has no workspace until an administrator gives it one. Servers set up before keep their accounts as they are.</p>
 <p>In the portal, a workspace is not one page with tabs. Its parts are on the pages where you do the job, and every page has the list <strong>Tenant</strong> at the top. Pick the workspace there. The workspace and the tab you are on are part of the address, so a reload or the browser's Back button keeps them.</p>
 <table>
 <thead>
@@ -1881,6 +2009,10 @@
 <tr>
 <td>Status, who can sign in, counters, trial</td>
 <td><strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>Overview</strong></td>
+</tr>
+<tr>
+<td>People and user groups</td>
+<td><strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>People</strong></td>
 </tr>
 <tr>
 <td>Settings the agents get, and their history</td>
@@ -1903,6 +2035,10 @@
 <td><strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>Data &amp; retention</strong></td>
 </tr>
 <tr>
+<td>Export of audit events to your SIEM</td>
+<td><strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>Integrations</strong></td>
+</tr>
+<tr>
 <td>Log of administrator changes</td>
 <td><strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>Admin log</strong></td>
 </tr>
@@ -1915,7 +2051,7 @@
 <p>The list of all workspaces, and the button that makes a new one, are under <strong>Platform</strong> &gt; <strong>Tenants</strong>. Only a <code>super-admin</code> sees <strong>Platform</strong>.</p>
 <h2 id="create-a-workspace">Create a workspace<a class="headerlink" href="#create-a-workspace" title="Permanent link">&para;</a></h2>
 <p>Only a <code>super-admin</code> can create a workspace. Open <strong>Platform</strong> &gt; <strong>Tenants</strong> and select <strong>+ New</strong>.</p>
-<p><img alt="The New workspace form with the fields Workspace name, Region, Fleet endpoint and Device limit (optional), and the buttons Provision and Cancel." src="../../assets/screenshots/fleet-new-workspace.png" /></p>
+<p><img alt="The New workspace form with the fields Workspace name, Region, Fleet endpoint and the optional limit, and the buttons Provision and Cancel." src="../../assets/screenshots/fleet-new-workspace.png" /></p>
 <p><em>The picture shows a test workspace. Names, addresses and IDs are examples.</em></p>
 <table>
 <thead>
@@ -1938,15 +2074,15 @@
 <td>The address the computers report to. The portal fills in your own server address. Keep it.</td>
 </tr>
 <tr>
-<td><strong>Device limit (optional)</strong></td>
-<td>Leave empty for no limit, or type a whole number from 1 to 100,000 to cap a pilot. See <a href="#device-limit">Device limit</a>.</td>
+<td><strong>Seat limit (optional)</strong></td>
+<td>Leave empty for no limit, or type a whole number from 1 to 100,000 to cap a pilot. See <a href="#seat-limit">Seat limit</a>.</td>
 </tr>
 </tbody>
 </table>
 <p>Select <strong>Provision</strong>. If it fails, the message starts with "Provision failed". On a new server the Setup guide can create the first workspace too.</p>
 <div class="admonition note">
 <p class="admonition-title">A workspace cannot be deleted</p>
-<p>There is no way to delete a workspace in the portal. You can <a href="#suspend-a-workspace">suspend it</a>.</p>
+<p>There is no way to delete a workspace in the portal. You can <a href="#suspend-a-workspace">suspend it</a> or <a href="#disable-a-workspace">disable it</a>.</p>
 </div>
 <h2 id="what-a-new-workspace-starts-with">What a new workspace starts with<a class="headerlink" href="#what-a-new-workspace-starts-with" title="Permanent link">&para;</a></h2>
 <p>A new workspace gets a starting set of settings, chosen once, when it is created. A standard server uses the set called <code>production-monitoring</code>; a trial server uses the set <code>trial</code>. Changing the set on the server later does not change workspaces that exist.</p>
@@ -1999,12 +2135,13 @@
 <li><strong>Counters.</strong> <strong>Online</strong>, <strong>Stale</strong>, <strong>Offline</strong> and <strong>Revoked</strong> count the computers by status. <strong>Total devices</strong> counts the computers, <strong>Audit entries</strong> the entries of the <strong>Admin log</strong>, and <strong>Active tokens</strong> and <strong>All tokens</strong> the enrolment keys (all = active, revoked and expired). Each counter opens the screen it is counted from, for example <strong>Online</strong> opens the device list filtered to online computers.</li>
 <li>A line under the counters says when the workspace was provisioned and when a computer was last active.</li>
 </ul>
-<h2 id="device-limit">Device limit<a class="headerlink" href="#device-limit" title="Permanent link">&para;</a></h2>
-<p>A device limit is meant for a pilot. Type a number to stop the workspace accepting more computers than that. The portal accepts a whole number from 1 to 100,000. Anything else is refused before the workspace is created.</p>
+<h2 id="seat-limit">Seat limit<a class="headerlink" href="#seat-limit" title="Permanent link">&para;</a></h2>
+<p>A seat limit is meant for a pilot. Type a number to stop the workspace taking more seats than that. The portal accepts a whole number from 1 to 100,000. Anything else is refused before the workspace is created.</p>
+<p>A <strong>seat</strong> is one person, on up to 3 computers, or one computer that no one signs in on. A person is the operating-system sign-in name that the computers of the workspace reported. For example, a person who uses a laptop and a desktop takes one seat. A computer no one signs in on, and a person's fourth computer, take a seat each.</p>
 <ul>
 <li>A workspace with a limit becomes a <strong>trial workspace</strong> with no end date. A <strong>Trial</strong> panel then appears on <strong>Overview</strong>.</li>
-<li>A computer counts toward the limit if it is not revoked and was seen in the last 30 days. A computer that is uninstalled still counts until it has been silent for 30 days, or you revoke it.</li>
-<li>When the limit is full, the next computer is refused, with the reason "Trial device limit reached" in <a href="enrolment-keys.html#computers-that-could-not-join">Join failures</a>. It keeps protecting its user on its own, as a standalone app.</li>
+<li>Only computers that are not revoked and were seen in the last 30 days count. A computer that is uninstalled still counts until it has been silent for 30 days, or you revoke it.</li>
+<li>When the limit is full, the next computer is refused, with the reason "Trial seat limit reached" in <a href="enrolment-keys.html#computers-that-could-not-join">Join failures</a>. It keeps protecting its user on its own, as a standalone app.</li>
 <li>To lift the limit, select <strong>Convert to a paid workspace</strong> in the <strong>Trial</strong> panel. This ends the limit and the trial period. Computers keep working. An <code>admin</code> of the workspace can do this.</li>
 </ul>
 <p>There is no control in the portal to set an end date or to change the limit later. Ask your ScienceSoft representative.</p>
@@ -2026,8 +2163,8 @@
 <td>The end date and how long is left, "Already ended", or "No end date recorded"</td>
 </tr>
 <tr>
-<td><strong>Devices in use</strong></td>
-<td>"N of LIMIT", with a bar. It counts computers active in the last 30 days</td>
+<td><strong>Seats in use</strong></td>
+<td>"N of LIMIT", with a bar. It counts the seats of the last 30 days</td>
 </tr>
 <tr>
 <td><strong>Renewal requests</strong></td>
@@ -2035,27 +2172,35 @@
 </tr>
 <tr>
 <td><strong>Convert to a paid workspace</strong></td>
-<td>Ends the trial period and its device limit. There is no confirmation question</td>
+<td>Ends the trial period and its seat limit. There is no confirmation question</td>
 </tr>
 </tbody>
 </table>
 <p><strong>When a trial ends.</strong> A trial with an end date stops on that date. The workspace then stops sending data to the server: no new computers, no reporting, no central policy. The computers already installed keep protecting their users locally. To bring them back, convert the workspace or have the trial extended.</p>
-<p>A banner above <strong>Devices</strong> and on the <strong>License</strong> page says where the trial stands. When 7 days or less are left, it warns that on the end date no new devices can join and the workspace stops recording what its devices send. <strong>Administration</strong> &gt; <strong>License</strong> also has a table <strong>Trial workspaces</strong> with each trial's standing, end date, device limit and whether it asked to continue.</p>
+<p>A banner above <strong>Devices</strong> and on the <strong>License</strong> page says where the trial stands. When 7 days or less are left, it warns that on the end date no new devices can join and the workspace stops recording what its devices send. <strong>Administration</strong> &gt; <strong>License</strong> also has a table <strong>Trial workspaces</strong> with each trial's standing, end date, seat limit and whether it asked to continue.</p>
 <h2 id="suspend-a-workspace">Suspend a workspace<a class="headerlink" href="#suspend-a-workspace" title="Permanent link">&para;</a></h2>
-<p>On <strong>Overview</strong>, <strong>Suspend tenant</strong> and <strong>Unsuspend tenant</strong> stop and start new joins. An <code>admin</code> of the workspace can do both. There is no confirmation question.</p>
+<p>On <strong>Overview</strong>, <strong>Suspend tenant</strong> and <strong>Unsuspend tenant</strong> stop and start new joins. Only a <code>super-admin</code> sees these buttons. There is no confirmation question. A suspended workspace disappears from the <strong>Tenant</strong> list on every page except <strong>Administration</strong> &gt; <strong>Organisation</strong>, where it is marked as suspended.</p>
 <div class="admonition warning">
 <p class="admonition-title">Suspending does not stop computers that have already joined</p>
 <p>A suspended workspace refuses only <strong>new</strong> computers. Computers that have joined keep reporting, receiving settings and being protected. No block-all configuration is sent to them, although the status card of a suspended workspace says "existing devices get BLOCK ALL config". To stop one computer, <a href="devices-and-groups.html#revoke-or-remove-a-computer">revoke it</a> and revoke the keys that could bring it back.</p>
 </div>
 <p>A computer refused because the workspace is suspended appears in <a href="enrolment-keys.html#computers-that-could-not-join">Join failures</a> with the reason "Organization is suspended".</p>
+<h2 id="disable-a-workspace">Disable a workspace<a class="headerlink" href="#disable-a-workspace" title="Permanent link">&para;</a></h2>
+<p>Disabling hides a workspace you no longer use, such as one made for a test. On <strong>Overview</strong>, a <code>super-admin</code> selects <strong>Disable workspace</strong> and confirms. The workspace disappears from the list of workspaces. Nothing is deleted: its devices, settings and audit history are kept.</p>
+<ul>
+<li>A workspace with enrolled computers cannot be disabled. Revoke or move them first. The portal greys out the button and says how many computers are enrolled.</li>
+<li>To find a disabled workspace, tick <strong>Show disabled workspaces</strong> on <strong>Platform</strong> &gt; <strong>Tenants</strong>. It is marked <strong>Disabled</strong>, and <strong>Enable</strong> lists it again.</li>
+<li>Disabling is not suspending. Suspending refuses new computers. Disabling only hides the workspace.</li>
+</ul>
 <h2 id="data-and-retention">Data and retention<a class="headerlink" href="#data-and-retention" title="Permanent link">&para;</a></h2>
 <p><strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>Data &amp; retention</strong> shows what the workspace receives from its computers and how long each kind of data is kept.</p>
 <ul>
 <li>The text at the top says that the original message never leaves the device. It names two limits: in <strong>Record only</strong> only machine secrets are replaced before a request goes to the AI service, and computers on app versions older than 2.2.6 may have sent values as typed.</li>
 <li><strong>What this workspace receives now</strong> is a read-only card: <strong>Conversation content</strong>, <strong>Capture statistics</strong>, <strong>Request metadata</strong>, <strong>Device logs</strong> and <strong>Evaluation capture</strong>. <strong>Edit in Agent config</strong> opens the settings behind it.</li>
 <li><strong>Retention periods</strong> lists each kind of data with its period, the <strong>Default</strong> and the <strong>Allowed</strong> range. To change a period, type the number of days and select <strong>Save</strong>. Only an administrator can change the periods. The periods and their defaults are in <a href="what-is-recorded.html#how-long-data-is-kept">How long data is kept</a>.</li>
-<li><strong>Set by the server operator</strong> lists the periods that are the same for every workspace and cannot be changed here: the admin and system audit logs, daily usage totals and device runtime logs. A period without limit is shown as "Kept forever".</li>
-<li><strong>Legal holds</strong> keep one computer's data past these periods, until the hold is released. An <code>admin</code> or an <code>auditor</code> can place and release a hold. A hold does not keep device runtime logs.</li>
+<li><strong>Set by the server operator</strong> lists the periods that are the same for every workspace and cannot be changed per workspace: the admin and system audit logs, daily usage totals and device runtime logs. A period without limit is shown as "Kept forever".</li>
+<li><strong>Server-wide settings.</strong> A <code>super-admin</code> has <strong>Edit</strong> under <strong>Set by the server operator</strong>. It changes those three periods and, for each kind of data, the default period and the allowed range (minimum and maximum) for every workspace. <strong>Save</strong> takes effect at the next retention pass, with no restart. If a workspace has saved a period outside the new range, the portal lists it first, and that workspace keeps the nearest allowed value. <strong>Use server default</strong> removes a saved value. Until someone saves here, the server's own environment settings apply, and each value says where it comes from.</li>
+<li><strong>Legal holds</strong> keep one computer's data past these periods, until the hold is released. An <code>admin</code>, an <code>analyst</code> or an <code>auditor</code> can place and release a hold. An <code>analyst</code> sees the rest of the page view only. A hold does not keep device runtime logs.</li>
 </ul>
 <h2 id="who-can-sign-in">Who can sign in<a class="headerlink" href="#who-can-sign-in" title="Permanent link">&para;</a></h2>
 <p><strong>Overview</strong> has a panel <strong>Who can sign in</strong>. It lists the people who can open this workspace and checks each one.</p>
@@ -2083,9 +2228,37 @@
 </table>
 <p><strong>Add a login</strong> needs a <code>super-admin</code> and a server that is allowed to create accounts. Fill in e-mail, first name, last name and <strong>Access</strong> (<code>admin</code>, <code>analyst</code> or <code>auditor</code>), then select <strong>Create login</strong>. The server makes a one-time password and shows it <strong>once</strong>. The person must change it at the first sign-in. If the server cannot create accounts, the panel says so and shows the steps to follow in the sign-in service. Then select <strong>Check</strong> to confirm. See <a href="../server/sign-in.html">Sign-in and roles</a> for the same steps in the sign-in service.</p>
 <p>Other actions on a row are <strong>Disable</strong>, <strong>Re-enable</strong> and <strong>Reset password</strong>. A disabled person is signed out at once, but pages that are already open can keep working for up to 15 minutes.</p>
+<h2 id="people-and-user-groups">People and user groups<a class="headerlink" href="#people-and-user-groups" title="Permanent link">&para;</a></h2>
+<p><strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>People</strong> lists the people of the workspace: the operating-system sign-in names that its computers reported. See <a href="what-is-recorded.html#the-status-report-and-the-list-of-sign-in-names">The status report and the list of sign-in names</a>.</p>
+<p>A <strong>user group</strong> is a named set of people. Use it in <a href="policies.html#policies-for-people">policies for people</a>, and to put the computers of those people in a group (see <a href="devices-and-groups.html#put-computers-in-a-group">Put computers in a group</a>).</p>
+<ul>
+<li>Under <strong>User groups</strong>, type a name and select <strong>Create</strong>.</li>
+<li><strong>Add names</strong> adds sign-in names to a group, one name on each line, up to 1000 at a time. In the table of people, the list <strong>Add to a group…</strong> adds one person.</li>
+<li><strong>Rename</strong> and <strong>Delete</strong> change or remove a group.</li>
+<li>A group that your company directory sends is marked "From your company directory" and cannot be changed here.</li>
+</ul>
+<p>Only an <code>admin</code> can change user groups. For other roles the tab is view only.</p>
+<h2 id="send-audit-to-your-siem">Send audit to your SIEM<a class="headerlink" href="#send-audit-to-your-siem" title="Permanent link">&para;</a></h2>
+<p>An <code>admin</code> can send the workspace's events to the organisation's SIEM on <strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>Integrations</strong>, in the section <strong>Audit export to SIEM</strong>.</p>
+<ul>
+<li><strong>Syslog destinations.</strong> Add the address of your SIEM's syslog receiver (UDP, TCP or TLS) and choose which events go there: <strong>Security</strong> (protection events, such as blocked and replaced requests; on by default), <strong>Admin</strong> (what administrators changed, and computers that joined, were revoked or deleted) and <strong>Device health</strong> (changes in the health of computers). Each destination shows <strong>Last delivered</strong>, <strong>Last error</strong> and <strong>Queue depth</strong>. <strong>Send test event</strong> checks the connection.</li>
+<li><strong>Pull tokens.</strong> If your SIEM collects events itself, select <strong>New token</strong> under <strong>Pull tokens</strong>. The token is shown only once: copy it at once. <strong>Rotate</strong> and <strong>Revoke</strong> replace or end it.</li>
+<li><strong>Maximum catch-up.</strong> Each pull token has a limit on how far back a returning collector catches up: 72 hours unless you change it. Set it in <strong>Maximum catch-up (hours)</strong> when you make the token, or later with <strong>Edit</strong> on its row, or tick <strong>No limit</strong>. A collector that comes back after a longer gap skips to the first event within the limit, and its page starts with a <strong>SIEM delivery gap</strong> event that says how many events were skipped and for what period. The column <strong>Last gap</strong> shows the newest gap of each token. The same event says when events were deleted under the retention period before the SIEM read them.</li>
+<li><strong>Sensitive document allowed.</strong> An allowed upload of a recognised type of document, or a confidential one, with no personal data found, is sent as the event <strong>Sensitive document allowed</strong>. Every pull token and every destination that takes all security events gets it. A destination that takes only a chosen list of events gets it only when you tick its box <strong>Sensitive document allowed</strong>.</li>
+<li>Events about administrator changes name who changed what and when. A change of settings names the settings, never their values.</li>
+</ul>
+<h3 id="for-the-person-who-builds-the-collector">For the person who builds the collector<a class="headerlink" href="#for-the-person-who-builds-the-collector" title="Permanent link">&para;</a></h3>
+<p>The pull API is <code>GET /api/v2/siem/events</code>, with the pull token. Its response changed in this version, and <strong>a collector written for the old format must be changed</strong> when the server is upgraded.</p>
+<ul>
+<li>Each response is one JSON document with <code>events</code>, <code>cursor</code>, <code>next</code>, <code>hasMore</code> and <code>catalogueVersion</code>, in both formats: <code>format=json</code> gives the events as objects, the default CEF gives them as strings.</li>
+<li><code>next</code> is the address of the following page. The same address is in a <code>Link</code> header. Poll with it, or with <code>after=&lt;cursor&gt;</code>.</li>
+<li>The old line-by-line JSON and CEF bodies and the headers <code>x-next-after</code> and <code>x-has-more</code> are gone. An error is <code>{"error":{"code","message"}}</code>.</li>
+<li>To fetch history, start with <code>since=</code> or <code>after=0</code>. Only that first page (up to 1,000 events) ignores the maximum catch-up. For a long history in full, use a token with <strong>No limit</strong>.</li>
+</ul>
+<p>A <code>super-admin</code> also has <strong>Platform</strong> &gt; <strong>SIEM</strong>, where the server sends its own log records, and <strong>Platform</strong> &gt; <strong>Update feed</strong>, which lists the installers on the server's update feed. Those pages are the same for every workspace.</p>
 <h2 id="licence-and-seats">Licence and seats<a class="headerlink" href="#licence-and-seats" title="Permanent link">&para;</a></h2>
 <p><strong>Administration</strong> &gt; <strong>License</strong> shows the licence of the whole server, not of one workspace.</p>
-<p><img alt="The License page: the licence state, the seats used against the limit, the expiry date and fingerprint, and the table Trial workspaces with each workspace's standing, end date and device limit." src="../../assets/screenshots/fleet-license.png" /></p>
+<p><img alt="The License page: the licence state, the seats used against the limit, the expiry date and fingerprint, and the table Trial workspaces with each workspace's standing, end date and limit." src="../../assets/screenshots/fleet-license.png" /></p>
 <p><em>The picture shows a test server. Names, the licence ID and the fingerprint are examples.</em></p>
 <table>
 <thead>
@@ -2101,7 +2274,7 @@
 </tr>
 <tr>
 <td><strong>Seats</strong></td>
-<td>Computers counted against the licence, with the percentage used. <strong>Healthy</strong> is below 90%, <strong>Approaching cap</strong> from 90% to 100%, <strong>Over cap</strong> above 100%</td>
+<td>Seats in use against the licence, with the percentage used. <strong>Healthy</strong> is below 90%, <strong>Approaching cap</strong> from 90% to 100%, <strong>Over cap</strong> above 100%</td>
 </tr>
 <tr>
 <td>Expiry date and fingerprint</td>
@@ -2109,15 +2282,17 @@
 </tr>
 </tbody>
 </table>
-<p>Seats are computers that are not revoked and were seen in the last 30 days, counted across all workspaces of the server.</p>
+<p>A seat is one person, on up to 3 computers, or one computer that no one signs in on (see <a href="#seat-limit">Seat limit</a>). Seats are counted over the last 30 days, across all workspaces of the server. Revoked computers do not count.</p>
+<p><strong>Who holds the seats.</strong> Select <strong>Show who holds them</strong> to see, for each workspace, every person by the sign-in name their computers reported, with the host names of those computers, and the computers that no person covers. The names are what the computers reported, as on the <strong>People</strong> tab.</p>
+<p>A person whose workspace is a trial sees only that trial, never the server's licence: the page is titled <strong>Trial</strong> and shows the end date and the seat limit of their workspace.</p>
 <ul>
-<li><strong>When the licence has run out or the seats are full</strong>, new computers cannot join. The refused computer works on its own and says so. Computers that have joined keep working.</li>
+<li><strong>When the licence has run out or the seats are full</strong>, new computers cannot join. <a href="enrolment-keys.html#computers-that-could-not-join">Join failures</a> then shows the reason "License has expired" or "All licensed seats are in use". The refused computer works on its own and says so. Computers that have joined keep working.</li>
 <li><strong>At exactly 100%</strong> new computers are already refused, even though the screen still says "Approaching cap".</li>
-<li><strong>Over the seat count</strong>, every computer of the server shows the notice "License device limit reached". The notice says the computer keeps protecting its user and is still reported to your workspace, and that your IT team can free a device or extend the licence. It shows no numbers.</li>
+<li><strong>Over the seat count</strong>, every computer of the server shows the notice "License seat limit reached". The notice says the computer keeps protecting its user and is still reported to your workspace, and that your IT team can free a device or extend the licence. It shows no numbers.</li>
 <li><strong>A new licence</strong> is read when the server starts. There is no way to upload one in the portal. To renew, run <code>aifw setup</code> again on the server and give the path of the new <code>.license</code> file (see <a href="../server/install.html">Install the server</a>), then check the <strong>License</strong> page.</li>
 <li><strong>A licence dated after the server's clock</strong> lets the server start, with a warning, but refuses new computers until the clock is right (use NTP) and the control plane is restarted. A missing, changed or wrong-key licence still stops the server.</li>
 </ul>
-<p>When the licence has a problem, the <strong>Devices</strong> screen shows a banner with the reason.</p>
+<p>When the licence has a problem, the <strong>Devices</strong> screen shows a banner with the reason. From 30 days before the end date of the licence, a banner says "License ending soon". A person whose workspace is a trial sees the banner of their trial instead.</p>
 
 
 

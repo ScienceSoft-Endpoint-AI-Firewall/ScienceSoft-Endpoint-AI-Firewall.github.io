@@ -16,7 +16,7 @@
         <link rel="prev" href="../server/troubleshooting.html">
       
       
-        <link rel="next" href="windows.html">
+        <link rel="next" href="mdm.html">
       
       
         
@@ -1176,6 +1176,34 @@
   
   
     <li class="md-nav__item">
+      <a href="mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="windows.html" class="md-nav__link">
         
   
@@ -1837,7 +1865,7 @@
 </tr>
 <tr>
 <td><strong>A way to deploy software</strong></td>
-<td>Microsoft Intune, Jamf, a Group Policy startup script, or any tool that can run an installer as administrator.</td>
+<td>Microsoft Intune, Jamf, a Group Policy startup script, or any tool that can run an installer as administrator. See <a href="mdm.html">Deploy with an MDM</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -1877,7 +1905,7 @@
 <li>If the key is wrong, the computer does not appear in the portal. It keeps working on its own, with the local default settings. Nothing is blocked, but the policy does not reach it.</li>
 <li><strong>To replace the key,</strong> make a new one in <em>Fleet</em> &gt; <em>Devices</em> &gt; <em>Enrollment tokens</em>, update your deployment, and then revoke the old key. More than one key can be active at once, so there is no gap.</li>
 <li><strong>A revoked or expired key stops only new joins.</strong> Computers that already joined keep working and keep their own credential. A computer that is reinstalled or enrolled again needs a key that is still active. A computer that tries a revoked key appears under <em>Join failures</em> in the portal.</li>
-<li>Installers or scripts that you already built with the old key no longer join computers. Update your deployment. The address and the key are read only when the agent is installed, so reinstall a computer to change them.</li>
+<li>Installers or scripts that you already built with the old key no longer join computers. Update your deployment. The address and the key are read when the agent is installed. A settings file that arrives later is also read, on Windows and macOS, as long as the computer has not joined yet. After a computer has joined, reinstall it to change them.</li>
 <li>To stop one computer, revoke that device in the portal. Revoking a key does not remove any computer.</li>
 </ul>
 <h2 id="what-the-installer-changes-on-a-computer">What the installer changes on a computer<a class="headerlink" href="#what-the-installer-changes-on-a-computer" title="Permanent link">&para;</a></h2>
@@ -1893,8 +1921,8 @@
 <p><strong>On macOS:</strong></p>
 <ul>
 <li>Installs the app in <code>/Applications</code>.</li>
-<li>Creates a certificate for this Mac and trusts it in the System keychain.</li>
-<li>Installs background services, and sets the automatic proxy setting of every network connection to the local firewall. <strong>This replaces an automatic proxy setting that your company already has.</strong></li>
+<li>Creates a certificate for this Mac and trusts it in the System keychain. This needs an administrator's approval at the Mac. Without it, the Mac keeps AI services blocked. An install from an MDM cannot give this approval. See <a href="mdm.html#macos-do-not-roll-out-with-an-mdm-yet">Deploy with an MDM</a>.</li>
+<li>Installs background services, and sets the automatic proxy setting of every network connection to the local firewall. <strong>This replaces an automatic proxy setting that your company already has.</strong> If the agent was installed with version 2.4.6 or later, uninstalling it puts back the automatic proxy setting that the Mac had before.</li>
 </ul>
 <p><strong>Network:</strong> the agent talks to your server address. It also downloads its detection models and updates. See <a href="#network-access">Network access</a> below.</p>
 <p>Uninstalling removes the certificate and the settings that ScienceSoft On-Device AI Firewall added. See <a href="windows.html#remove-the-agent">Windows</a> and <a href="macos.html#remove-the-agent">macOS</a>.</p>
@@ -1902,14 +1930,15 @@
 <p>The agent needs outbound HTTPS (port 443) to:</p>
 <ul>
 <li><strong>Your server address.</strong></li>
-<li><strong>The update address.</strong> The address built into the installer, unless you set another one with <code>/UPDATE_URL</code> on Windows or with <code>updateUrl</code> in <code>enrollment.json</code>. To take updates from your own server, publish the update feed there and set that address. It must start with <code>https://</code>.</li>
+<li><strong>The update address.</strong> To take updates from your own server, publish the update feed there. On Windows, give its address with <code>/UPDATE_URL</code>. It must start with <code>https://</code>. If your IT team deploys every version itself, turn on <strong>Managed By IT</strong> (see <a href="mdm.html#update-to-a-new-version">Deploy with an MDM</a>): the app then downloads no updates.</li>
 <li><strong><code>huggingface.co</code>,</strong> where it downloads its detection models. Hugging Face also serves large files from its own download addresses, under <code>huggingface.co</code> and <code>hf.co</code>. Allow those names too. Test this from a pilot computer on a network that blocks everything by default. The agent checks every model file against a fixed hash after the download.</li>
 </ul>
 <p>The agent opens no inbound connections from the network. It listens only on the computer itself (<code>127.0.0.1</code>).</p>
 <h2 id="what-the-employee-sees">What the employee sees<a class="headerlink" href="#what-the-employee-sees" title="Permanent link">&para;</a></h2>
-<p>With a silent installation, the employee sees nothing during the installation. The app starts in the tray (the Windows notification area, or the macOS menu bar), and the tray icon shows the protection state. The employee cannot stop protection or remove it. See the <a href="../../index.html">User Guide</a> for what the app shows.</p>
+<p>With a silent installation, the employee sees nothing during the installation. When the person signs in, the app starts in the tray (the Windows notification area, or the macOS menu bar), and the tray icon shows the protection state. If the app is opened in another way, for example right after the installation, its window opens. To start it in the tray always, put a file <code>launch.json</code> with the content <code>{ "startHidden": true }</code> in <code>%ProgramData%\ai-firewall\</code> on Windows or in <code>/Library/Application Support/ai-firewall/</code> on macOS. The employee cannot stop protection or remove it. See the <a href="../../index.html">User Guide</a> for what the app shows.</p>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <ul>
+<li><a href="mdm.html">Deploy with an MDM</a></li>
 <li><a href="windows.html">Windows</a></li>
 <li><a href="macos.html">macOS</a></li>
 <li><a href="verify.html">Check that computers joined</a></li>
@@ -1970,13 +1999,13 @@
         
         
           
-          <a href="windows.html" class="md-footer__link md-footer__link--next" aria-label="Next: Windows">
+          <a href="mdm.html" class="md-footer__link md-footer__link--next" aria-label="Next: Deploy with an MDM">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Windows
+                Deploy with an MDM
               </div>
             </div>
             <div class="md-footer__button md-icon">

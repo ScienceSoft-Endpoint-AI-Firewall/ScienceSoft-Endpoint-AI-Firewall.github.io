@@ -1050,6 +1050,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../agents/mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../agents/windows.html" class="md-nav__link">
         
   
@@ -1840,7 +1868,7 @@
 <h2 id="revoke-a-key">Revoke a key<a class="headerlink" href="#revoke-a-key" title="Permanent link">&para;</a></h2>
 <p>Select <strong>Revoke</strong> on the row and confirm. The key stops working for <strong>new</strong> joins at once. Computers that already joined keep working and keep their own credential. Revoking a key does not remove any computer. See <a href="devices-and-groups.html#revoke-or-remove-a-computer">Devices and groups</a> to stop one.</p>
 <h2 id="what-happens-when-a-computer-joins">What happens when a computer joins<a class="headerlink" href="#what-happens-when-a-computer-joins" title="Permanent link">&para;</a></h2>
-<p>The agent sends the key and a few facts about the computer to the server. The server checks the key, the licence and, for a trial workspace, the device limit. If all is well, the computer gets a credential of its own and appears in <strong>Devices</strong>. From then on it uses only that credential. A key that is unknown, revoked or expired is refused, and so is a key of a suspended workspace.</p>
+<p>The agent sends the key and a few facts about the computer to the server. The server checks the key, the licence and, for a trial workspace, the seat limit. If all is well, the computer gets a credential of its own and appears in <strong>Devices</strong>. From then on it uses only that credential. A key that is unknown, revoked or expired is refused, and so is a key of a suspended workspace.</p>
 <p>Your deployment gives the agent the server address and the key. See <a href="../agents/windows.html">Windows</a> and <a href="../agents/macos.html">macOS</a>. A computer that has only one of the two works on its own, as <strong>Local only</strong>.</p>
 <p><strong>A revoked computer that joins again with a key that still works is let back in</strong>, and its revocation is cleared. So revoking a computer does not keep it out while an active key exists. Revoke the key as well.</p>
 <h2 id="computers-that-could-not-join">Computers that could not join<a class="headerlink" href="#computers-that-could-not-join" title="Permanent link">&para;</a></h2>
@@ -1910,11 +1938,11 @@
 <td>Upgrade the server</td>
 </tr>
 <tr>
-<td><strong>Trial has ended</strong>, <strong>Trial device limit reached</strong></td>
-<td>Convert the workspace, or ask your ScienceSoft representative</td>
+<td><strong>Trial has ended</strong>, <strong>Trial seat limit reached</strong></td>
+<td>Convert the workspace, or ask your ScienceSoft representative. A seat is one person on up to 3 computers, or one computer no one signs in on. See <a href="workspaces.html#seat-limit">Seat limit</a></td>
 </tr>
 <tr>
-<td><strong>License has expired</strong>, <strong>All licensed devices are in use</strong>, <strong>License could not be verified</strong></td>
+<td><strong>License has expired</strong>, <strong>All licensed seats are in use</strong>, <strong>License could not be verified</strong></td>
 <td>See <a href="workspaces.html#licence-and-seats">Licence and seats</a></td>
 </tr>
 </tbody>

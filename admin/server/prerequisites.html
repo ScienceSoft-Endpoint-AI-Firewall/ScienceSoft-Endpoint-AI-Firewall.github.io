@@ -1182,6 +1182,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../agents/mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../agents/windows.html" class="md-nav__link">
         
   
@@ -1829,10 +1857,10 @@
 <p>You get a <strong>welcome email</strong>. It contains:</p>
 <ul>
 <li>the <strong>registry access details</strong>: a name and a token. The installer needs them to download the software;</li>
-<li>the <strong>license file</strong> for your organisation (a file that ends in <code>.license</code>);</li>
 <li>the installer script <strong><code>install.sh</code></strong>.</li>
 </ul>
 <p>The software is not available for anonymous download. You need the registry access details to install it.</p>
+<p>You also need a <strong>license file</strong> (a file that ends in <code>.license</code>). A license is issued for one installation. Setup shows this server's <strong>installation ID</strong> before it asks for the license file: send that ID to ScienceSoft when you request the license. If you do not have the license yet, stop setup at that question (Ctrl-C) and run it again when the license arrives. The ID stays the same. Moving to a new server later needs a re-issued license.</p>
 <h2 id="the-server">The server<a class="headerlink" href="#the-server" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1861,7 +1889,7 @@
 <tr>
 <td><strong>Free disk</strong></td>
 <td>20 GB</td>
-<td>100 GB (the database, logs and metrics share it), and more as audit history grows. You can keep metrics and logs on a separate disk with <code>aifw monitoring data-dir</code></td>
+<td>100 GB (the database, logs and metrics share it), and more as audit history grows. You can keep metrics and logs on a separate disk with <code>aifw monitoring data-dir</code>, and the database with <code>aifw database data-dir</code></td>
 </tr>
 <tr>
 <td><strong>Software</strong></td>
@@ -1915,7 +1943,7 @@
 <h2 id="before-you-start">Before you start<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>Take a snapshot or backup of the server</strong>, immediately before the installation. This is required: setup cannot change the public address, the version or the first administrator later. To change one of them, restore the snapshot and run setup again from a clean state.</li>
-<li>Have the <strong>license file</strong> and the <strong>registry access details</strong> at hand.</li>
+<li>Have the <strong>registry access details</strong> at hand, and the <strong>license file</strong> issued for this server's installation ID if you already have it.</li>
 <li>Copy <code>install.sh</code> to the server.</li>
 <li>If you will use your own certificate, have the <strong>certificate and its key</strong> on the server, readable by the user who runs the installation.</li>
 <li>If the server's certificate, or the certificate of your ADFS server, comes from your own certificate authority, keep that authority's <strong>root certificate</strong> (PEM) on the server too.</li>

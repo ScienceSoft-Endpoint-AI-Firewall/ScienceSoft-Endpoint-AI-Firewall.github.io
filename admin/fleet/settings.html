@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Change what ScienceSoft On-Device AI Firewall agents do: protection modes, Agent config, config history, policy rules, never-replaced text, custom patterns, and what a computer does offline.">
+        <meta name="description" content="Change what ScienceSoft On-Device AI Firewall agents do: protection modes, Agent config, config history, stand-ins, firewall and policy rules, custom patterns, and what a computer does offline.">
       
       
       
@@ -1050,6 +1050,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../agents/mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../agents/windows.html" class="md-nav__link">
         
   
@@ -1492,6 +1520,28 @@
     <span class="md-ellipsis">
       
         What each setting does on this product
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stand-ins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stand-ins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#firewall-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firewall rules
       
     </span>
   </a>
@@ -1975,6 +2025,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#stand-ins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stand-ins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#firewall-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firewall rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#what-a-computer-does-before-it-reaches-the-server" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2063,7 +2135,7 @@
 <li><strong>Settings</strong> are values in sections such as <code>firewall</code>, <code>dlp</code> and <code>secrets</code>. You change them on <strong>Protect</strong> &gt; <strong>Agent config</strong>. This page covers them.</li>
 <li><strong>Policies</strong> say, for each AI service, whether it is allowed, what happens to data, and which uploads are allowed. You change them on <strong>Protect</strong> &gt; <strong>Policies</strong>. See <a href="policies.html">Policies</a>.</li>
 </ul>
-<p>Both reach a computer on its next check. An <code>admin</code> or <code>super-admin</code> can change them. For anyone else the buttons look active, but the server refuses.</p>
+<p>Both reach a computer on its next check. An <code>admin</code> or <code>super-admin</code> can change settings. An <code>analyst</code> can publish policies but not change settings: for an <code>analyst</code> the <strong>Agent config</strong> page is view only, with its buttons greyed out.</p>
 <h2 id="protection-modes">Protection modes<a class="headerlink" href="#protection-modes" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2107,7 +2179,8 @@
 </li>
 <li>The list <strong>Sections</strong> is on the left. Each section is a card with its fields. A <strong>Changed</strong> badge marks a field you changed, and <strong>Clear</strong> removes it. Changes stay on the page until you publish them.</li>
 <li><strong>Validate</strong> and <strong>Publish</strong> appear only after you change a field. Select <strong>Validate</strong>. When it says "Looks good", <strong>Publish</strong> (in the bar at the bottom, <strong>Publish config</strong>) becomes active. It sends the whole config with your changes laid over it. If someone else published meanwhile, you see "Refresh to see the latest config, then re-apply your changes".</li>
-<li>After publishing, the page shows how many computers acknowledged the new version, for example "Published v7 · all 12 devices acked". It waits up to 60 seconds over the first 200 computers.</li>
+<li>After publishing, the page shows how many computers acknowledged the new version, for example "Published v7 · all 12 devices acked". It waits up to 60 seconds over the first 200 computers. Publishing without a change makes no new version: the page says "Nothing to publish".</li>
+<li><strong>Reset</strong> puts a setting or a whole section back. In the workspace config it returns to its built-in value. In a group or a device override in <strong>Field by field</strong>, it is inherited again from the layer below. Reset publishes at once, without <strong>Validate</strong> and <strong>Publish</strong>, after a confirmation where you can add a comment for the admin log. It is not offered for the sections <code>policy</code>, <code>customDlpPatterns</code>, <code>traceContent</code> and <code>userRiskProfiling</code>.</li>
 </ul>
 <p>The server refuses a workspace config bigger than 64 KB (at most 10 levels deep, 64 keys in an object, 1000 items in a list, 8 KB in a string). It checks only the values you changed, so an old value that is wrong does not block an unrelated change.</p>
 <p>For a group or a device override, the server refuses only the newer kinds of mistake: a priority, an inheritance, a merge mode or a list operation that is not valid. Any other value is checked by the same rules as the workspace, but a problem is only a <strong>warning</strong>. The save goes through, and the console says "The server's checks question these values (devices may not apply them)". Read the warnings: a computer may not apply such a value.</p>
@@ -2267,7 +2340,7 @@
 <p>After the first publish, <strong>Effective settings</strong> adds a last layer, <strong>Published policies</strong>, and marks every value that a policy overwrote with "Overwritten by policy …; the config says …".</p>
 <p><img alt="Effective settings for a device after the policies were published: the layers Organisation default, Group Engineering, Parent group Company inherited by Pilot, Group Pilot, Device override and Published policies v2, and the first table, Policy v2 · Organisation default, with the column Decided by." src="../../assets/screenshots/fleet-result-policy-published.png" /></p>
 <p>The block <strong>Firewall</strong> of the same page shows both cases side by side. <code>mode</code> reads "Overwritten by policy Organisation default; the config says monitor": the policy decided it. <code>enabled</code> comes from <strong>Device override</strong>, and <code>extraTargetDomains</code> and <code>ocrLanguage</code> from the groups, because a policy does not touch them.</p>
-<p><img alt="The Firewall block of Effective settings after publishing: enabled true from Device override, extraTargetDomains with two domains from Group Pilot, learningMode false from Organisation default, mode monitor from Organisation default with the note Overwritten by policy Organisation default, ocrLanguage greek from Group Pilot, ocrMode monitor." src="../../assets/screenshots/fleet-result-policy-overwritten.png" /></p>
+<p><img alt="The Firewall block of Effective settings after publishing: enabled true from Device override, extraTargetDomains with two domains from Group Pilot, learningMode false from Organisation default, mode monitor from Organisation default with the note Overwritten by policy Organisation default, ocrLanguage from Group Pilot, ocrMode monitor." src="../../assets/screenshots/fleet-result-policy-overwritten.png" /></p>
 <p>On the <strong>Config</strong> tab of the device page the same layers are shown under <strong>Result policy</strong>, with the values the policies decide, such as <code>chatgpt.access</code> and <code>claude-web.textMode</code>, and the line "Published policies (v2) are layered last". The link <strong>Open in Effective settings →</strong> opens the same result on <strong>Fleet</strong> &gt; <strong>Effective settings</strong>.</p>
 <p><img alt="The Config tab of a device: the rows chatgpt.access block and claude-web.textMode mask, both from Pilot policy, the line This device most recently applied config version v2, and the button Open tenant config editor." src="../../assets/screenshots/fleet-device-config-policies.png" /></p>
 <h4 id="example-a-computer-in-two-groups-with-policies-published">Example: a computer in two groups, with policies published<a class="headerlink" href="#example-a-computer-in-two-groups-with-policies-published" title="Permanent link">&para;</a></h4>
@@ -2343,7 +2416,7 @@
 </table>
 <p>Apps older than the policy version of the product get a smaller result: the mode, the data types, the rules and the block of a service by whole host. They do not get modes per service, upload controls, keywords or the controls of coding agents.</p>
 <h3 id="config-history">Config history<a class="headerlink" href="#config-history" title="Permanent link">&para;</a></h3>
-<p>The tab <strong>Config history</strong> of <strong>Agent config</strong> shows the kept versions of the config, who made it and when. Choose a <strong>Scope</strong>: <strong>Workspace config</strong>, <strong>Groups</strong>, <strong>Device overrides</strong> or <strong>Policies</strong> (by the name of the policy).</p>
+<p>The tab <strong>Config history</strong> of <strong>Agent config</strong> shows the kept versions of the config, who made it and when. Choose a <strong>Scope</strong>: <strong>Workspace config</strong>, a group or a device override. The history of the policies is on <strong>Protect</strong> &gt; <strong>Policies</strong> &gt; <strong>Policy history</strong> (see <a href="policies.html#publish">Publish</a>).</p>
 <p><img alt="The Config history tab: a list of versions on the left and, for the selected one, what changed with the old and the new value side by side, and the button Rollback to this version." src="../../assets/screenshots/fleet-config-history.png" /></p>
 <p><img alt="The Config history tab with the list Scope set to the group Company, the versions v1 to v3 on the left and, for v3, the changed block before and after." src="../../assets/screenshots/fleet-config-history-scope.png" /></p>
 <p>Select a version to compare it with the one before. <strong>Download CSV</strong> and <strong>Download JSON</strong> export the list. <strong>Rollback to this version</strong> makes a <strong>new</strong> version that is identical to the old one, and you can add a comment that goes into the admin log. </p>
@@ -2368,8 +2441,8 @@
 <td>Yes. A roll back to the version "no override" deletes the override</td>
 </tr>
 <tr>
-<td><strong>Policies</strong></td>
-<td><strong>No</strong>, view only. Change the policy on <strong>Protect</strong> &gt; <strong>Policies</strong> and publish</td>
+<td><strong>Policies</strong> (on <strong>Policy history</strong>)</td>
+<td>Yes, by an <code>admin</code>. It publishes <strong>every</strong> policy as it was in that version, as a new version</td>
 </tr>
 </tbody>
 </table>
@@ -2386,7 +2459,7 @@
 <tbody>
 <tr>
 <td><code>firewall</code></td>
-<td><code>mode</code> (the three modes above), <code>enabled</code>, <code>pausedUntil</code> (pauses protection until a time, then it comes back by itself), <code>neverRedact</code> and <code>customExclusions</code> (text never to replace), <code>bypassDomains</code>, <code>extraTargetDomains</code>, <code>pseudonymize</code>, and for pictures <code>ocrMode</code> and <code>ocrLanguage</code></td>
+<td><code>mode</code> (the three modes above), <code>enabled</code>, <code>pausedUntil</code> (pauses protection until a time, then it comes back by itself), <code>rules</code> (see <a href="#firewall-rules">Firewall rules</a>), <code>neverRedact</code> and <code>customExclusions</code> (text never to replace), <code>bypassDomains</code>, <code>extraTargetDomains</code>, <code>openaiCompatibleGateways</code> (see below), <code>pseudonymize</code> (see <a href="#stand-ins">Stand-ins</a>), and for pictures <code>ocrMode</code> and <code>ocrLanguage</code> (see below)</td>
 </tr>
 <tr>
 <td><code>dlp</code></td>
@@ -2445,8 +2518,12 @@
 <td>Extra AI apps to recognise</td>
 </tr>
 <tr>
+<td><code>agentGateway</code></td>
+<td>Shown as the card <strong>AI agents secure setup</strong>. How Claude Code signs in on computers that send it through the agent. See below</td>
+</tr>
+<tr>
 <td><code>updater</code></td>
-<td><code>autoUpdateEnabled</code>, <code>forceVersion</code></td>
+<td><code>autoUpdateEnabled</code>, and <code>managedByIt</code> (shown as <strong>Managed By IT</strong>, Windows): the app then does not check for, download or install updates, IT deploys every version, and <a href="devices-and-groups.html#agent-releases">Releases</a> does not reach the computer. If the computer cannot reach the server within 5 minutes of starting, it updates itself as before. The pilot group is set on <strong>Fleet</strong> &gt; <strong>Releases</strong>, not here. <code>forceVersion</code> is deprecated</td>
 </tr>
 <tr>
 <td><code>policy</code></td>
@@ -2454,17 +2531,43 @@
 </tr>
 </tbody>
 </table>
-<p>A few settings work in only one of the two apps, the <strong>SS app</strong> and the <strong>generic app</strong>:</p>
+<p>A few settings work in only one of the two apps, the <strong>SS app</strong> and the <strong>generic app</strong>, or only from a certain version:</p>
 <ul>
 <li><code>firewall.port</code> sets the port of the local proxy in the SS app. The generic app ignores it.</li>
-<li><code>userRiskProfiling</code> decides in the SS app how much of the risk summary the status report carries. <code>deviceKeyRotation</code> turns on rotation of the device key in the SS app, but not where the firewall runs as a system service. The generic app ignores both.</li>
+<li><code>userRiskProfiling</code> decides how much of the risk summary the status report carries. The SS app reads it, and so does the generic app from version 2.4. <code>deviceKeyRotation</code> turns on rotation of the device key, but not where the firewall runs as a system service. The SS app reads it, and so does the generic app from version 2.4.4.</li>
 <li><code>firewall.otelEndpoint</code> and <code>firewall.targetDomains</code> are passed on by the SS app but in effect not acted on, and the generic app ignores them. To add an AI service, use <code>extraTargetDomains</code>.</li>
 </ul>
 <p><code>evalCapture</code> and <code>learningMode</code> do nothing in either app. Do not turn them on expecting a feature: current agents record no prompt because of them. The setting <code>updater.silentInstall</code> also does nothing: every update still asks the person to confirm.</p>
 <p><strong><code>recognizers</code>.</strong> The field <code>countries</code> names the countries whose national identifiers (for example tax and ID numbers) computers look for. If the section is absent, computers look for every country. Only identifier checks are narrowed: names, e-mail addresses, phone numbers, card numbers and bank accounts are always checked. The help text says to "Leave empty to look for every country", but the server refuses an empty list. To look for every country, remove the section.</p>
+<p><strong><code>ocrLanguage</code>.</strong> The language pack for reading text in images. The console offers <code>english</code>, <code>eslav</code>, <code>latin</code> and <code>arabic</code>, the four that computers offer. A workspace that saved another language earlier keeps it, but computers read it as English. Choose one of the four.</p>
+<p><strong><code>openaiCompatibleGateways</code>.</strong> Your organisation's own OpenAI-compatible AI gateways, such as LiteLLM: one host name or IPv4 address on each line. On macOS and Linux, computers send requests to a listed gateway through protection, and the workspace's mode and policies apply to them as to any AI service. Each gateway gets its own row in the <a href="policies.html#the-services-table">services table</a> of the policies. Agents 2.4.4 and earlier ignore the list.</p>
+<div class="admonition warning">
+<p class="admonition-title">Windows computers do not inspect your own gateways yet</p>
+<p>On Windows, requests to a gateway on this list leave the computer <strong>uninspected</strong>. Do not rely on this list to protect Windows computers.</p>
+</div>
+<p><strong>AI agents secure setup.</strong> The card for <code>agentGateway</code> sets how people sign in to Claude Code on computers that send it through the agent's own gateway. In <strong>Corporate</strong> mode, Claude Code signs each person in through the agent's gateway, with your organisation's identity provider or the person's computer sign-in, and sends each request to a destination your organisation chose. Corporate mode needs the agent 2.4.5 or later, on macOS and Windows. Leave the mode unset to keep how computers behave today. To check a computer, open it on <strong>Monitor</strong> &gt; <strong>Dev Tools</strong>: in corporate mode it says whether the person using the app was signed in to the agent's gateway at the last report.</p>
 <div class="admonition warning">
 <p class="admonition-title">Files that cannot be read are allowed by default</p>
 <p><code>documentInspection.uninspectableAction</code> is <strong>allow</strong> unless you set it, so a file that the agent cannot read is sent on. Set it to <code>block</code> yourself if you want such files to be refused.</p>
+</div>
+<h3 id="stand-ins">Stand-ins<a class="headerlink" href="#stand-ins" title="Permanent link">&para;</a></h3>
+<p>With stand-ins on, in <strong>Replace</strong> mode, each replaced value reaches the AI service as a realistic stand-in with a code, and the person sees the real value again in the answer. With stand-ins off, the value goes as a label such as <code>[PERSON]</code>, and the answer keeps the label. Machine secrets, AI services your organisation adds and some built-in services never get stand-ins.</p>
+<p>Set it with the switch <strong>Pseudonymize</strong> &gt; <strong>Enabled</strong> in the section <code>firewall</code>. Leave it <strong>Not configured</strong> to let each computer decide.</p>
+<ul>
+<li>Stand-ins are <strong>on by default</strong> in both apps. The organisation's setting wins, then the person's own switch, then on. Where the organisation set it, the switch on the <strong>Firewall</strong> screen of the SS app is locked.</li>
+<li>To keep labels such as <code>[PERSON]</code>, switch stand-ins off here <strong>before</strong> computers update from 2.4.6 or earlier. Those SS versions had stand-ins off by default.</li>
+<li>Where the workspace keeps conversation text, it holds the stand-ins or the labels the AI service received.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">The note in the console is out of date</p>
+<p>The help text of the switch says that SS 2.4 and earlier are off unless set. For SS from 2.4.7 on, that is wrong: they are on.</p>
+</div>
+<h3 id="firewall-rules">Firewall rules<a class="headerlink" href="#firewall-rules" title="Permanent link">&para;</a></h3>
+<p><code>firewall.rules</code> holds rules for kinds of personal data, each with an action. A rule whose action is <code>block</code> refuses a prompt with that kind of data before it leaves the computer, and the person is told. It acts only where the computer replaces or blocks that request. Where it only records (<strong>Record only</strong>, or a paused service), the prompt is sent and the finding is recorded. A file upload the firewall recognises is not refused: it is masked and sent, as with a <code>mask</code> rule.</p>
+<p><strong>Check your rules for <code>block</code> before computers update from 2.4.6 or earlier.</strong> Older agents read <code>block</code> as <code>mask</code>. When a rule is set to <code>block</code>, the editor says what it does and how many computers still run an older version that reads it as mask.</p>
+<div class="admonition warning">
+<p class="admonition-title">Search questions are not refused</p>
+<p>A rule set to <code>block</code> replaces and sends a Google AI Mode or Brave search question instead of refusing it.</p>
 </div>
 <h3 id="what-a-computer-does-before-it-reaches-the-server">What a computer does before it reaches the server<a class="headerlink" href="#what-a-computer-does-before-it-reaches-the-server" title="Permanent link">&para;</a></h3>
 <p>After a restart, before its first check, a computer remembers only the <strong>protection mode</strong> the organisation set last. Everything else the organisation set starts again from the built-in values until the first check: the lists of text never to replace, the types of data, the policy rules, the thresholds and the secrets setting. A pause lapses too, so a paused computer protects again until it checks in. A computer with no server at all uses the built-in values: <strong>Record only</strong> and 20 types of data (19 in the SS app). A new workspace starts from a ready set with 17 types. These lists differ a little.</p>
@@ -2508,7 +2611,7 @@
 </tr>
 <tr>
 <td><code>requestTimeout</code></td>
-<td>120 seconds. After that a request whose check has not finished is sent on without inspection</td>
+<td>120 seconds. If the AI service has not started to answer by then, the request ends with an error in the app or browser that sent it. It is never sent on without inspection</td>
 </tr>
 <tr>
 <td><code>traceContent</code></td>
@@ -2593,6 +2696,7 @@
 <h2 id="custom-patterns">Custom patterns<a class="headerlink" href="#custom-patterns" title="Permanent link">&para;</a></h2>
 <p><code>customDlpPatterns</code> lets you add your own patterns, for example an internal project code. Select <strong>+ Add pattern</strong>. A pattern has an <strong>id</strong>, a <strong>name</strong>, a <strong>type</strong> (a prefix of your own that must not equal a built-in type), the <strong>pattern</strong> itself, <strong>flags</strong> and a <strong>severity</strong> from 0 to 100. Use <strong>Test against fixture</strong> to try it on sample text.</p>
 <p>The portal refuses a pattern that does not compile. It also flags back-references, look-ahead and look-behind, because the agent's pattern engine does not support them. A pattern can be 500 characters long. A bad pattern is skipped and logged. A new list replaces the old, and an empty list clears it.</p>
+<p>A pattern can also carry an <strong>action</strong>: <code>block</code>, <code>mask</code> or <code>monitor</code>. A current agent follows it in every mode, <strong>Record only</strong> included. The console has no field for the action yet: it is set in the published configuration, and the console keeps it when you edit the list.</p>
 
 
 

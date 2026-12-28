@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://sciencesoft-endpoint-ai-firewall.github.io/admin/agents/windows.html">
       
       
-        <link rel="prev" href="index.html">
+        <link rel="prev" href="mdm.html">
       
       
         <link rel="next" href="macos.html">
@@ -1049,6 +1049,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -1158,6 +1186,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Microsoft Intune">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updates
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1760,6 +1805,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Microsoft Intune">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updates
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1803,7 +1865,8 @@
 
 <h1 id="windows">Windows<a class="headerlink" href="#windows" title="Permanent link">&para;</a></h1>
 <h2 id="install-on-one-computer">Install on one computer<a class="headerlink" href="#install-on-one-computer" title="Permanent link">&para;</a></h2>
-<p>Run the installer as an administrator. You will see a short wizard and one administrator prompt. The enrolment key and the server address are given on the command line, so the computer joins your workspace by itself.</p>
+<p>Run the installer as an administrator. You will see a short wizard and one administrator prompt. To join the computer to your workspace, run the installer from an administrator's command prompt with the switches from <a href="#silent-installation">Silent installation</a>. Without them, the installer warns that the computer is not connected to your organisation.</p>
+<p>For many computers, see <a href="mdm.html">Deploy with an MDM</a>.</p>
 <h2 id="silent-installation">Silent installation<a class="headerlink" href="#silent-installation" title="Permanent link">&para;</a></h2>
 <p>Run the installer from an elevated command prompt, or as the system account (as Intune and most deployment tools do):</p>
 <div class="highlight"><pre><span></span><code>AI-Firewall-&lt;version&gt;-x64.exe /S /FLEET_URL=&quot;https://&lt;your-server&gt;&quot; /ENROLL_TOKEN=&quot;&lt;enrolment-key&gt;&quot;
@@ -1830,11 +1893,11 @@
 </tr>
 <tr>
 <td><code>/UPDATE_URL=</code></td>
-<td>Optional. Where the agent looks for updates, usually <code>https://&lt;your-server&gt;/updates/generic</code>.</td>
+<td>Optional. Where the agent looks for updates, usually <code>https://&lt;your-server&gt;/updates/generic</code>. Must start with <code>https://</code>. It is used with or without the other two switches.</td>
 </tr>
 <tr>
 <td><code>/D=&lt;folder&gt;</code></td>
-<td>Optional. The install folder. It must be the last switch. Use the default folder. A folder that is a link to another place, or is inside a user's profile folder, is refused on a new install. A drive root or a system folder is not locked down.</td>
+<td><strong>Do not use it.</strong> Keep the default folder. If it is given, it must be the last switch. A folder that is a link to another place, or is inside a user's profile folder, is refused on a new install. A drive root or a system folder is not locked down.</td>
 </tr>
 </tbody>
 </table>
@@ -1871,12 +1934,17 @@
 <tr>
 <td>3</td>
 <td>Installed, but not locked down</td>
-<td>The app is installed, but the install folder was not locked, or the protection service may not have been registered. This happens on an update, with the folder problems described for code 2. Treat it as success for the rollout, then reinstall into the default folder.</td>
+<td>The app is installed, but the install folder was not locked, or the protection service may not have been registered. This happens on an update, with the folder problems described for code 2, and on computers that enforce App Control or restrict PowerShell. Count it as success in your MDM, so that it does not run the installer again, and then check the computer: the protection service may be missing (see <a href="mdm.html#check-the-result">Check the result</a>). Reinstall into the default folder.</td>
 </tr>
 </tbody>
 </table>
-<p>A missing or incomplete server address still returns 0, and the computer then works on its own. The reason is written to <code>%ProgramData%\ai-firewall\install-enrolment.log</code>. Check the result with <a href="verify.html">Check that computers joined</a>.</p>
-<p>The reason for code 3 is shown only in the installer window, which is hidden in a silent install. For code 3 nothing is written to the Windows event log. If the server address is missing, the installer writes a warning to the Application event log (source AI Firewall, event 124) and adds it to <code>install-enrolment.log</code>, and the exit code stays 0.</p>
+<p>A missing or incomplete server address still returns 0, and the computer then works on its own, until a settings file joins it (see <a href="mdm.html#a-settings-file-instead-of-switches">A settings file instead of switches</a>). The reason is written to <code>%ProgramData%\ai-firewall\install-enrolment.log</code>. Check the result with <a href="verify.html">Check that computers joined</a>.</p>
+<p>The installer and the uninstaller write to the Application event log, source AI Firewall: event 170 when the installer starts, and event 169 for every uninstall, including the one that an update runs. A warning names what a clean-up could not remove. If the server address is missing, the installer writes a warning (event 124) and adds it to <code>install-enrolment.log</code>, and the exit code stays 0. The reason for code 3 is shown only in the installer window, which is hidden in a silent install. It is not written to the event log.</p>
+<div class="admonition warning">
+<p class="admonition-title">App Control and restricted PowerShell</p>
+<p>Do not deploy versions up to and including 2.4.8 to computers that enforce Windows App Control (WDAC) or run PowerShell in Constrained Language Mode. The installer cannot finish there: it returns code 3, and the computer is not protected. Wait for a later version.</p>
+<p>A computer that ran without the protection service and gets it later can keep AI services blocked. If you see this, contact ScienceSoft support.</p>
+</div>
 <h2 id="microsoft-intune">Microsoft Intune<a class="headerlink" href="#microsoft-intune" title="Permanent link">&para;</a></h2>
 <p>The installer is an <code>.exe</code>, not an <code>.msi</code>. Deploy it as a <strong>Windows app (Win32)</strong>.</p>
 <ol>
@@ -1913,7 +1981,7 @@
 </table>
 </li>
 <li>
-<p><strong>Detection rule:</strong> a file exists, <code>%ProgramFiles%\AI Firewall\AI Firewall.exe</code>. This works when the default folder is used. You can also use the installer's uninstall entry in the registry (<code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall</code>, 64-bit view). Its <code>DisplayName</code> is "ScienceSoft On-Device AI Firewall" followed by the version, so do not match it exactly, and its <code>DisplayVersion</code> is the app version.</p>
+<p><strong>Detection rule:</strong> the file version of <code>%ProgramFiles%\AI Firewall\AI Firewall.exe</code>, <strong>greater than or equal to</strong> the version you deploy. This works when the default folder is used. A rule that only checks that the file exists finds the old version, so an update never runs. You can also use the installer's uninstall entry in the registry (<code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall</code>, 64-bit view). Its <code>DisplayName</code> is "ScienceSoft On-Device AI Firewall" followed by the version, so do not match it exactly, and its <code>DisplayVersion</code> is the app version.</p>
 </li>
 <li><strong>Requirements:</strong> 64-bit, Windows 10 or Windows 11.</li>
 <li><strong>Return codes:</strong> add code <code>3</code> as <strong>Success</strong>, in addition to the defaults.</li>
@@ -1924,6 +1992,8 @@
 <p>The install command is stored in Intune with the key in it. Limit who can read the app's settings, and replace the key after the pilot if you are concerned.</p>
 </div>
 <p>Try the install, the uninstall and the detection rule on a pilot computer before you assign the app widely.</p>
+<h3 id="updates">Updates<a class="headerlink" href="#updates" title="Permanent link">&para;</a></h3>
+<p>On a computer where the person is a standard user, the app cannot update itself: its own update asks for administrator approval. Push each new version from Intune, as a new app that supersedes the old one, without uninstalling the previous version, and turn on <strong>Managed By IT</strong> in the workspace config, so that the app does not offer updates itself. See <a href="mdm.html#update-to-a-new-version">Update to a new version</a>.</p>
 <h2 id="group-policy-startup-script">Group Policy (startup script)<a class="headerlink" href="#group-policy-startup-script" title="Permanent link">&para;</a></h2>
 <p>ScienceSoft On-Device AI Firewall has <strong>no Group Policy template</strong> (<code>.admx</code>). To use Group Policy, run the installer from a computer <strong>startup script</strong>:</p>
 <ol>
@@ -1940,7 +2010,7 @@
 <p>The uninstaller needs administrator rights.</p>
 <div class="highlight"><pre><span></span><code>&quot;%ProgramFiles%\AI Firewall\Uninstall AI Firewall.exe&quot; /allusers /S
 </code></pre></div>
-<p>This is the quiet uninstall command that the installer registers. Run it as an administrator or as the system account. Without administrator rights it asks for elevation.</p>
+<p>This is the quiet uninstall command that the installer registers. Run it as an administrator or as the system account. Without administrator rights it asks for elevation. The uninstall does not leave a restart pending.</p>
 <p>It removes the app, the services, the certificate and the settings that ScienceSoft On-Device AI Firewall added. It also puts back the MCP servers and skills that the agent had removed from the user's Claude Code and Codex configuration, but only for the account that runs the uninstaller. It does <strong>not</strong> restore a computer-wide proxy setting that existed before ScienceSoft On-Device AI Firewall was installed. Local data of every user on the computer is deleted. See the <a href="../../uninstall.html">User Guide</a> for what is removed.</p>
 <p>An uninstall reports the removal to the server only when the uninstaller runs as the system account on a computer that has the protection service. An uninstall that an administrator starts by hand sends nothing. In any other case the computer stops reporting. Remove it from the portal.</p>
 
@@ -1982,7 +2052,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="index.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+          <a href="mdm.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Deploy with an MDM">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1992,7 +2062,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Overview
+                Deploy with an MDM
               </div>
             </div>
           </a>

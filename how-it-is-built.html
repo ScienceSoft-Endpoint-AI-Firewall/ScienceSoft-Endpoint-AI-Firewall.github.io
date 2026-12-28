@@ -1048,6 +1048,34 @@
   
   
     <li class="md-nav__item">
+      <a href="admin/agents/mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="admin/agents/windows.html" class="md-nav__link">
         
   
@@ -1834,7 +1862,7 @@
 <li><strong>Intercept.</strong> The proxy setting sends the request to the local firewall.</li>
 <li><strong>Identify.</strong> The firewall works out which AI service the request is for, by its address. Which tools and services are covered is listed in <a href="coverage.html#where-it-works">what is protected</a>.</li>
 <li><strong>Inspect.</strong> It reads the message, files (Word, Excel, PowerPoint, PDF, OpenDocument) and the text inside images. It looks for the kinds of data your rules switch on.</li>
-<li><strong>Decide.</strong> The mode and the policy for this AI service and these kinds of data decide the outcome: <strong>Record only</strong> sends the request as it is and records it, <strong>Replace</strong> swaps private details for placeholders, <strong>Block</strong> stops the request.</li>
+<li><strong>Decide.</strong> The mode and the policy for this AI service and these kinds of data decide the outcome: <strong>Record only</strong> sends the request as it is and records it, <strong>Replace</strong> swaps private details for stand-ins (made-up values of the same kind, or labels such as <code>[PERSON]</code> if the organisation chooses), <strong>Block</strong> stops the request. A policy can also block one kind of data in Replace mode; a recognised file upload is then still cleaned and sent.</li>
 <li><strong>Act and record.</strong> The request is sent on (changed or not) or stopped, the employee is told why, and a record of what was found goes to the workspace. In Replace mode the real values are put back in the answer that the employee reads.</li>
 </ol>
 <p>The values that were found are not collected. The firewall replaces them on the computer before anything goes to the workspace.</p>
@@ -1850,7 +1878,9 @@
 <ul>
 <li>Installs the app in <code>/Applications</code> and trusts the local certificate in the System keychain.</li>
 <li>Installs background services and sets the automatic proxy of every network connection. This replaces an automatic proxy setting that your company already has.</li>
-<li>Asks for no Full Disk Access, Accessibility or Screen Recording permission, and installs no system extension or network extension.</li>
+<li>Asks for an administrator's password to trust the certificate.</li>
+<li>Asks for no Full Disk Access, Accessibility or Screen Recording permission.</li>
+<li>The Mac app includes a network extension. It stays off unless your organisation turns on kernel mode in the console. macOS then asks the person at the Mac to allow it.</li>
 </ul>
 <p>Uninstalling removes the certificate and the settings that the program added. The steps are in <a href="admin/agents/index.html">Roll out the agent</a>.</p>
 <h2 id="what-the-computer-talks-to">What the computer talks to<a class="headerlink" href="#what-the-computer-talks-to" title="Permanent link">&para;</a></h2>
@@ -1868,8 +1898,9 @@
 <h2 id="limits-to-plan-for">Limits to plan for<a class="headerlink" href="#limits-to-plan-for" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Programs that pin their own certificate cannot be read. Their connection fails instead of being skipped.</li>
-<li>Command-line tools (Claude Code, Codex, Kimi Code) do not follow the system proxy. They are checked only when someone turns that on. Other command-line tools and your own scripts are not checked.</li>
+<li>Command-line tools (Claude Code, Codex, Kimi Code) do not follow the system proxy. They are checked only when someone turns that on. Codex is checked only when it is signed in with a ChatGPT account, not with an API key. Other command-line tools and your own scripts are not checked.</li>
 <li>A file that cannot be read (encrypted, damaged, unknown format) is recorded as not checked, with the reason. By default it is still sent.</li>
+<li>On macOS installed from the package, an AI request made while protection is down or restarting is held and then fails; Chrome and Firefox give up after about 30 seconds. While an update installs, some seconds of AI traffic can still go out without being checked or recorded. Schedule updates for when people are not using AI tools.</li>
 </ul>
 <p>The full list of what is and is not covered is in <a href="coverage.html#what-is-not-covered">What is protected</a>.</p>
 

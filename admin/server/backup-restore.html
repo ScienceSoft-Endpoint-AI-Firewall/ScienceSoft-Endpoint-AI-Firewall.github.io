@@ -1022,10 +1022,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#a-backup-for-a-move-to-another-server" class="md-nav__link">
+  <a href="#a-backup-from-the-menu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        A backup for a move to another server
+        A backup from the menu
       
     </span>
   </a>
@@ -1251,6 +1251,34 @@
     
   
     Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
   
 
     
@@ -1864,10 +1892,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#a-backup-for-a-move-to-another-server" class="md-nav__link">
+  <a href="#a-backup-from-the-menu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        A backup for a move to another server
+        A backup from the menu
       
     </span>
   </a>
@@ -2009,7 +2037,7 @@
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Rehearse a restore</p>
-<p>On a terminal, <code>sudo aifw</code> opens a menu: choose <strong>Backup and restore</strong>, which has <strong>Backup</strong> and <strong>Restore</strong>. A restore and a move to a new server have been proven only in part. <strong>Rehearse the whole procedure on a test server before you rely on it.</strong></p>
+<p>On a terminal, <code>sudo aifw</code> opens a menu: choose <strong>Backup and restore</strong>, which has <strong>Backup</strong>, <strong>Restore</strong> and <strong>Schedule</strong>. Use this menu to restore. A restore and a move to a new server have been proven only in part. <strong>Rehearse the whole procedure on a test server before you rely on it.</strong></p>
 </div>
 <h2 id="what-holds-your-data">What holds your data<a class="headerlink" href="#what-holds-your-data" title="Permanent link">&para;</a></h2>
 <table>
@@ -2025,21 +2053,21 @@
 <tbody>
 <tr>
 <td><strong>Database <code>ai_firewall</code></strong></td>
-<td>volume <code>pg-data</code></td>
+<td>volume <code>pg-data</code>, or the folder chosen with <code>aifw database data-dir</code></td>
 <td>Workspaces, devices, enrolment keys, policies, admin users, audit records and their chain, conversations, statistics</td>
 <td><strong>Critical</strong></td>
 <td>Yes</td>
 </tr>
 <tr>
 <td><strong>Database <code>keycloak</code></strong></td>
-<td>the same volume</td>
+<td>the same place</td>
 <td>People, groups, one-time codes, clients and the <strong>signing keys</strong> of the sign-in service</td>
 <td><strong>Critical</strong></td>
 <td>Yes</td>
 </tr>
 <tr>
 <td><strong>Database roles</strong></td>
-<td>the same volume</td>
+<td>the same place</td>
 <td>The database accounts and their password hashes</td>
 <td><strong>Critical</strong></td>
 <td>Yes</td>
@@ -2049,7 +2077,7 @@
 <td><code>docker/.env</code> in the install folder</td>
 <td>Every credential and shared secret of the server, the license, the image versions, the public address</td>
 <td><strong>Critical</strong></td>
-<td>A copy is kept <strong>on the server only</strong></td>
+<td>Yes, a copy beside each backup, also in the off-server copy</td>
 </tr>
 <tr>
 <td>Captured data</td>
@@ -2110,19 +2138,30 @@
 <h3 id="what-aifw-backup-does">What <code>aifw backup</code> does<a class="headerlink" href="#what-aifw-backup-does" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>aifw<span class="w"> </span>backup
 </code></pre></div>
+<p>Typed this way, the command takes a full backup at once, also on a terminal. The menu with <strong>Backup</strong>, <strong>Restore</strong> and <strong>Schedule</strong> opens from <code>sudo aifw</code> &gt; <strong>Backup and restore</strong>.</p>
 <ol>
-<li>Dumps <strong>both databases and all roles</strong> into <code>/opt/ai-firewall/backups/backup-&lt;time&gt;.sql.gz</code>. A failed or empty dump is deleted, and the command fails.</li>
-<li>Copies <code>docker/.env</code> to <code>/opt/ai-firewall/backups/backup-&lt;time&gt;.env</code>, readable by the administrator only.</li>
-<li>Deletes its own backups older than <strong>30 days</strong>. Only the default folder is cleaned.</li>
-<li>If <code>AIFW_BACKUP_REMOTE</code> is set, copies <strong>only the <code>.sql.gz</code> file</strong> to that place with <code>scp</code>. A failed copy shows a warning, and the local backup stays valid.</li>
+<li>Dumps <strong>both databases and all roles</strong> into <code>/opt/ai-firewall/backups/backup-&lt;time&gt;-full.sql.gz</code>. A failed or empty dump is deleted, and the command fails.</li>
+<li>Copies <code>docker/.env</code> beside it, as a <code>.env</code> file with the same name, readable by the administrator only. A small <code>.json</code> file beside them says what the backup holds.</li>
+<li>Deletes its own backups older than <strong>30 days</strong>. Only the default folder is cleaned. To keep only a number of backups as well, set <code>AIFW_BACKUP_KEEP_COUNT</code> in <code>docker/.env</code>.</li>
+<li>If <code>AIFW_BACKUP_REMOTE</code> is set, copies the <code>.sql.gz</code>, <code>.json</code> and <code>.env</code> files to that place with <code>scp</code>. A failed copy is reported and the command ends with an error, but the local backup stays valid.</li>
 </ol>
-<p><strong>The <code>.env</code> copy stays on the server.</strong> Move it to your backup storage yourself.</p>
-<p><code>aifw upgrade</code> makes the same backup before it changes anything, and stops if the backup fails.</p>
-<h3 id="a-backup-for-a-move-to-another-server">A backup for a move to another server<a class="headerlink" href="#a-backup-for-a-move-to-another-server" title="Permanent link">&para;</a></h3>
-<p>In the backup menu, <strong>Backup</strong> &gt; <strong>Take full Database backup</strong> asks what the backup is for:</p>
+<div class="admonition warning">
+<p class="admonition-title">The off-server copy holds the server's secrets</p>
+<p>The <code>.env</code> copy holds every password and key of the server. When <code>AIFW_BACKUP_REMOTE</code> is set, it goes to the backup place too. Protect that place as you protect the server itself.</p>
+</div>
+<p><code>aifw upgrade</code> makes the same backup before it changes anything, and stops if the backup fails, unless you choose to skip it for that upgrade (see <a href="aifw-reference.html#aifw-upgrade">aifw commands</a>).</p>
+<p>In the menu, a backup, a full restore and the backup before an upgrade show their progress in percent. <strong>Esc</strong> cancels a backup, and the unfinished file is deleted.</p>
+<h3 id="a-backup-from-the-menu">A backup from the menu<a class="headerlink" href="#a-backup-from-the-menu" title="Permanent link">&para;</a></h3>
+<p>In the backup menu, <strong>Backup</strong> first asks what to back up:</p>
+<ul>
+<li><strong>FULL</strong>: everything, both databases and <code>.env</code>. Needed to restore this server as it was.</li>
+<li><strong>EXCEPT AUDIT</strong>: everything except the audit trail, conversation records and device records. Recommended when moving to a new server.</li>
+<li><strong>CUSTOM</strong>: you tick the parts with Space. The parts without which a backup cannot be restored are always included.</li>
+</ul>
+<p>Then it asks what the backup is for:</p>
 <ul>
 <li><strong>Backup of this server</strong>: for a restore on this server later, after a failure or a bad upgrade.</li>
-<li><strong>For moving to another server</strong>: adds <code>-transfer</code> to the names of both files. Its <code>.env</code> copy holds the passwords, keys and addresses of this server, so only the administrator can read it. Keep it safe.</li>
+<li><strong>For moving to another server</strong>: adds <code>-transfer</code> to the names of the files. Its <code>.env</code> copy holds the passwords, keys and addresses of this server, so only the administrator can read it. Keep it safe.</li>
 </ul>
 <p>Then accept the folder (by default <code>/opt/ai-firewall/backups</code>) or type another one. The path must start with <code>/</code>. Old backups are deleted only in the default folder.</p>
 <h3 id="set-it-up-once">Set it up once<a class="headerlink" href="#set-it-up-once" title="Permanent link">&para;</a></h3>
@@ -2136,11 +2175,11 @@
 </code></pre></div>
 </li>
 <li>
-<p>Turn on the daily schedule. Setup already does this. To install it again:</p>
+<p>Turn on the daily schedule. Setup already does this: slot 1, a full backup every day at 00:00 UTC, kept for 30 days. To install it again:</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>aifw<span class="w"> </span>backup<span class="w"> </span>--install-timer
-systemctl<span class="w"> </span>list-timers<span class="w"> </span>aifw-backup.timer
+systemctl<span class="w"> </span>list-timers<span class="w"> </span><span class="s1">&#39;aifw-backup@*&#39;</span>
 </code></pre></div>
-<p>It runs once a day, with a random delay of up to an hour, and catches up after a restart.</p>
+<p>It starts within 15 minutes of the chosen time, and catches up after a restart. There are up to three schedules (slots). In the backup menu, <strong>Schedule</strong> sets for each slot what it backs up, every day or once a week, the time, how many days to keep its backups and, if you want, the most backups to keep. Space switches a slot off and on and keeps its settings. Each slot deletes only its own old backups.</p>
 </li>
 <li>
 <p>Run a first backup now, and look at the result:</p>
@@ -2209,7 +2248,7 @@ sudo<span class="w"> </span>tar<span class="w"> </span>czf<span class="w"> </spa
 <h2 id="restore">Restore<a class="headerlink" href="#restore" title="Permanent link">&para;</a></h2>
 <div class="admonition danger">
 <p class="admonition-title">A restore erases the databases</p>
-<p>A restore <strong>completely erases</strong> both databases of the server and replaces them with the backup. Take a fresh backup of this server first. The restore menu does this work in the right order for you.</p>
+<p>A full restore <strong>completely erases</strong> both databases of the server and replaces them with the backup. Before it erases anything, the restore menu names both databases and offers to take a fresh backup of this server first. Accept it. The menu then stops and starts the services in the right order for you.</p>
 </div>
 <h3 id="before-you-start">Before you start<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2218,18 +2257,20 @@ sudo<span class="w"> </span>tar<span class="w"> </span>czf<span class="w"> </spa
 <li>You need the database dump (<code>.sql.gz</code>) and its <code>.env</code> copy from the same backup.</li>
 </ul>
 <h3 id="restore-from-the-menu">Restore from the menu<a class="headerlink" href="#restore-from-the-menu" title="Permanent link">&para;</a></h3>
-<p>The menu restores the databases of a server that is already set up and running. It lists the backups in <code>/opt/ai-firewall/backups</code>, newest first, with the time, the size and a tag (<strong>this server</strong> or <strong>for another server</strong>). To use a backup taken elsewhere, copy its <code>.sql.gz</code> file and the <code>.env</code> copy beside it into that folder first.</p>
+<p>The menu restores the databases of a server that is already set up and running. It lists the backups in <code>/opt/ai-firewall/backups</code>, newest first, with the time, the size and a tag (<strong>this server</strong> or <strong>for another server</strong>). To use a backup kept in another folder, choose <strong>Open another folder…</strong> at the top of the list and type the folder. To use a backup from another place, copy its <code>.sql.gz</code>, <code>.json</code> and <code>.env</code> files into a folder on the server first.</p>
 <ol>
-<li>Run <code>sudo aifw</code>, choose <strong>Backup and restore</strong>, then <strong>Restore</strong>. If the folder holds no backups, the <strong>Restore</strong> row says so.</li>
-<li>Choose the backup. If you chose a backup made <strong>for moving to another server</strong>, the menu asks whether to restore <strong>Database only</strong> or <strong>Database and sign-in admin</strong>. The second choice brings the sign-in admin and the enrolment token of the other server from the saved <code>.env</code> into this server's <code>docker/.env</code>. Use it <strong>only</strong> if the database comes from another server. All other settings stay those of this server. The file before the change is kept beside it as <code>.env.before-restore-&lt;time&gt;</code>.</li>
+<li>Run <code>sudo aifw</code>, choose <strong>Backup and restore</strong>, then <strong>Restore</strong>.</li>
+<li>Choose the backup. Then choose <strong>Everything</strong> (both databases) or <strong>Only some parts</strong>. With <strong>Only some parts</strong>, you tick the parts. Only they are replaced, and everything else keeps its current data.</li>
+<li>If you chose a full restore of a backup made <strong>for moving to another server</strong>, the menu asks whether to restore <strong>Database only</strong> or <strong>Database and sign-in admin</strong>. The second choice brings the sign-in admin and the enrolment token of the other server from the saved <code>.env</code> into this server's <code>docker/.env</code>. Use it <strong>only</strong> if the database comes from another server. All other settings stay those of this server. The file before the change is kept beside it as <code>.env.before-restore-&lt;time&gt;</code>.</li>
+<li>The menu names what will be erased and offers <strong>Back up this server first, then restore</strong>. Choose it. If that backup fails, nothing is erased.</li>
 <li>Type <code>YES</code> to confirm.</li>
 </ol>
-<p>The restore stops the services that use the database and the daily backup timer, erases every database, loads the dump, sets the database account password back to the one in this server's <code>.env</code>, and starts the services again. A failed restore still starts the services again and says that the data may be incomplete: restore another backup, or the same one again after the cause is fixed. When it ends, do the checks below.</p>
+<p>A full restore stops the services that use the database and the backup schedules, erases both databases, loads the dump, sets the database account password back to the one in this server's <code>.env</code>, and starts the services again. It shows its progress in percent. <strong>Do not press Esc unless you must:</strong> a cancelled restore leaves the databases incomplete until you restore a backup again. A failed restore still starts the services again and says that the data may be incomplete: restore another backup, or the same one again after the cause is fixed. When it ends, do the checks below.</p>
 <p>The menu does <strong>not</strong> restore the data volumes (<code>capture-data</code>, <code>briefs-data</code>), the policy presets, the certificates or the compose files. If you need them back, restore them from the copies that you saved (see <a href="#save-what-aifw-backup-does-not">Save what <code>aifw backup</code> does not</a>).</p>
 <h3 id="move-to-a-new-server">Move to a new server<a class="headerlink" href="#move-to-a-new-server" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Set up the new server with <code>install.sh</code> and <code>aifw setup</code>, on the <strong>same version</strong> and with the <strong>same public address</strong> as the old one.</li>
-<li>Take a backup on the old server with <strong>For moving to another server</strong>, and copy both files into <code>/opt/ai-firewall/backups</code> on the new server.</li>
+<li>Take a backup on the old server with <strong>For moving to another server</strong>, and copy its files (<code>.sql.gz</code>, <code>.json</code> and <code>.env</code>) into <code>/opt/ai-firewall/backups</code> on the new server.</li>
 <li>Restore it from the menu with <strong>Database and sign-in admin</strong>.</li>
 <li>Point traffic at the new server: change the DNS record, or the target of your load balancer or proxy. Switch off the old server only when the checks below pass.</li>
 </ol>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Read the device list in the ScienceSoft On-Device AI Firewall admin portal, understand statuses and protection, revoke a computer, and use groups to give some computers different settings.">
+        <meta name="description" content="Read the device list in the ScienceSoft On-Device AI Firewall admin portal, roll out agent releases, revoke a computer, and use groups to give some computers different settings.">
       
       
       
@@ -1050,6 +1050,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../agents/mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../agents/windows.html" class="md-nav__link">
         
   
@@ -1387,10 +1415,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#audit-delivery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit delivery
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#one-computer" class="md-nav__link">
     <span class="md-ellipsis">
       
         One computer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent-releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent releases
       
     </span>
   </a>
@@ -1852,10 +1902,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#audit-delivery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit delivery
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#one-computer" class="md-nav__link">
     <span class="md-ellipsis">
       
         One computer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent-releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent releases
       
     </span>
   </a>
@@ -1980,7 +2052,7 @@
 
 
 <h1 id="devices-and-groups">Devices and groups<a class="headerlink" href="#devices-and-groups" title="Permanent link">&para;</a></h1>
-<p>Computers and groups are on one page, <strong>Fleet</strong> &gt; <strong>Devices</strong>. It has four tabs.</p>
+<p>Computers and groups are on one page, <strong>Fleet</strong> &gt; <strong>Devices</strong>. It has five tabs.</p>
 <table>
 <thead>
 <tr>
@@ -1996,6 +2068,10 @@
 <tr>
 <td><strong>Health</strong></td>
 <td>See whether every computer is protected and on a current version</td>
+</tr>
+<tr>
+<td><strong>Audit delivery</strong></td>
+<td>See which computers' audit records the server refused, and why. See <a href="#audit-delivery">Audit delivery</a></td>
 </tr>
 <tr>
 <td><strong>Groups</strong></td>
@@ -2046,12 +2122,22 @@
 <td>The version of the settings the computer last applied</td>
 </tr>
 <tr>
+<td><strong>Policy ver</strong></td>
+<td>The policy version the computer reports it runs, or a dash when it reports none. Not shown until you add it with <strong>Columns</strong></td>
+</tr>
+<tr>
 <td><strong>Groups</strong></td>
 <td>The groups the computer is in directly. The pencil button, "Edit memberships", changes them</td>
 </tr>
 </tbody>
 </table>
-<p>A computer with a protection problem is pinned to the top and tinted. A computer whose agent is too old to report protection reads <strong>Unknown</strong>, not a healthy value. The pencil in the column <strong>Groups</strong> opens the groups of the computer.</p>
+<p>Two marks can appear in the row of a computer:</p>
+<ul>
+<li><strong>Reduced detection.</strong> The computer cannot detect some kinds of data, such as names and addresses, or text in images. It is still protected, and patterns such as e-mail addresses are still found. The mark does not clear by itself.</li>
+<li><strong>AI traffic without the app.</strong> In the last 7 days, an account signed in on the computer with no app running sent AI requests. These requests were <strong>recorded, not masked</strong>: they went out as typed, apart from machine secrets. Open the computer to see the account, the program and the AI service. A notice above the list counts such computers, and the filter <strong>Without the app</strong> lists them. Only computers on agent 2.4.7 or later can report this; on older agents the device page says "Unknown".</li>
+</ul>
+<p>A notice above the list that a device "is in use on more than one machine" means that two running machines report as one device, usually because of a cloned disk image or a copied device key. Both machines stay protected, but their reports arrive under one device. Open the device to see how to give the copy its own machine ID and enrol it again.</p>
+<p>A computer with a protection problem is pinned to the top and tinted. A computer whose agent is too old to report protection reads <strong>Unknown</strong>, not a healthy value. A computer that is <code>stale</code>, <code>offline</code> or <code>revoked</code> shows what it last reported and when, for example "last reported: protected · 2h ago", not a live value. The pencil in the column <strong>Groups</strong> opens the groups of the computer.</p>
 <h3 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h3>
 <p>The server works the status out from the last time it heard from the computer.</p>
 <table>
@@ -2093,18 +2179,27 @@
 <p>Use the times in the table above: they are the ones the server uses. The <strong>About: Devices</strong> panel on the page may give other numbers.</p>
 </div>
 <h3 id="a-long-list">A long list<a class="headerlink" href="#a-long-list" title="Permanent link">&para;</a></h3>
-<p>The portal asks the server for one page of <strong>200</strong> computers, the 200 most recently seen. The server supports no larger page. The tiles, the banner and the count line cover only those, and the count line says "Only the 200 most recently seen are loaded; search or filter to narrow the list." Earlier portal versions showed no such notice. <strong>Health</strong> and <strong>Overview</strong> go through all computers of the workspace. Choosing computers for a group (<strong>Add devices…</strong>, the pencil in the column <strong>Groups</strong>) offers only the first 200. If your workspace has more than 200 computers, use the filters, the search and the export. Ask your ScienceSoft representative how large one workspace can be.</p>
+<p>The tab <strong>List</strong> asks the server for one page of <strong>200</strong> computers, the 200 most recently seen. The server supports no larger page. The search and the filters run on the server, over all computers of the workspace, so the count line gives the total, for example "Showing 200 of 1250 devices". The one exception is the filter <strong>protection</strong>, which matches only among the 200 loaded computers, and the count line says so.</p>
+<div class="admonition warning">
+<p class="admonition-title">The tiles count only the loaded computers</p>
+<p>In a workspace with more than 200 computers, the four tiles, the banner and the line about unprotected computers still count only the 200 that are loaded, not the whole workspace. Use <strong>Health</strong> or <strong>Overview</strong> for figures over all computers.</p>
+</div>
+<p><strong>Health</strong> and <strong>Overview</strong> go through all computers of the workspace. On the <strong>Groups</strong> tab, <strong>Add devices…</strong> searches all computers of the workspace, and the column <strong>Devices</strong> counts all of them. Ask your ScienceSoft representative how large one workspace can be.</p>
 <h3 id="filters-and-export">Filters and export<a class="headerlink" href="#filters-and-export" title="Permanent link">&para;</a></h3>
-<p><strong>Filters</strong> narrows the list by status, protection, group, operating system and app version. <strong>Columns</strong> chooses what the table shows. <strong>CSV</strong> and <strong>JSON</strong> write the list, with host name, device ID, status, region, app version, system, mode, applied config, catalog version, enrolled and last seen.</p>
+<p><strong>Filters</strong> narrows the list by status, protection, group, operating system, app version, policy version, firewall mode and <strong>Without the app</strong> (AI traffic without the app in the last 7 days). <strong>Columns</strong> chooses what the table shows. <strong>CSV</strong> and <strong>JSON</strong> write the list, with host name, device ID, status, region, app version, system, mode, applied config, catalog version, policy version, enrolled and last seen.</p>
+<p>A computer that runs an older policy version than the one published for 15 minutes raises the alert <strong>Policy not applied</strong>. See <a href="audit.html#alerts">Alerts</a>.</p>
+<h2 id="audit-delivery">Audit delivery<a class="headerlink" href="#audit-delivery" title="Permanent link">&para;</a></h2>
+<p>The tab <strong>Audit delivery</strong> lists the computers whose audit records the server refused in the last 24 hours, 7 days or 30 days, grouped by the reason. Each reason says what the server saw and what you can do. For each computer the table shows its host name, the operating-system users seen on it, how many batches of records were refused, and when. Select a computer to open its page, which shows the same refusals. For some reasons the computer gives up on those batches, so their records never reach the server. Protection on the computer is not affected. If no batch was refused in the period, the page says so. An <code>analyst</code> can read this tab.</p>
 <h2 id="one-computer">One computer<a class="headerlink" href="#one-computer" title="Permanent link">&para;</a></h2>
-<p>Select a row to open the device page. It has the tabs <strong>Diagnostics</strong>, <strong>Updates</strong>, <strong>Logs</strong>, <strong>Config</strong>, <strong>Capture</strong>, <strong>Audit</strong>, <strong>Integrity</strong> and <strong>Override</strong>.</p>
+<p>Select a row to open the device page. It has the tabs <strong>Diagnostics</strong>, <strong>Last heartbeat</strong>, <strong>Updates</strong>, <strong>Logs</strong>, <strong>Config</strong>, <strong>Capture</strong>, <strong>Audit</strong>, <strong>Integrity</strong> and <strong>Override</strong>.</p>
 <ul>
-<li><strong>Diagnostics</strong> shows a headline for protection and the facts the agent reported: versions, system, host name, <strong>OS user</strong>, uptime, the applied config version, and posture lines such as <strong>Certificate checking</strong> and <strong>Recording</strong>. A line the agent did not report reads "Not in the last report", never a healthy value.</li>
+<li><strong>Diagnostics</strong> shows a headline for protection and the facts the agent reported: versions, system, host name, <strong>OS user</strong>, uptime, the applied config version, and posture lines such as <strong>Certificate checking</strong> and <strong>Recording</strong>. A line the agent did not report reads "Not in the last report", never a healthy value. It also lists any AI traffic from a session without the app, by account, program and AI service. For an out-of-date computer on an older SS app, a line says why it has not updated.</li>
+<li><strong>Last heartbeat</strong> shows every field of the last status report the computer sent, in sections, with the time the server received it.</li>
 <li><strong>Config</strong> shows the settings this computer actually applies, after groups and policies are layered on. Changed values are highlighted.</li>
 <li><strong>Logs</strong> needs <code>runtimeLogs</code> switched on in <a href="settings.html#what-each-setting-does-on-this-product">the settings</a>.</li>
 <li><strong>Audit</strong> lists the last 100 events of the computer for 1 hour, 24 hours or 7 days.</li>
 <li><strong>Override</strong> is a JSON editor for the settings of this one computer. They win over its groups and the workspace. It shows no server warnings and has no merge mode. To change an override with both, use <strong>Protect</strong> &gt; <strong>Agent config</strong> and the scope <strong>Device override</strong>. See <a href="settings.html#settings-for-one-computer">Settings for one computer</a>. <strong>Clear override</strong> removes it.</li>
-<li><strong>Updates</strong> has a button "Update devices to a version". It pins <strong>every</strong> computer of the workspace, not just this one.</li>
+<li><strong>Updates</strong> shows the version the computer runs and its recent install attempts. When an install did not take, the column <strong>Reason</strong> says why, in the words the computer shows. <strong>Update device</strong> asks this one computer to check now and take the newest version on the update feed, even while that version is still with the pilot group and even with automatic updates off. The computer takes it when it next checks in, usually within minutes. The person still restarts the app to install, and an installed version cannot be rolled back. See <a href="#agent-releases">Agent releases</a>.</li>
 <li><strong>Integrity</strong> talks about "SS-managed config". It is for another product. Ignore it.</li>
 </ul>
 <p>The fields <strong>OCR backend</strong> and <strong>Device behaviour score</strong> are empty for this product. <strong>Recent errors</strong> never appears.</p>
@@ -2112,19 +2207,33 @@
 <p class="admonition-title">Operating-system user name</p>
 <p>Every enrolled computer sends its operating-system user name and its host name with each status report, and the device page shows them as <strong>OS user</strong> and <strong>Hostname</strong>. The server also keeps a list of the names that computers report. This happens whatever you set for who audit records name. See <a href="what-is-recorded.html">What the workspace records</a>.</p>
 </div>
-<h2 id="revoke-or-remove-a-computer">Revoke or remove a computer<a class="headerlink" href="#revoke-or-remove-a-computer" title="Permanent link">&para;</a></h2>
-<p>Revoke a computer to stop it. It loses access at its next request, and its seat in the licence is freed.</p>
+<h2 id="agent-releases">Agent releases<a class="headerlink" href="#agent-releases" title="Permanent link">&para;</a></h2>
+<p><strong>Fleet</strong> &gt; <strong>Releases</strong> rolls out new agent versions in stages, one app at a time. Only an <code>admin</code> sees it. The page shows the newest version on the update feed, the version released to the fleet, the pilot group, and how many computers run each version.</p>
+<ol>
+<li>In <strong>Pilot group — gets each new release first</strong>, choose a <a href="#groups">group</a>. When a new version appears on the update feed, the computers in the pilot group are offered it. Every other computer is held on the version last released to the fleet.</li>
+<li>When the pilot is going well, tick <strong>Update the fleet to the latest version</strong> and confirm with <strong>Release &lt;version&gt;</strong>. Every computer with automatic updates on is offered the new version when it next checks in. The box clears by itself when the next version appears, and that version goes to the pilot first.</li>
+</ol>
+<p>With <strong>No pilot</strong>, nothing is held: computers take a new version as soon as it appears. To update one computer at once, use <strong>Update device</strong> on its <strong>Updates</strong> tab.</p>
 <ul>
-<li>On <strong>Fleet</strong> &gt; <strong>Devices</strong> &gt; <strong>List</strong>, <strong>Revoke</strong> is at the end of every row of a computer that is not revoked. Select <strong>Revoke</strong> and confirm: "Revoke device &lt;id&gt;…? It will lose access on next request and its seat is freed."</li>
+<li>Neither the release nor <strong>Update device</strong> installs anything by itself. The computer downloads the version, and the person restarts the app to install it.</li>
+<li>A pilot computer with automatic updates off does not take the pilot version. The page warns about it.</li>
+<li>Computers set to <strong>Managed By IT</strong> in the <code>updater</code> settings (Windows) do not check for or install updates, so the rollout does not reach them: IT deploys every version.</li>
+<li>Agents older than this feature ignore the hold and keep taking new versions as before.</li>
+<li>The old setting <code>updater.forceVersion</code> is deprecated. It never installed the version it named, and the portal no longer writes it.</li>
+</ul>
+<h2 id="revoke-or-remove-a-computer">Revoke or remove a computer<a class="headerlink" href="#revoke-or-remove-a-computer" title="Permanent link">&para;</a></h2>
+<p>Revoke a computer to stop it. It loses access at its next request, and it no longer counts toward the licence's seats.</p>
+<ul>
+<li>On <strong>Fleet</strong> &gt; <strong>Devices</strong> &gt; <strong>List</strong>, <strong>Revoke</strong> is at the end of every row of a computer that is not revoked. Select <strong>Revoke</strong> and confirm: "Revoke device &lt;id&gt;…? It will lose access on next request and no longer counts toward the license’s seats."</li>
 <li>A computer that was revoked can be <strong>deleted</strong> there, by a <code>super-admin</code> only. Its audit history is kept, and it must join again to come back.</li>
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">A revoked computer can come back</p>
 <p>If the computer joins again with an enrolment key that still works, it is let back in and its revocation is cleared. After you revoke a computer, also <a href="enrolment-keys.html#revoke-a-key">revoke the keys</a> that could bring it back.</p>
 </div>
-<p>Only an <code>admin</code> or <code>super-admin</code> can revoke. For anyone else the button is active, but the server refuses.</p>
+<p>Only an <code>admin</code> or <code>super-admin</code> can revoke. For an <code>analyst</code> the button is greyed out.</p>
 <h2 id="groups">Groups<a class="headerlink" href="#groups" title="Permanent link">&para;</a></h2>
-<p>A group is a named set of computers that can get its own settings and policies. Open <strong>Fleet</strong> &gt; <strong>Devices</strong>, pick the workspace and open the <strong>Groups</strong> tab. A row has <strong>Add devices…</strong>, <strong>Edit</strong> and <strong>Delete</strong>, and links to what runs on the group in <strong>Effective settings</strong> and to its computers in <strong>List</strong>. <strong>Add to group from CSV…</strong> adds many computers from a file.</p>
+<p>A group is a named set of computers that can get its own settings and policies. Open <strong>Fleet</strong> &gt; <strong>Devices</strong>, pick the workspace and open the <strong>Groups</strong> tab. A row has <strong>Add devices…</strong>, <strong>Edit</strong> and <strong>Delete</strong>, and links to what runs on the group in <strong>Effective settings</strong> and to its computers in <strong>List</strong>. Open a row to see its <strong>Members</strong>: tick computers and select <strong>Remove selected</strong> to take them out of the group. <strong>Add to group from CSV…</strong> adds many computers from a file.</p>
 <p><img alt="The Groups tab of Fleet &gt; Devices: a tree of groups with the columns Name, Parent, Config keys, Devices and Created, and the buttons New group, Add to group from CSV and Refresh." src="../../assets/screenshots/fleet-groups.png" /></p>
 <p><em>A new workspace has no groups. The picture shows groups made for the examples below.</em></p>
 <p>The list shows <strong>Name</strong>, <strong>Parent</strong>, <strong>Config keys</strong> (the settings the group sets), <strong>Devices</strong> and <strong>Created</strong>. The device count is the computers placed <strong>directly</strong> in the group, not through a child group.</p>
@@ -2143,8 +2252,7 @@
 <h3 id="put-computers-in-a-group">Put computers in a group<a class="headerlink" href="#put-computers-in-a-group" title="Permanent link">&para;</a></h3>
 <ul>
 <li>On the device list, the pencil in the column <strong>Groups</strong> opens the group list of that computer. <strong>Save</strong> replaces the whole set of groups that this computer is in directly.</li>
-<li>On the <strong>Groups</strong> tab, <strong>Add devices…</strong> adds many computers to one group. It adds them one by one and stops at the first failure.</li>
-<li>The portal offers only the first 200 computers of the roster.</li>
+<li>On the <strong>Groups</strong> tab, <strong>Add devices…</strong> adds many computers to one group. Choose <strong>Pick devices</strong> to search all computers of the workspace and tick them, or <strong>From people</strong> to paste sign-in names, one on each line, or pick a <a href="workspaces.html#people-and-user-groups">user group</a>. <strong>From people</strong> ticks the computers those people used in the last 30 days.</li>
 <li>In <strong>Add devices…</strong> a computer that is already in the group is ticked and marked "already in this group". The column <strong>Devices</strong> of the list shows a dash while it loads, and the buttons are grey. Wait, or select <strong>Refresh</strong>. To check where a computer is, open <strong>Effective settings</strong>, choose <strong>A device</strong>, and read its layers.</li>
 </ul>
 <h3 id="delete-a-group">Delete a group<a class="headerlink" href="#delete-a-group" title="Permanent link">&para;</a></h3>
@@ -2192,7 +2300,7 @@
 <td>Company</td>
 <td>20</td>
 <td>yes</td>
-<td><code>ocrLanguage: "greek"</code>, and <strong>adds</strong> <code>pilot-llm.example.com</code> to <code>extraTargetDomains</code></td>
+<td><code>ocrLanguage: "arabic"</code>, and <strong>adds</strong> <code>pilot-llm.example.com</code> to <code>extraTargetDomains</code></td>
 </tr>
 </tbody>
 </table>
@@ -2202,7 +2310,7 @@
 <p><em>The picture shows another test computer, in the groups Backend and Sales EMEA. Both have priority 20, so the page adds a line that they are ordered by name and the last one wins. The layers for the computer in the example have the same form.</em></p>
 <p>The values come out like this:</p>
 <ul>
-<li><code>ocrLanguage</code> is <code>greek</code>, from Pilot. It has the highest priority. With the priorities swapped, Engineering would win and the value would be <code>latin</code>.</li>
+<li><code>ocrLanguage</code> is <code>arabic</code>, from Pilot. It has the highest priority. With the priorities swapped, Engineering would win and the value would be <code>latin</code>.</li>
 <li><code>extraTargetDomains</code> holds both domains. Company set the list, and Pilot added to it. A list that no layer below sets cannot be added to: the console warns "has nothing to add to or remove from", and the add is not applied.</li>
 <li>Everything else, such as the protection mode, comes from the workspace.</li>
 </ul>
@@ -2237,7 +2345,7 @@
 <p>New groups and overrides start in <strong>Field by field</strong>. Groups and overrides made before this change stay in <strong>Whole block</strong>, so their computers get what they got before. They carry a <strong>Whole block</strong> mark, and the editor has <strong>Switch to field by field</strong>, with a confirmation. Look at <strong>Effective settings</strong> first: the result for computers can change.</p>
 <h4 id="lists-not-configured-and-tracecontent">Lists, Not configured and traceContent<a class="headerlink" href="#lists-not-configured-and-tracecontent" title="Permanent link">&para;</a></h4>
 <p>A list field can be <strong>added to</strong>, <strong>taken from</strong> or <strong>replaced</strong> by a group or an override. Each field has a switch <strong>Not configured</strong>: in <strong>Field by field</strong> it means "inherit". The privacy setting <code>traceContent</code> is set for the whole workspace. A group or computer can only narrow it, from <code>full</code> to <code>masked</code> to <code>metadata</code>.</p>
-<p>For policies per group, see <a href="policies.html">Policies</a>. There are also <strong>user groups</strong>, groups of sign-in names, which the console cannot create. See <a href="policies.html#policies-for-people">Policies for people</a>.</p>
+<p>For policies per group, see <a href="policies.html">Policies</a>. There are also <strong>user groups</strong>, groups of sign-in names. Make them on <strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>People</strong> (see <a href="workspaces.html#people-and-user-groups">People and user groups</a>) and use them in <a href="policies.html#policies-for-people">policies for people</a>.</p>
 
 
 

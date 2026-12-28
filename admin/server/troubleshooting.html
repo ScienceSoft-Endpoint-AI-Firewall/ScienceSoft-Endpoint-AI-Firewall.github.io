@@ -1065,6 +1065,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#aifw-backup-or-aifw-upgrade-does-not-open-a-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aifw backup or aifw upgrade does not open a menu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#computers-get-policy-changes-late" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1189,6 +1200,34 @@
     
   
     Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
   
 
     
@@ -1817,6 +1856,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#aifw-backup-or-aifw-upgrade-does-not-open-a-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aifw backup or aifw upgrade does not open a menu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#computers-get-policy-changes-late" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1944,6 +1994,8 @@ bash<span class="w"> </span>install.sh
 <li>If you have not used the server yet, restore the snapshot that you took before the installation, and run <code>aifw setup</code> again with the right address.</li>
 <li>If the server is in use (computers are enrolled and people have signed in), do not change the address by hand. Send your ScienceSoft representative the output of <code>sudo aifw status</code> and <code>sudo aifw doctor</code>, and the public address you gave to setup.</li>
 </ul>
+<h2 id="aifw-backup-or-aifw-upgrade-does-not-open-a-menu"><code>aifw backup</code> or <code>aifw upgrade</code> does not open a menu<a class="headerlink" href="#aifw-backup-or-aifw-upgrade-does-not-open-a-menu" title="Permanent link">&para;</a></h2>
+<p>In 2.4.1 and later, the menus open only from <code>sudo aifw</code> on its own. A typed <code>sudo aifw backup</code> takes a backup at once. A typed <code>sudo aifw upgrade</code> without a version changes nothing and ends with exit code 1. To restore, run <code>sudo aifw</code> and choose <strong>Backup and restore</strong>. To choose a version from a list, run <code>sudo aifw</code> and choose <strong>Upgrade</strong>, or name the version: <code>sudo aifw upgrade --version &lt;version&gt;</code>.</p>
 <h2 id="computers-get-policy-changes-late">Computers get policy changes late<a class="headerlink" href="#computers-get-policy-changes-late" title="Permanent link">&para;</a></h2>
 <p>A proxy that buffers responses, or an idle timeout that is too short, delays the streams. See <a href="reverse-proxy.html#what-the-proxy-must-do">Reverse proxy</a>.</p>
 <h2 id="a-health-check-is-not-green">A health check is not green<a class="headerlink" href="#a-health-check-is-not-green" title="Permanent link">&para;</a></h2>
@@ -1996,6 +2048,16 @@ bash<span class="w"> </span>install.sh
 <td><code>! Disk size (recommended 100 GB)</code></td>
 <td>The disk is smaller than 100 GB. The server works, but the disk fills sooner</td>
 <td>Attach a larger disk, or keep metrics and logs on a separate disk: <code>sudo aifw monitoring data-dir &lt;folder&gt;</code></td>
+</tr>
+<tr>
+<td><code>✗ Database storage</code> — the <code>postgres</code> folder is missing</td>
+<td>The database is kept on a disk of its own, and that disk is not mounted, for example after a restart. The database does not start without it</td>
+<td>Mount the disk (check <code>/etc/fstab</code>, then <code>sudo mount -a</code>), then run <code>sudo aifw setup --only stack.up</code></td>
+</tr>
+<tr>
+<td><code>! Database storage</code></td>
+<td>Under 20 GB is left where the database is kept</td>
+<td>Free up space, or move the database to a larger disk: <code>sudo aifw database data-dir &lt;folder&gt;</code></td>
 </tr>
 <tr>
 <td><code>! Alerts are e-mailed</code></td>

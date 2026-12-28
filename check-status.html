@@ -1174,6 +1174,34 @@
   
   
     <li class="md-nav__item">
+      <a href="admin/agents/mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="admin/agents/windows.html" class="md-nav__link">
         
   
@@ -1892,7 +1920,7 @@
 </tr>
 <tr>
 <td><strong>Protection could not start</strong></td>
-<td>The app could not start protection. The message gives the cause and the fix.</td>
+<td>The app could not start protection. The message gives the cause and the fix. If the cause was the certificate, the status clears within about 30 seconds after the certificate is approved.</td>
 <td>Follow the message. If it fails again, contact your IT team.</td>
 </tr>
 <tr>
@@ -1917,8 +1945,8 @@
 </tr>
 <tr>
 <td><strong>Not set up yet</strong></td>
-<td>This computer is not enrolled. Your IT team needs to finish the setup.</td>
-<td>Contact your IT team.</td>
+<td>This computer is not enrolled. Your IT team needs to finish the setup. If the computer tried to join and was not added to your workspace, <strong>Device &amp; coverage</strong> usually says why, for example that your organisation's license has no free seats.</td>
+<td>Select <strong>Try connecting again</strong> on <strong>Device &amp; coverage</strong>, if it is shown. If it still fails, contact your IT team.</td>
 </tr>
 </tbody>
 </table>
@@ -1939,7 +1967,7 @@
 <h2 id="when-protection-has-stopped">When protection has stopped<a class="headerlink" href="#when-protection-has-stopped" title="Permanent link">&para;</a></h2>
 <p>What happens to your AI requests depends on how ScienceSoft On-Device AI Firewall was installed.</p>
 <ul>
-<li><strong>Windows with the system guard, and macOS installed from the .pkg:</strong> AI services are <strong>blocked</strong> on this computer until protection restarts. Nothing is sent without being checked.</li>
+<li><strong>Windows with the system guard, and macOS installed from the .pkg:</strong> AI services are <strong>blocked</strong> on this computer until protection restarts. Nothing is sent without being checked. On a Mac, a request made meanwhile waits, then fails; in Chrome and Firefox this takes about 30 seconds. Send it again when the status is back to normal.</li>
 <li><strong>Any other installation:</strong> AI requests <strong>still go out, and personal data in them is not checked or replaced.</strong> Do not send private data to AI tools until the status is back to "Protecting this device".</li>
 </ul>
 <p>In both cases the app is trying to restart the protection by itself.</p>
@@ -1951,6 +1979,7 @@
 <li><strong>"AI traffic from this device is going out without being inspected."</strong> Nothing is routed through the app. AI traffic goes out without being checked.</li>
 </ul>
 <p>In both cases, do not send private data to AI tools until your IT team turns protection back on.</p>
+<p>If your organisation set the pause to end at a certain time, the app adds a sentence such as "Your organisation set this pause to end on Wed 2 Dec at 14:00." The date and time are shown in your computer's format. Protection comes back by itself at that time. On a computer where protection runs as a system service, this happens even when the app is closed. Otherwise the app must be running: if it is closed, AI traffic is not checked until it starts again.</p>
 <h2 id="how-to-report-a-problem">How to report a problem<a class="headerlink" href="#how-to-report-a-problem" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Open <strong>Help</strong> and select <strong>Copy details</strong>.</li>

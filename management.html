@@ -1257,6 +1257,34 @@
   
   
     <li class="md-nav__item">
+      <a href="admin/agents/mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="admin/agents/windows.html" class="md-nav__link">
         
   
@@ -2055,7 +2083,7 @@
 <p><img alt="The Dashboard on a computer where nothing has been inspected yet: a headline, a bar of today's requests by outcome, four cards (most common find, busiest AI tool, median scan time, AI tools inspected), the list Traffic by AI tool and the list What was protected." src="assets/screenshots/dashboard.png" /></p>
 <p>Shows today's picture:</p>
 <ul>
-<li>A headline, for example "No AI traffic was inspected on this laptop today."</li>
+<li>A headline, for example "No AI traffic was inspected on this laptop today." If your organisation paused protection until a set time, the headline also says when the pause ends.</li>
 <li>A bar showing how requests were handled, and tiles such as most common find, busiest AI tool and number of AI tools inspected.</li>
 <li><strong>Traffic by AI tool</strong>: which AI tools were used today.</li>
 <li><strong>What was protected</strong>: what kinds of data were found. "Adjust" opens the Protection screen.</li>
@@ -2066,7 +2094,7 @@
 <p>Everything stays on your computer. There are three tabs.</p>
 <ul>
 <li><strong>Apps</strong>: which apps talked to which AI services. Open a row to see details.</li>
-<li><strong>Requests</strong>: every request, newest first, with time, size and scan time. Open a row to see what was found and what was done.</li>
+<li><strong>Requests</strong>: every request, newest first, with time, size and scan time. Open a row to see what was found and what was done. A large request shows the full counts, for example "200 names, 199 phone numbers and 1 more". The <strong>Timing</strong> tab of a request splits the wait into the time spent in the firewall and the time spent waiting for the AI service. If an AI service answers clearly slower than usual, a line at the top of <strong>Requests</strong> says so.</li>
 <li><strong>Conversations</strong>: the same traffic shown as chats. You can search messages, tools and chats, and filter by who sent the message or by tool.</li>
 </ul>
 <p>If the list is empty, the screen tells you why. For example, protection may be paused, or AI traffic is not reaching the firewall yet. In that case open <strong>Device &amp; coverage</strong> to see which part is missing.</p>
@@ -2088,7 +2116,7 @@
 </tr>
 <tr>
 <td>Replace</td>
-<td>Details are swapped for placeholders, then put back in the answer you read.</td>
+<td>Details are swapped for stand-ins, then put back in the answer you read.</td>
 </tr>
 <tr>
 <td>Block</td>
@@ -2096,14 +2124,16 @@
 </tr>
 </tbody>
 </table>
+<p>A <strong>stand-in</strong> is a made-up value of the same kind, or a code, that leaves your computer in place of the real one, so the AI still reads a normal question. Stand-ins are used by default; your IT team can choose labels such as <code>[PERSON]</code> instead. In <strong>Activity</strong>, the details of a request show your text as typed and as it left your computer, and say that the real values were put back only on your computer. In the SS edition of the app, the <strong>Firewall</strong> screen has a switch for stand-ins; it is locked when your organisation has set it.</p>
+<p>Your organisation can also set one kind of data to be blocked even in Replace mode. Then a request that holds it is not sent, and you are told.</p>
 <p>Details of what each mode does, including the exceptions for machine secrets, are on the page <a href="coverage.html">What is protected</a>.</p>
-<p><strong>What the firewall looks for.</strong> 32 types of data in four groups: People, Credentials, Financial and Government identity. The heading shows how many are on, for example "10 of 32 types active". Each type shows how many were found today. A type marked "Not detected yet" cannot be found by the firewall at the moment. Credential detection is always on.</p>
+<p><strong>What the firewall looks for.</strong> 32 types of data in four groups: People, Credentials, Financial and Government identity. The heading shows how many are on, for example "10 of 32 types active". Each type shows how many were found today. A type marked "Not detected yet" cannot be found by the firewall at the moment. Credential detection is always on, unless it is narrowed by your IT team. Then the screen says "Narrowed by your IT team" and names the credentials that are not looked for. Those can reach the AI service as typed.</p>
 <p>A type that is switched off is not replaced, but the firewall still records that it saw it, so your IT team can spot a gap.</p>
 <p><strong>AI services this applies to.</strong> The AI services that are inspected. A service that is not on the list is not inspected.</p>
 <p><strong>Things only your company would recognise.</strong> Patterns specific to your company, for example an internal project code. You can add your own with <strong>Add a company pattern</strong>, and remove them again. They stay on your computer. Patterns pushed by your IT team are separate and read-only.</p>
 <p><strong>Never replace these.</strong> A list of terms that are never replaced. It is set by your IT team and you cannot change it. If something is replaced that should not be, tell your IT team.</p>
 <h2 id="notifications">Notifications<a class="headerlink" href="#notifications" title="Permanent link">&para;</a></h2>
-<p>The <strong>Notifications</strong> screen keeps every notice the firewall raised, including the ones you missed. Each entry has a label (Record only, Replaced, Credential or Held), what was found, why, and the request behind it. It shows the kinds of data, never the data. The list survives a restart and keeps the latest 500. Selecting a system notification opens this screen.</p>
+<p>The <strong>Notifications</strong> screen keeps every notice the firewall raised, including the ones you missed. Each entry has a label (Record only, Replaced, Credential or Held), what was found, why, and the request behind it. It shows the kinds of data, never the data, and counts every value that was replaced. The list survives a restart and keeps the latest 500. Selecting a system notification opens this screen.</p>
 <h3 id="when-your-organisation-asks-you-to-confirm">When your organisation asks you to confirm<a class="headerlink" href="#when-your-organisation-asks-you-to-confirm" title="Permanent link">&para;</a></h3>
 <p>Your organisation can ask you to confirm before you use an AI service or upload a file. A window asks "Continue to &lt;service&gt;?" or "Upload this document to &lt;service&gt;?". Choose <strong>Continue</strong> to go ahead; you are not asked again for that service for up to 8 hours. Choose <strong>Cancel</strong> to stop. You can add a reason (optional). If you do not answer in time, the request is cancelled and you can send it again. Closing the window or pressing Enter counts as Cancel. Your choice and reason are recorded for your organisation, and personal data in the reason is replaced.</p>
 <h2 id="ai-tools-protection">AI tools protection<a class="headerlink" href="#ai-tools-protection" title="Permanent link">&para;</a></h2>
@@ -2126,24 +2156,31 @@
 <h2 id="device-coverage">Device &amp; coverage<a class="headerlink" href="#device-coverage" title="Permanent link">&para;</a></h2>
 <p><img alt="The Device &amp; coverage screen. The card This device shows the status, enrolment, check times, policy version, inspection engine, certificate trust and system proxy. The card Coverage shows browsers and desktop apps, command-line tools and tools those tools start. Addresses and identifiers are hidden." src="assets/screenshots/device-coverage.png" /></p>
 <p>Shows the state of this computer.</p>
-<p><strong>This device</strong>: status, your company's server, enrolment state, when the app last checked in, device ID, policy version, app version, and whether the certificate is trusted ("Yes — installed"). If the connection to your company's server fails, the screen explains why and offers <strong>Try connecting again</strong>. Protection keeps running either way. The connection only affects settings and reports.</p>
+<p><strong>This device</strong>: status, your company's server, enrolment state, when the app last checked in, device ID, policy version, config version, app version, and whether the certificate is trusted ("Yes — installed"). If the connection to your company's server fails, the screen explains why and offers <strong>Try connecting again</strong>. Protection keeps running either way. The connection only affects settings and reports.</p>
+<p>If this computer was not added to your company's workspace, the screen gives the reason, for example that your organisation's license has no free seats or has ended. Select <strong>Try connecting again</strong> to ask the server again to add this computer. Until it is added, your workspace gets no record of this computer's AI requests.</p>
 <p><strong>Coverage</strong>: which AI traffic passes through the firewall.</p>
 <ul>
 <li>Browsers and desktop apps</li>
 <li>Command-line tools (Claude Code, Codex and Kimi Code)</li>
 <li>Tools that those tools start</li>
 </ul>
-<p>Each one is shown as Covered, Partial or Not covered, with a reason.</p>
+<p>Each one is shown as Covered, Partial or Not covered, with a reason. <strong>Command-line tools</strong> names only the tools installed on your computer. While protection is paused, it shows Not covered.</p>
 <p><strong>AI services covered</strong>: the services and addresses that are inspected.</p>
 <p><strong>Install certificate.</strong> If the certificate is missing, a banner appears at the top: ScienceSoft On-Device AI Firewall needs to install a security certificate to inspect AI traffic. Select <strong>Install certificate</strong>, follow the short steps and approve the system prompt.</p>
 <p><strong>Connect a command-line tool.</strong> Claude Code, Codex and Kimi Code do not follow the system proxy, so they are off until you turn them on. Select this button, choose the tool, and follow the three steps. ScienceSoft On-Device AI Firewall then changes that tool's own settings so its requests go through the firewall. Turning protection off, or uninstalling, puts the settings back. Start a new session of the tool afterwards. Your IT team can also turn tools on for the whole company.</p>
-<p><strong>What you are told about.</strong> Choose which notifications you get. Some are always on and cannot be turned off, for example "A request was not sent", "A request was blocked by your organisation's policy" and "Protection stopped". "Details were found and recorded" (Record only) shows at most once a minute, and turning it off does not stop the recording. Others are "Your IT team changed the policy", "An AI coding tool is not allowed" and a weekly summary, which is off by default.</p>
+<p><strong>What you are told about.</strong> Choose which notifications you get. Some are always on and cannot be turned off, for example "A request was not sent", "A request was blocked by your organisation's policy" and "Protection stopped". "Details were found and recorded" (Record only) shows at most once a minute, and turning it off does not stop the recording. Others are "Your IT team changed the policy", "An AI coding tool is not allowed", a weekly summary (off by default), and:</p>
+<ul>
+<li><strong>Your organization's license</strong>: when the license is about to end, has ended, or uses more seats than it allows. This computer keeps protecting you either way.</li>
+<li><strong>Device not added to your workspace</strong>: once for each reason that keeps this computer out of your workspace.</li>
+<li><strong>AI answers are slower than usual</strong>: at most once every 30 minutes for each AI service. It shows what was measured. It does not change your protection.</li>
+</ul>
+<p>Turning off one of these three stops only the pop-up. The app still shows the information.</p>
 <p><strong>This laptop.</strong> Start with this laptop, save a copy of your settings, restore from a copy, or reset to defaults.</p>
 <h2 id="updates">Updates<a class="headerlink" href="#updates" title="Permanent link">&para;</a></h2>
 <p>Shows the installed version, the newest version and when the app last checked.</p>
 <ul>
 <li><strong>Check now</strong> looks for an update.</li>
-<li><strong>Restart now</strong> appears when an update is ready. The restart takes a few seconds, and AI traffic pauses briefly.</li>
+<li><strong>Restart now</strong> appears when an update is ready. The restart takes a few seconds, and AI traffic pauses briefly. On a Mac, AI requests can go out without being checked for some seconds while the update installs, so install it when you are not using AI tools.</li>
 <li>Every update is checked before it is installed: it must be signed by ScienceSoft and newer than the current version. The app never asks you for a password.</li>
 <li>If your IT team manages updates, the screen says so. You stay protected on the installed version until they deliver the update.</li>
 <li>If the app cannot update itself on your computer, an orange banner says so and asks you to contact your IT administrator.</li>
@@ -2193,10 +2230,18 @@
 <td>Update needs attention</td>
 <td>The last update did not finish, or the app cannot update itself on this computer. Select <strong>Retry now</strong> or <strong>Check now</strong>, or contact your IT administrator.</td>
 </tr>
+<tr>
+<td>License seat limit reached, License ending soon, License expired, License ended</td>
+<td>About your organisation's license. A seat is one person, on up to 3 devices. This computer keeps protecting you. New devices may not be able to join. After "License ended", your workspace no longer records this computer's status reports and audit events. Tell your IT team.</td>
+</tr>
+<tr>
+<td>Device not added to your workspace</td>
+<td>The message gives the reason, for example no free seats or an ended license. Your workspace gets no record of this computer's AI requests. Select <strong>Try connecting again</strong> on <strong>Device &amp; coverage</strong>, or tell your IT team.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="trial-only">Trial only<a class="headerlink" href="#trial-only" title="Permanent link">&para;</a></h2>
-<p>In a trial build, the app asks for a server address and an enrollment code from your welcome email. It shows a notice when the trial is about to end, and says that when it ends the device stops reporting to the workspace, while protection on the computer continues. Your ScienceSoft representative can send you the trial guide.</p>
+<p>In a trial build, the app asks for a server address and an enrollment code from your welcome email. It shows a notice when the trial is about to end, and says that when it ends the device stops reporting to the workspace, while protection on the computer continues. Trial notices count seats: one for each person, on up to 3 devices. Your ScienceSoft representative can send you the trial guide.</p>
 
 
 

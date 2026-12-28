@@ -629,6 +629,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#problem-12-a-request-was-not-sent-although-the-mode-is-replace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem 12. A request was not sent, although the mode is Replace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#still-stuck" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1220,6 +1231,34 @@
     
   
     Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="admin/agents/mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
   
 
     
@@ -1914,6 +1953,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#problem-12-a-request-was-not-sent-although-the-mode-is-replace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem 12. A request was not sent, although the mode is Replace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#still-stuck" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2000,6 +2050,10 @@
 <td>A window asks me to confirm</td>
 <td><a href="#problem-11-a-window-asks-me-to-confirm">Problem 11</a></td>
 </tr>
+<tr>
+<td>A request was not sent, although the mode is Replace</td>
+<td><a href="#problem-12-a-request-was-not-sent-although-the-mode-is-replace">Problem 12</a></td>
+</tr>
 </tbody>
 </table>
 <h2 id="problem-1-protection-is-on-but-activity-is-empty">Problem 1. Protection is on, but Activity is empty<a class="headerlink" href="#problem-1-protection-is-on-but-activity-is-empty" title="Permanent link">&para;</a></h2>
@@ -2026,9 +2080,10 @@
 <p>Command-line tools do not follow the system proxy setting. <strong>They are off until someone turns them on.</strong> Until then, their requests are not checked.</p>
 <ol>
 <li>Open <strong>Device &amp; coverage</strong>. Look at <strong>Command-line tools</strong>. It must say <strong>Covered</strong>.</li>
-<li>If it does not, select <strong>Connect a command-line tool</strong>, choose Claude Code, Codex or Kimi Code, and follow the steps. Your IT team can also turn tools on for the whole company.</li>
+<li>If it does not, select <strong>Connect a command-line tool</strong>, choose Claude Code, Codex or Kimi Code, and follow the steps. The row names only the tools installed on your computer. While protection is paused, it says <strong>Not covered</strong>. Your IT team can also turn tools on for the whole company.</li>
 <li><strong>Start a new session of the tool.</strong> A session that was already running keeps its old settings.</li>
 <li>Claude Code and Kimi Code cannot both be covered at once.</li>
+<li>Codex is covered only when it is signed in with a ChatGPT account. Codex signed in with an API key is not checked.</li>
 <li>Any other command-line tool is not covered. See <a href="coverage.html">What is protected</a>.</li>
 </ol>
 <h2 id="problem-5-a-setting-will-not-change">Problem 5. A setting will not change<a class="headerlink" href="#problem-5-a-setting-will-not-change" title="Permanent link">&para;</a></h2>
@@ -2038,7 +2093,7 @@
 <p>Without the certificate, ScienceSoft On-Device AI Firewall cannot read encrypted AI traffic.</p>
 <ol>
 <li>A banner at the top of the app says ScienceSoft On-Device AI Firewall needs to install a security certificate. Select <strong>Install certificate</strong>.</li>
-<li>Approve the prompt from your operating system. On Windows it needs an administrator account. On macOS it asks for your login password.</li>
+<li>Approve the prompt from your operating system. On Windows it needs an administrator account. On macOS it asks for an administrator's password. If you are not an administrator, ask your IT team.</li>
 <li>Open <strong>Device &amp; coverage</strong>. <strong>Certificate trust</strong> must now say <strong>Yes — installed</strong>.</li>
 </ol>
 <p>If you declined the prompt, repeat the steps and approve it this time. More details are on <a href="install.html">Install</a>.</p>
@@ -2065,18 +2120,29 @@
 <td>The server is returning errors</td>
 <td>Usually temporary. Wait, then try again.</td>
 </tr>
+<tr>
+<td>Device not added to your workspace: your organisation's license or trial has no free seats, has ended or is not valid</td>
+<td>Tell your IT team. They can free up a seat or renew the license. A seat is one person, on up to 3 devices. Until the computer is added, your workspace gets no record of its AI requests.</td>
+</tr>
+<tr>
+<td>This app's background service isn't running or isn't responding</td>
+<td>Restart the computer and try again. If it keeps happening, your IT team can reinstall the app.</td>
+</tr>
 </tbody>
 </table>
-<p>Select <strong>Try connecting again</strong> to ask the server to accept this device again.</p>
+<p>Select <strong>Try connecting again</strong> to ask the server again to add this device to your workspace.</p>
 <h2 id="problem-8-teams-or-outlook-cannot-sign-in">Problem 8. Teams or Outlook cannot sign in<a class="headerlink" href="#problem-8-teams-or-outlook-cannot-sign-in" title="Permanent link">&para;</a></h2>
 <p>To cover Microsoft 365 Copilot, ScienceSoft On-Device AI Firewall also checks <code>graph.microsoft.com</code>. The Teams, Outlook and Office desktop apps pin their certificate for that address, so they may fail to sign in or send messages while protection is on. Tell your IT team. Turning protection off restores them, but only your IT team can do that.</p>
 <h2 id="problem-9-ai-tools-stopped-working-when-i-closed-the-app">Problem 9. AI tools stopped working when I closed the app<a class="headerlink" href="#problem-9-ai-tools-stopped-working-when-i-closed-the-app" title="Permanent link">&para;</a></h2>
-<p>On Windows with the system guard, and on macOS installed from the .pkg, the AI services that ScienceSoft On-Device AI Firewall covers are <strong>blocked</strong> while the app is not running. This protects you: requests are not sent unchecked. Start the app again. Your IT team can grant an exception.</p>
+<p>On Windows with the system guard, and on macOS installed from the .pkg, the AI services that ScienceSoft On-Device AI Firewall covers are <strong>blocked</strong> while the app is not running. This protects you: requests are not sent unchecked. Start the app again. Your IT team can grant an exception. On a Mac, a request waits before it fails; in Chrome and Firefox this takes about 30 seconds. Send it again once protection is back.</p>
 <p>On macOS installed from the .dmg, nothing is blocked. If the app is closed, AI requests go out <strong>without being checked</strong>.</p>
 <h2 id="problem-10-ai-tools-feel-slower">Problem 10. AI tools feel slower<a class="headerlink" href="#problem-10-ai-tools-feel-slower" title="Permanent link">&para;</a></h2>
-<p>A little delay is normal. <strong>Dashboard</strong> shows the median scan time measured on your own computer. Large screenshots take longer, because the text inside them is read first. If the delay is large, contact your IT team.</p>
+<p>A little delay is normal. <strong>Dashboard</strong> shows the median scan time measured on your own computer. Large screenshots take longer, because the text inside them is read first.</p>
+<p>To see where the time went, open the request in <strong>Activity</strong> &gt; <strong>Requests</strong> and select <strong>Timing</strong>. It shows how much of the wait was spent in the firewall and how much waiting for the AI service. If an AI service answers clearly slower than usual, the app tells you with a notice. If the delay is large, contact your IT team.</p>
 <h2 id="problem-11-a-window-asks-me-to-confirm">Problem 11. A window asks me to confirm<a class="headerlink" href="#problem-11-a-window-asks-me-to-confirm" title="Permanent link">&para;</a></h2>
 <p>Your organisation can ask you to confirm before you use a service or upload a file. Choose <strong>Continue</strong> to go ahead, or <strong>Cancel</strong>. If you do not answer in time, the message "The request was cancelled" appears. Send the request again to be asked again.</p>
+<h2 id="problem-12-a-request-was-not-sent-although-the-mode-is-replace">Problem 12. A request was not sent, although the mode is Replace<a class="headerlink" href="#problem-12-a-request-was-not-sent-although-the-mode-is-replace" title="Permanent link">&para;</a></h2>
+<p>Your organisation can set some kinds of data to be blocked even in Replace mode. The notice says what was found. Remove that detail from your prompt and send it again. A file upload that the firewall recognises is still cleaned and sent. If you think the rule is wrong, tell your IT team.</p>
 <h2 id="still-stuck">Still stuck?<a class="headerlink" href="#still-stuck" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Open <strong>Help</strong> and select <strong>Copy details</strong>.</li>

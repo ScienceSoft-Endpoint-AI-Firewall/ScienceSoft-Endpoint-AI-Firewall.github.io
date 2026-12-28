@@ -1176,6 +1176,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../agents/mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../agents/windows.html" class="md-nav__link">
         
   
@@ -1824,7 +1852,7 @@ sudo<span class="w"> </span>aifw<span class="w"> </span>setup
 <li>An <strong>Ubuntu server</strong>. Ubuntu 24.04 LTS is the tested system. On another system the script prints a note and continues. Intel/AMD (x86_64) and ARM (aarch64) processors are supported.</li>
 <li><strong>Administrator rights</strong> (you run it with <code>sudo</code>).</li>
 <li><strong>Internet access</strong> from the server: to the Ubuntu package archive, to the software registry and, for Let's Encrypt, to the certificate authority.</li>
-<li>The <strong>registry access name and token</strong>, and the <strong>license file</strong>, from your welcome email.</li>
+<li>The <strong>registry access name and token</strong> from your welcome email. The <strong>license file</strong> is needed later, by <code>aifw setup</code> (see <a href="prerequisites.html#what-you-receive-from-sciencesoft">Server requirements</a>).</li>
 <li>The server size and ports from <a href="prerequisites.html">Server requirements</a>.</li>
 </ul>
 <p>Take a <strong>snapshot or backup</strong> of the server first.</p>
@@ -1903,6 +1931,7 @@ sudo<span class="w"> </span>aifw<span class="w"> </span>setup
 </tr>
 </tbody>
 </table>
+<p>If you install from your own registry, set <code>AIFW_REGISTRY</code> and <code>AIFW_REGISTRY_PATH</code> for <code>aifw setup</code> too. Setup records them, and later <code>aifw upgrade</code>, <code>aifw versions</code> and <code>aifw cleanup</code> use the same registry without being told.</p>
 <p>Example, with no questions asked:</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span><span class="nv">AIFW_REGISTRY_USER</span><span class="o">=</span><span class="s1">&#39;&lt;name&gt;&#39;</span><span class="w"> </span><span class="nv">AIFW_REGISTRY_TOKEN</span><span class="o">=</span><span class="s1">&#39;&lt;token&gt;&#39;</span><span class="w"> </span>bash<span class="w"> </span>install.sh
 </code></pre></div>

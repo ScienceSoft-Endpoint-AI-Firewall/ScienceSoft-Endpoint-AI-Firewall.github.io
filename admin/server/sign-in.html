@@ -1243,6 +1243,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../agents/mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../agents/windows.html" class="md-nav__link">
         
   
@@ -2019,7 +2047,7 @@
 <tbody>
 <tr>
 <td><code>admin</code></td>
-<td>Everything in their own workspace</td>
+<td>Setting up and running protection in their own workspace: settings, policies, groups, enrolment keys, devices, alerts. Not creating or suspending a workspace</td>
 <td>IT or security administrators who set up and run protection</td>
 </tr>
 <tr>
@@ -2034,13 +2062,13 @@
 </tr>
 <tr>
 <td><code>super-admin</code></td>
-<td>Added on top of a base role. All workspaces, creating workspaces, releases, platform audit and the sign-in log</td>
+<td>Added on top of a base role. All workspaces, creating and suspending workspaces, platform audit and the sign-in log</td>
 <td>People who run the whole installation. Given only through the <code>fleet-operators</code> group, never to a customer's workspace administrators</td>
 </tr>
 </tbody>
 </table>
 <p>The base role decides <strong>what</strong> a person can do. The workspace group decides <strong>which workspace</strong> they see. The <code>fleet-operators</code> group extends that to every workspace. What each role can do screen by screen is in <a href="../fleet/index.html#who-can-do-what">Who can do what</a>.</p>
-<p>On a server that belongs to one organisation, the people who run the whole installation need <code>super-admin</code>. Only they can create workspaces, see all workspaces, and use the platform audit log, the releases view and the other all-workspace views. Setup gives <code>super-admin</code> to the first administrator. Give it to others only by adding them to the <code>fleet-operators</code> group, and only to people you trust with every workspace. Everyone else needs one base role and one workspace group. The emergency token always has this level.</p>
+<p>On a server that belongs to one organisation, the people who run the whole installation need <code>super-admin</code>. Only they can create workspaces, see all workspaces, and use the platform audit log and the other all-workspace views. Setup gives <code>super-admin</code> to the first administrator. Give it to others only by adding them to the <code>fleet-operators</code> group, and only to people you trust with every workspace. Everyone else needs one base role and one workspace group. The emergency token always has this level.</p>
 <p>A role is not enough. A person also needs a <strong>workspace group</strong>. Without it the portal shows no workspace.</p>
 <h3 id="the-default-role">The default role<a class="headerlink" href="#the-default-role" title="Permanent link">&para;</a></h3>
 <p>Give new portal users the <code>auditor</code> role. It has the fewest rights, so a person who gets it by mistake cannot change anything. Give <code>analyst</code> or <code>admin</code> only when the work needs it.</p>
@@ -2110,7 +2138,7 @@
 <li>
 <p>On the <strong>Groups</strong> tab, select <strong>Join group</strong> and choose the workspace group.</p>
 <p><img alt="The Join groups window: default-tenant (already a member, so it is greyed out) and fleet-operators." src="../../assets/screenshots/keycloak-join-group.png" /></p>
-<p>The realm adds every new person to its default workspace group, <code>default-tenant</code>, as the screenshot shows. Check that this is the group of your workspace. If it is not, leave it and join the right group. Never join <code>fleet-operators</code> for a person who should see one workspace only (see below).</p>
+<p>On a server set up with version 2.4.8 or later, a new person is in no workspace group. Join the group of your workspace: setup names it <code>workspace-&lt;first workspace name&gt;</code>, for example <code>workspace-main</code>, and the first administrator is already in it. On a server set up earlier, the realm adds every new person to its default workspace group, <code>default-tenant</code>, as the screenshot shows. Check that this is the group of your workspace. If it is not, leave it and join the right group. Never join <code>fleet-operators</code> for a person who should see one workspace only (see below).</p>
 </li>
 </ol>
 <p>Deliver the password in a safe way:</p>

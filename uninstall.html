@@ -1230,6 +1230,34 @@
   
   
     <li class="md-nav__item">
+      <a href="admin/agents/mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="admin/agents/windows.html" class="md-nav__link">
         
   
@@ -1963,7 +1991,7 @@
 <li>Open <code>Contents/Resources</code>.</li>
 <li>Double-click <strong>uninstall.command</strong>.</li>
 <li>When asked, type <code>remove</code> and press Enter.</li>
-<li>Enter your administrator password when asked.</li>
+<li>Enter an administrator's password when asked. macOS may ask again in a separate window: to remove the certificate's trust setting and, if your organisation turned it on, the network extension.</li>
 </ol>
 <p>Or, from Terminal:</p>
 <div class="highlight"><pre><span></span><code><span class="s2">&quot;/Applications/AI Firewall.app/Contents/Resources/uninstall.command&quot;</span>
@@ -1974,6 +2002,7 @@
 <li>The background services and the login item.</li>
 <li>The ScienceSoft On-Device AI Firewall certificate, from the login keychain and the System keychain.</li>
 <li>The system proxy setting, on every network connection, if it points at ScienceSoft On-Device AI Firewall.</li>
+<li>The network extension, if your organisation turned it on.</li>
 <li>The settings that ScienceSoft On-Device AI Firewall added for Claude Code and Codex at the system level.</li>
 <li>Your local data and the connection to your company.</li>
 </ul>
@@ -1981,7 +2010,9 @@
 <h3 id="if-something-is-left-behind-on-macos">If something is left behind on macOS<a class="headerlink" href="#if-something-is-left-behind-on-macos" title="Permanent link">&para;</a></h3>
 <p>The script says on screen what it did and what it left. Read its last lines.</p>
 <ul>
-<li><strong>The proxy setting.</strong> The script switches off the automatic proxy setting on every network connection that points at ScienceSoft On-Device AI Firewall. A connection whose setting it cannot confirm as its own, for example your company's own proxy, it leaves alone, and says so in a line that starts with "Left the auto-proxy". If AI sites do not load afterwards, open <strong>System Settings</strong> &gt; <strong>Network</strong>, select your connection, open <strong>Details</strong> &gt; <strong>Proxies</strong>, and switch off <strong>Automatic proxy configuration</strong>.</li>
+<li><strong>The proxy setting.</strong> If the app was installed from the <code>.pkg</code> of version 2.4.6 or later, the script puts back the automatic proxy address each network connection had before the install, and says so in a line that starts with "restored auto-proxy". Otherwise it switches off the automatic proxy setting on every network connection that points at ScienceSoft On-Device AI Firewall. A connection whose setting it cannot confirm as its own, for example your company's own proxy, it leaves alone, and says so in a line that starts with "Left the auto-proxy". If AI sites do not load afterwards, open <strong>System Settings</strong> &gt; <strong>Network</strong>, select your connection, open <strong>Details</strong> &gt; <strong>Proxies</strong>, and switch off <strong>Automatic proxy configuration</strong>.</li>
+<li><strong>The certificate's trust setting.</strong> macOS removes it only with an administrator's approval. If nobody approves it, the script leaves it and says so. Run the script again at the Mac as an administrator to remove it.</li>
+<li><strong>The network extension.</strong> If the password window is cancelled, the extension stays and the script says so. If the script says that macOS removes the extension when the Mac restarts, restart the Mac.</li>
 <li><strong>Your own Claude Code settings.</strong> The script removes the settings that ScienceSoft On-Device AI Firewall added for Claude Code at the system level. It does not edit your own Claude Code settings file. If Claude Code still points at the firewall, remove the address that points at <code>127.0.0.1</code> from your Claude Code settings.</li>
 </ul>
 <h2 id="what-happens-to-your-data">What happens to your data<a class="headerlink" href="#what-happens-to-your-data" title="Permanent link">&para;</a></h2>

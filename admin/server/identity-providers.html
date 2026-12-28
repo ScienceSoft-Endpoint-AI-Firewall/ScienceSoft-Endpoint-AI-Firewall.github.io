@@ -1204,6 +1204,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../agents/mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../agents/windows.html" class="md-nav__link">
         
   
@@ -1928,7 +1956,7 @@
 <li>
 <p><strong>Create the provider in Keycloak</strong> with the client ID and the client secret from the IdP.</p>
 </li>
-<li><strong>Plan how people get access.</strong> A person who signs in through the IdP for the first time is created in the <code>ai-firewall</code> realm <strong>without a role</strong>, so the portal does not work for them yet. The realm can also add new people to its default workspace group (<code>default-tenant</code>). Check the group of each new person, because it may not be the workspace that you want. Either give them the role and the group by hand after the first sign-in, or add mappers that do it automatically. <strong>Never map anyone to <code>fleet-operators</code> automatically.</strong></li>
+<li><strong>Plan how people get access.</strong> A person who signs in through the IdP for the first time is created in the <code>ai-firewall</code> realm <strong>without a role</strong>, so the portal does not work for them yet. On a server set up with version 2.4.8 or later, they are in no workspace group. On a server set up earlier, the realm can add new people to its default workspace group (<code>default-tenant</code>). Check the group of each new person, because it may not be the workspace that you want. Either give them the role and the group by hand after the first sign-in, or add mappers that do it automatically. <strong>Never map anyone to <code>fleet-operators</code> automatically.</strong></li>
 <li><strong>Test</strong> with a test account before you tell people: open the portal, choose the IdP, and check that the person sees the right workspace.</li>
 <li><strong>Optional: skip the Keycloak page.</strong> Set the IdP as the default provider of the <em>Identity Provider Redirector</em> step in the <code>browser</code> authentication flow of the realm. <strong>Keep at least one local administrator account</strong> for when the IdP is not available. See <a href="sign-in.html#emergency-sign-in">Emergency sign-in</a>.</li>
 </ol>

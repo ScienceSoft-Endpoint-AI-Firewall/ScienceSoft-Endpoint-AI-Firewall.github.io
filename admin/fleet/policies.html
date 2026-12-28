@@ -1050,6 +1050,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../agents/mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../agents/windows.html" class="md-nav__link">
         
   
@@ -1571,6 +1599,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#roll-back-to-an-earlier-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roll back to an earlier version
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#roll-out" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2046,6 +2085,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#roll-back-to-an-earlier-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roll back to an earlier version
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#roll-out" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2125,7 +2175,7 @@
 <p>The page says: "Your current settings become the organisation default." Publishing takes the workspace's protection mode, its types of data and its advanced rules and makes them the <strong>Organisation default</strong> policy, version <code>v1</code>. A group or a computer that sets any of these on its own gets a policy of its own. The table <strong>What publishing creates</strong> lists each policy it will make, and <strong>Devices whose result changes</strong> lists the computers whose result would change, from what to what. Nothing is sent until you select <strong>Publish to start using policies</strong>.</p>
 <div class="admonition warning">
 <p class="admonition-title">The first publish cannot be undone</p>
-<p>After the first publish a workspace cannot go back to working without policies. You can change or switch off single policies and settings. The console asks "Start using policies for this workspace?" before the first publish.</p>
+<p>After the first publish a workspace cannot go back to working without policies. You can change or switch off single policies and settings, and <a href="#roll-back-to-an-earlier-version">roll back</a> to an earlier published version. The console asks "Start using policies for this workspace?" before the first publish.</p>
 </div>
 <p><img alt="The window Start using policies for this workspace?: the text says that this cannot be undone and that a published policy replaces the protection mode, the data types and the advanced rules from the workspace config, a group or a device override. The buttons are Not now and Publish and start using policies." src="../../assets/screenshots/fleet-policy-publish-confirm.png" /></p>
 <p>Use <strong>Review the organisation default</strong> to look at the policy before you publish. You can choose a <a href="#presets">preset</a> and add <a href="#keywords">keywords</a> in the draft first.</p>
@@ -2184,7 +2234,7 @@
 </tr>
 <tr>
 <td><strong>Applies to</strong>, <strong>Except</strong></td>
-<td>The device groups the policy is for. See <a href="#policies-for-people">Policies for people</a></td>
+<td>The device groups, or the people, the policy is for. See <a href="#policies-for-people">Policies for people</a></td>
 </tr>
 <tr>
 <td><strong>Start from a policy preset</strong></td>
@@ -2221,7 +2271,7 @@
 <ol>
 <li>On the <strong>Policies</strong> page, select <strong>New policy</strong>.</li>
 <li>Give it a <strong>Name</strong> and, if you like, a <strong>Description</strong>.</li>
-<li>In <strong>Applies to</strong>, add the device groups it is for. The list shows how many computers each group has. <strong>Except</strong> leaves groups out. Only device groups can be chosen here.</li>
+<li>In <strong>Applies to</strong>, add the device groups it is for. The list shows how many computers each group has. <strong>Except</strong> leaves groups out. A policy applies to device groups or to people, not both. For people, see <a href="#policies-for-people">Policies for people</a>.</li>
 <li>Set only what this group needs. Every cell you leave alone keeps inheriting from the organisation default.</li>
 <li>Select <strong>Test this policy</strong>, then <strong>Publish</strong> in the bar at the bottom.</li>
 </ol>
@@ -2281,7 +2331,12 @@
 <p>In a group policy a cell that is set shows "this policy" and a green <strong>changed</strong> badge. A cell that is not set says where its value comes from, for example "inherits Record only from Organisation default".</p>
 <p><img alt="The Services table of a group policy: the row ChatGPT has Access set to Block, marked this policy and changed, and the row Claude (web) has Text mode set to Replace. Every other cell reads Inherit and says that it inherits from the organisation default or the product default." src="../../assets/screenshots/fleet-policy-group-services.png" /></p>
 <p>A row that sets neither <strong>Text mode</strong> nor <strong>File mode</strong> uses its <strong>Mode</strong> for both. <strong>Inherit</strong> keeps the value from the row or policy below it, and the cell says where it comes from, for example "inherits Allow from the product default". <strong>Filter services</strong> searches all services, and <strong>Show N more services</strong> shows the rest.</p>
-<p><strong>Warn</strong> is offered for <strong>Access</strong> and for each upload control, not for <strong>Mode</strong>. It means that the app on the computer asks the person first. Where no one can be asked, for example in the local gateway that command-line AI tools use, the computer does what <strong>If no one can be asked</strong> says: it blocks, unless you choose <strong>Allow</strong>. <strong>Audit</strong> marks a row where no question was shown "warned; no prompt shown".</p>
+<ul>
+<li><strong>Mask in Google AI Mode</strong> is a switch under the row Google Search (AI Mode). <strong>On</strong> (the default), values detected in an AI Mode question are replaced before it leaves the computer. <strong>Off</strong> (Record only), the question is recorded and sent as typed, apart from the organisation's keywords, which are still replaced. Masking keeps names and numbers out of Google, but Google then searches for the replaced values, so its results about a real person or company are not found. Images and documents attached in AI Mode follow the row <strong>Gemini (web)</strong>.</li>
+<li>The row <strong>Gemini (web)</strong> also decides the messages people type in Gemini. Before version 2.4.6, those messages took the <strong>Default for all services</strong> row. This cuts both ways: a row that blocks Gemini now refuses Gemini messages even where the default is looser, and a looser Gemini row now lets them through.</li>
+<li>Each gateway listed in <a href="settings.html#what-each-setting-does-on-this-product"><code>openaiCompatibleGateways</code></a> has its own row, named after its host. On Windows, requests to these gateways are not inspected.</li>
+</ul>
+<p><strong>Warn</strong> is offered for <strong>Access</strong> and for each upload control, not for <strong>Mode</strong>. It means that the app on the computer asks the person first. <strong>Continue</strong> lets the person use that service, or send that kind of upload, for up to 8 hours without being asked again. <strong>Cancel</strong>, or no answer within 60 seconds, refuses the request. Where no one can be asked, for example in the local gateway that command-line AI tools use, the computer does what <strong>If no one can be asked</strong> says: it blocks, unless you choose <strong>Allow</strong>. <strong>Audit</strong> marks a row where no question was shown "warned; no prompt shown".</p>
 <div class="admonition warning">
 <p class="admonition-title">Some services cannot be blocked</p>
 <p>A service that shares an address with another service cannot be blocked at that address. If every address of the service is shared, for example Google Search (AI Mode), the row says "Block not available". <strong>Microsoft Copilot</strong> (web) is blocked at its Copilot and Bing addresses, but not at the shared Microsoft 365 address.</p>
@@ -2292,7 +2347,7 @@
 </div>
 <h3 id="document-types">Document types<a class="headerlink" href="#document-types" title="Permanent link">&para;</a></h3>
 <p>The card <strong>Document types</strong> sets what a computer does when something a person sends to an AI service looks like one of these kinds of document: a non-disclosure agreement, a master services agreement, a statement of work, a commercial contract, a request for proposal or tender, a proposal or estimate, a price list or rate card, source code, a technical design or specification, a security report, a financial report, and more. It is on the organisation default, on group policies and on policies for people, not on a policy for one computer.</p>
-<p><img alt="The card Document types: a table with the document types and, for each, a list of actions that reads Allow and record the type." src="../../assets/screenshots/fleet-policy-doctypes.png" /></p>
+<p><img alt="The card Document types: a table with the document types and, for each, a list of actions that reads Allow, type still recorded, rule noted on the device." src="../../assets/screenshots/fleet-policy-doctypes.png" /></p>
 <p>For each kind of document you choose one <strong>Action</strong>:</p>
 <table>
 <thead>
@@ -2307,12 +2362,12 @@
 <td>Takes the value from the organisation default (on a group policy)</td>
 </tr>
 <tr>
-<td><strong>Allow</strong></td>
-<td>Sends it</td>
+<td><strong>Allow, type still recorded</strong></td>
+<td>Sends it. The workspace's audit record still holds the kind of document</td>
 </tr>
 <tr>
-<td><strong>Allow and record the type</strong></td>
-<td>Sends it, and records the kind of document</td>
+<td><strong>Allow, type still recorded, rule noted on the device</strong></td>
+<td>The same, and the computer's own log also notes that the rule applied. <strong>Set document rules</strong> starts every type on this value</td>
 </tr>
 <tr>
 <td><strong>Replace personal data</strong></td>
@@ -2332,6 +2387,7 @@
 <p><img alt="The lower part of the card Document types: the switch Enforce document rules, the choice for a text that was read but whose type could not be checked, the list of the organisation's own names, the button Use the Outsourcing template, and the line that Microsoft Copilot is not covered." src="../../assets/screenshots/fleet-policy-doctypes-settings.png" /></p>
 <ul>
 <li><strong>Enforce document rules.</strong> Off by default. While it is off, computers only record what each rule would do and change nothing for the person. Personal data is still handled by the policy's modes.</li>
+<li><strong>Enforce document rules on machines with the system service.</strong> On the organisation default only, off by default. While it is off, computers where the firewall runs as a system service only record the kind of document, even where a rule says <strong>Block</strong> and <strong>Enforce document rules</strong> is on.</li>
 <li><strong>If the text was read but its type could not be checked.</strong> Allow or Block. A file whose text cannot be read at all, such as a zip, an encrypted file or a scanned image, follows the organisation's document inspection setting instead.</li>
 <li><strong>Your organisation's own names.</strong> The legal entities and brands of your organisation, on the organisation default only. A document that names a party that is not on this list counts as involving an outside party, such as a client, a vendor or a partner. With no names, a computer cannot tell an outside party from your own organisation.</li>
 <li><strong>Use the Outsourcing / professional services template.</strong> Sets contracts, NDAs, tenders, price lists, source code, technical designs, security reports, financial reports, personnel records and strategy papers to <strong>Block</strong>, proposals to <strong>Replace personal data</strong>, and content that could not be checked to <strong>Block</strong>. It starts with <strong>Enforce</strong> off, so nothing is blocked until you turn enforcement on. <strong>Remove document rules</strong> (on a group policy, <strong>Stop setting document rules here</strong>) takes the rules away.</li>
@@ -2552,19 +2608,27 @@
 <h3 id="the-tester">The tester<a class="headerlink" href="#the-tester" title="Permanent link">&para;</a></h3>
 <p>Select <strong>Tester</strong> to see what a computer gets and why. It runs in your browser and makes no call to the server.</p>
 <p><img alt="The Policy tester: the choices Device group, Service and Policies to test, and a Result table with the rows Access, If no one can be asked, Mode, Text mode and File mode, each with a result and the policy that decided it." src="../../assets/screenshots/fleet-policy-tester.png" /></p>
-<p>Choose a <strong>Device group</strong> ("None: organisation default only" for a computer in no group), a <strong>Service</strong>, and <strong>Policies to test</strong>, for example "The policies publishing would create" before the first publish. The table <strong>Result</strong> shows the rows <strong>Access</strong>, <strong>If no one can be asked</strong>, <strong>Mode</strong>, <strong>Text mode</strong>, <strong>File mode</strong>, <strong>Images</strong>, <strong>Documents</strong> and <strong>Other files</strong>, with a "Stricter wins" badge where two policies met, and a <strong>Keywords</strong> block. It says "Allowed: shared host, cannot be blocked" or "Allowed: block not enforced for this service yet" instead of a false Block. The tester leaves out policies for people.</p>
+<p>Choose a <strong>Device group</strong> ("None: organisation default only" for a computer in no group), a <strong>Service</strong>, and <strong>Policies to test</strong>, for example "The policies publishing would create" before the first publish. The table <strong>Result</strong> shows the rows <strong>Access</strong>, <strong>If no one can be asked</strong>, <strong>Mode</strong>, <strong>Text mode</strong>, <strong>File mode</strong>, <strong>Images</strong>, <strong>Documents</strong> and <strong>Other files</strong>, with a "Stricter wins" badge where two policies met, and a <strong>Keywords</strong> block. It says "Allowed: shared host, cannot be blocked" or "Allowed: block not enforced for this service yet" instead of a false Block. To include policies for people, choose a sign-in name in <strong>Person</strong>. With no person chosen, the result leaves out the policies for people, and the tester says so.</p>
 <p>With the draft of a group policy open, the tester shows who decides each row. In the example below, a device in the group Pilot asks for ChatGPT. <strong>Access</strong> is Block, decided by the group policy. <strong>Mode</strong> stays Record only, decided by the organisation default.</p>
 <p><img alt="The Policy tester for the group Pilot and the service ChatGPT, with the unpublished changes: Access is Block, decided by Pilot policy, and Mode is Record only, decided by Organisation default." src="../../assets/screenshots/fleet-policy-tester-chatgpt.png" /></p>
 <p>For Claude (web) the same group gets a different result: <strong>Text mode</strong> is Replace, decided by the group policy, and <strong>File mode</strong> is Replace from the organisation default.</p>
 <p><img alt="The Policy tester for the service Claude (web): Text mode is Replace, decided by Pilot policy, which overrides the Record only of the organisation default, and File mode is Replace, decided by Organisation default." src="../../assets/screenshots/fleet-policy-tester-claude.png" /></p>
 <h3 id="publish">Publish<a class="headerlink" href="#publish" title="Permanent link">&para;</a></h3>
-<p>A bar at the bottom shows "N unpublished changes". <strong>Publishing creates the next version.</strong> Computers get it at their next check. The server keeps the versions for the workspace's <strong>Config and policy history</strong> period (see <a href="settings.html#config-history">Config history</a>); the version in force is always kept. You can <strong>view</strong> them on the tab <strong>Policy history</strong>, or on <strong>Agent config</strong> &gt; <strong>Config history</strong> with the scope <strong>Policies</strong>, but you cannot roll back to one: change the policy and publish again. The admin log names the version and the policies in it.</p>
+<p>A bar at the bottom shows "N unpublished changes". <strong>Publishing creates the next version.</strong> Computers get it at their next check. The server keeps the versions for the workspace's <strong>Config and policy history</strong> period (see <a href="settings.html#config-history">Config history</a>); the version in force is always kept. The admin log names the version and the policies in it.</p>
 <p><img alt="The list of policies before a publish: the card Published v1, the list of 2 policies with Pilot policy listed as setting 2 controls, and the bar 1 unpublished change, Based on v1, Publishing creates v2, with the buttons Discard and Publish." src="../../assets/screenshots/fleet-policy-publish-ready.png" /></p>
-<p>If you open the policy list with an old copy, publishing is refused with "Refresh to load v&lt;N&gt;, then make your change again." Only an <code>admin</code> or <code>super-admin</code> can publish.</p>
+<p>If you open the policy list with an old copy, publishing is refused with "Refresh to load v&lt;N&gt;, then make your change again." An <code>admin</code>, an <code>analyst</code> or a <code>super-admin</code> can publish.</p>
+<h3 id="roll-back-to-an-earlier-version">Roll back to an earlier version<a class="headerlink" href="#roll-back-to-an-earlier-version" title="Permanent link">&para;</a></h3>
+<p>The tab <strong>Policy history</strong> shows, for the policy you choose in <strong>Scope</strong>, each published version that added, changed or removed it, with the value before and after. To go back:</p>
+<ol>
+<li>Select <strong>Rollback to this version</strong> on an earlier version.</li>
+<li>Add a comment. It goes into the admin log.</li>
+<li>Select <strong>Confirm rollback</strong>.</li>
+</ol>
+<p>A rollback publishes <strong>every</strong> policy as it was in that version, not only the one you chose, as the <strong>next</strong> version. Earlier versions are kept, and computers take the new version at their next check. If someone published meanwhile, the portal asks you to reload the history and try again. Only an <code>admin</code> (or a <code>super-admin</code>) can roll back.</p>
 <h3 id="roll-out">Roll out<a class="headerlink" href="#roll-out" title="Permanent link">&para;</a></h3>
 <p>The column <strong>Running</strong> and the rollout card count the computers by the version they report. A computer is counted only when it reports back the new version. Lifting a service block, or deleting a rule, reaches computers at their next check.</p>
 <p>Every publish creates the next version, whatever it changes. In the example above the organisation default is <code>v1</code>, Backend policy made <code>v2</code> and Sales EMEA policy made <code>v3</code>.</p>
-<p><strong>The rollout card does not refresh by itself.</strong> Right after a publish it can read "0 of 1 devices running it", with "1 report no policy version" for a computer that has not yet reported, or "1 still report an earlier version" after a later publish. Reload the page after a minute or two. The card then reads "1 of 1" and "1 report v3". If the count stays low after a few minutes, select <strong>See devices</strong> and check that the computer is online.</p>
+<p>Right after a publish the rollout card can read "0 of 1 devices running it", with "1 report no policy version" for a computer that has not yet reported, or "1 still report an earlier version" after a later publish. Until every computer runs the version, the card reads the numbers again every 30 seconds and shows when it last read them ("Read at …"). <strong>Refresh</strong> reads them at once. The card then reads "1 of 1" and "1 report v3". If the count stays low after a few minutes, select <strong>See devices</strong> and check that the computer is online.</p>
 <h3 id="see-what-a-computer-runs">See what a computer runs<a class="headerlink" href="#see-what-a-computer-runs" title="Permanent link">&para;</a></h3>
 <p>Open <strong>Fleet</strong> &gt; <strong>Effective settings</strong>, choose <strong>A device</strong> and select the computer. The page shows the policies and the settings that apply to it, and where each value comes from. A green line says which versions the computer reported, for example "The device reports Applied cfg v6 and policy v3, checked in 31s ago — it runs what is calculated here".</p>
 <p>A table under a policy lists what it decides, with the columns <strong>Control</strong>, <strong>Value</strong> and <strong>Decided by</strong>. Under a setting that a published policy replaced, the page says "Overwritten by policy …; the config says …". Policies do not use priority: the strictest value wins.</p>
@@ -2596,7 +2660,7 @@
 </tr>
 <tr>
 <td><strong>Document types</strong></td>
-<td>Applied by computers on an app that supports them. With <strong>Enforce document rules</strong> off they only record. A Warn asks the person where the app can ask, and otherwise acts as a Block</td>
+<td>Applied by computers on an app that supports them. With <strong>Enforce document rules</strong> off they only record. Computers with the system service also only record until <strong>Enforce document rules on machines with the system service</strong> is on. A Warn asks the person where the app can ask, and otherwise acts as a Block</td>
 </tr>
 <tr>
 <td><strong>AI coding agents</strong></td>
@@ -2621,7 +2685,9 @@
 <h2 id="policies-for-people">Policies for people<a class="headerlink" href="#policies-for-people" title="Permanent link">&para;</a></h2>
 <p>A policy can name <strong>people</strong> and <strong>user groups</strong> in <strong>Applies to</strong> and <strong>Except</strong>. The list then reads, for example, "Applies to the people in Interns (4 people), and 2 people named one by one".</p>
 <ul>
-<li>The <strong>console cannot create or change</strong> people or user groups. A policy for people reaches the server only through the API. The console shows such a policy, with its name and how many computers can apply it.</li>
+<li>In <strong>Applies to</strong>, select <strong>Add a device group or people…</strong> and add people by sign-in name, or a user group. Make user groups on <strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>People</strong> (see <a href="workspaces.html#people-and-user-groups">People and user groups</a>). On a policy for people, <strong>Except</strong> can leave people out too.</li>
+<li>A policy applies to device groups or to people, not both.</li>
+<li>People cannot be chosen while the policy sets advanced rules, data types or AI coding agents: those apply to a whole computer.</li>
 <li>A person is the operating-system sign-in name that the computer reports.</li>
 <li>A policy for people can set <strong>Access</strong>, <strong>Mode</strong>, <strong>Text mode</strong>, <strong>File mode</strong>, upload controls, document types and keywords. It cannot set data types, advanced rules or AI coding agents.</li>
 <li>A person's policy applies on any enrolled computer where they sign in, once that computer has reported them. Only computers whose app applies policies for people do this. The <strong>Running</strong> column says "X of Y devices apply policies for people". For each control, the stricter of the person's value and the computer's value wins. If only one sets it, that one wins, even if it is looser.</li>

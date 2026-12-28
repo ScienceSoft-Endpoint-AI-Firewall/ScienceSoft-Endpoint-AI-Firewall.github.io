@@ -1213,6 +1213,34 @@
   
   
     <li class="md-nav__item">
+      <a href="admin/agents/mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="admin/agents/windows.html" class="md-nav__link">
         
   
@@ -1892,7 +1920,7 @@
 <h2 id="what-you-need">What you need<a class="headerlink" href="#what-you-need" title="Permanent link">&para;</a></h2>
 <ul>
 <li>A Windows or macOS computer. There is no Linux version.</li>
-<li>Permission to approve a security certificate on this computer. On Windows this needs an administrator account. On macOS you need your login password.</li>
+<li>Permission to approve a security certificate on this computer. On Windows this needs an administrator account. On macOS it needs an administrator's password. If you are not an administrator, ask your IT team.</li>
 <li>An internet connection.</li>
 </ul>
 <h2 id="two-ways-to-install">Two ways to install<a class="headerlink" href="#two-ways-to-install" title="Permanent link">&para;</a></h2>
@@ -1913,7 +1941,7 @@
 </tr>
 <tr>
 <td>What you receive</td>
-<td>An installer file from your IT team (<code>.exe</code> on Windows, <code>.dmg</code> on macOS)</td>
+<td>An installer file from your IT team (<code>.exe</code> on Windows, <code>.dmg</code> or <code>.pkg</code> on macOS)</td>
 <td>Nothing. The app just appears.</td>
 </tr>
 <tr>
@@ -1941,7 +1969,7 @@
 <h3 id="step-3-approve-the-certificate">Step 3. Approve the certificate<a class="headerlink" href="#step-3-approve-the-certificate" title="Permanent link">&para;</a></h3>
 <p>AI traffic is encrypted. To read a request before it leaves your computer, ScienceSoft On-Device AI Firewall needs your computer to trust it. It does this with a certificate.</p>
 <ol>
-<li>A prompt appears. On Windows it is a security prompt. On macOS it asks for your login password.</li>
+<li>A prompt appears. On Windows it is a security prompt. On macOS it asks for an administrator's password. The <code>.pkg</code> installer warns you about this prompt before it appears.</li>
 <li>Read it. The certificate is issued to <strong>AI Firewall Local CA</strong>.</li>
 <li>Approve it.</li>
 </ol>
@@ -1950,6 +1978,7 @@
 <li>It is made on your computer and works on this computer only.</li>
 <li>Its private key never leaves your computer.</li>
 <li>If you decline, ScienceSoft On-Device AI Firewall cannot read encrypted traffic. It will tell you this. It will not pretend that you are protected.</li>
+<li>If the password prompt is cancelled during a <code>.pkg</code> installation on macOS, the installation still finishes, but protection cannot start. AI services stay blocked on this Mac until an administrator approves the certificate.</li>
 </ul>
 <h3 id="step-4-check-that-it-works">Step 4. Check that it works<a class="headerlink" href="#step-4-check-that-it-works" title="Permanent link">&para;</a></h3>
 <ol>
@@ -1986,6 +2015,10 @@
 <tr>
 <td>The app says it cannot reach the server</td>
 <td>Check your internet connection. A company network or VPN may block the request. Ask your IT team.</td>
+</tr>
+<tr>
+<td><strong>Device &amp; coverage</strong> says the device was not added to your workspace</td>
+<td>The screen says why, for example your organisation's license has no free seats. Select <strong>Try connecting again</strong>. If it still fails, tell your IT team. Protection on your computer keeps working.</td>
 </tr>
 </tbody>
 </table>

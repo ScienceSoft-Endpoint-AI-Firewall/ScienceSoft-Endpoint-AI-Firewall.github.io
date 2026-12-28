@@ -1287,6 +1287,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../agents/mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../agents/windows.html" class="md-nav__link">
         
   
@@ -2071,6 +2099,8 @@ chmod<span class="w"> </span>+x<span class="w"> </span>./install.sh
 <p><strong>Interactive.</strong> Setup asks the questions one by one and shows a summary to confirm before it changes anything:</p>
 <div class="highlight"><pre><span></span><code>aifw<span class="w"> </span>setup
 </code></pre></div>
+<p>Typed this way, setup asks its questions as lines of text. To answer them on full screens instead, run <code>sudo aifw</code> on its own and choose <strong>Setup</strong>.</p>
+<p>On a new server, setup shows this server's <strong>installation ID</strong> before it asks for the license file. A license is issued for one installation: if you do not have the license yet, send this ID to ScienceSoft, stop setup at that question (Ctrl-C) and run it again when the license arrives. The ID stays the same.</p>
 <p><strong>Non-interactive.</strong> Setup reads the answers from a JSON file, so an installation is repeatable. Copy the file to the server and run setup with it:</p>
 <div class="highlight"><pre><span></span><code>scp<span class="w"> </span>answers.json<span class="w"> </span>&lt;user&gt;@&lt;server-address&gt;:/opt/ai-firewall/answers.json
 ssh<span class="w"> </span>&lt;user&gt;@&lt;server-address&gt;
@@ -2084,11 +2114,11 @@ aifw<span class="w"> </span>setup<span class="w"> </span>--answers<span class="w
 <p>Whichever way you run it, setup goes through eight phases: server check, server preparation, your answers, configuration and generated secrets, download and start, secure web access, sign-in service set-up, and the final sign-in details and backup set-up. It reports what it created and what was already in place.</p>
 <div class="admonition info">
 <p class="admonition-title">Running setup again is safe</p>
-<p>Each step looks at the server before it changes anything, so a second run changes only what has drifted. Your previous answers are offered again. Use <code>aifw setup --check</code> first on a live server: it shows what would change and changes nothing. Running setup again is the right thing to do when setup itself stopped with an error and none of your answers need to change.</p>
+<p>Each step looks at the server before it changes anything, so a second run changes only what has drifted. It also starts a server service that has stopped. Your previous answers are offered again. Use <code>aifw setup --check</code> first on a live server: it shows what would change and changes nothing. Running setup again is the right thing to do when setup itself stopped with an error and none of your answers need to change.</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Before you change a basic answer</p>
-<p>Setup does not change the public address, the version or the administrator e-mail of a server that is already set up. It stops and names the setting. If one of them is wrong and the server is not in use yet, restore the snapshot taken before the installation, then run setup again. To change the version, use <code>aifw upgrade</code>. How HTTPS is handled can be changed only in part (see <a href="#changing-the-https-option-later">Changing the HTTPS option later</a>). To renew the licence, run setup again and give the path of the new <code>.license</code> file. Press Enter to keep the installed one. The licence is read when the server starts, so check the <strong>License</strong> page afterwards. Take a snapshot of the server before you change anything.</p>
+<p>Setup does not change the public address, the version or the administrator e-mail of a server that is already set up. It stops and names the setting. If one of them is wrong and the server is not in use yet, restore the snapshot taken before the installation, then run setup again. To change the version, use <code>aifw upgrade</code>. How HTTPS is handled can be changed only in part (see <a href="#changing-the-https-option-later">Changing the HTTPS option later</a>). To renew the licence, run setup again and give the path of the new <code>.license</code> file. The question shows this server's installation ID and the date the installed licence ends. Press Enter to keep the installed one. The licence is read when the server starts, so check the <strong>License</strong> page afterwards. Take a snapshot of the server before you change anything.</p>
 </div>
 <h3 id="the-answers">The answers<a class="headerlink" href="#the-answers" title="Permanent link">&para;</a></h3>
 <table>
@@ -2113,7 +2143,7 @@ aifw<span class="w"> </span>setup<span class="w"> </span>--answers<span class="w
 <tr>
 <td><code>version</code></td>
 <td>Version</td>
-<td>The exact version to install, for example <code>2.3.9</code>. Not <code>latest</code>. It must be the version of the installed <code>aifw</code> command.</td>
+<td>The exact version to install, for example <code>2.4.8</code>. Not <code>latest</code>. It must be the version of the installed <code>aifw</code> command.</td>
 </tr>
 <tr>
 <td><code>authMode</code></td>
@@ -2133,12 +2163,12 @@ aifw<span class="w"> </span>setup<span class="w"> </span>--answers<span class="w
 <tr>
 <td><code>adminEmail</code></td>
 <td>Admin email</td>
-<td>The first administrator. A temporary password is made and shown once at the end.</td>
+<td>The first administrator. A temporary password is made and shown once at the end. The first administrator joins the first workspace, the one your computers join.</td>
 </tr>
 <tr>
 <td><code>workspaceId</code></td>
 <td>First workspace name</td>
-<td><code>main</code>, unless you need another name.</td>
+<td><code>main</code>, unless you need another name. People you add later join no workspace until you give them one (see <a href="sign-in.html#add-a-person-to-the-admin-portal">Sign-in and roles</a>).</td>
 </tr>
 <tr>
 <td><code>adminSshSourceIp</code></td>
@@ -2177,7 +2207,11 @@ aifw<span class="w"> </span>setup<span class="w"> </span>--answers<span class="w
 </tr>
 <tr>
 <td><code>adminAllowedNetworks</code></td>
-<td>Only these networks can reach the admin side of the server. Not available with your own load balancer (option 3 below).</td>
+<td>Only these networks can reach the admin side of the server: the admin portal and the sign-in pages. Computers keep working from anywhere. Setup asks for it as "Networks allowed to reach the admin side": one or more IPv4 addresses or ranges, separated by commas, for example the range of your office and the range of your VPN, written as <code>&lt;address&gt;/&lt;prefix length&gt;</code>. Empty means no limit. On a repeat run, Enter keeps the networks shown and a single <code>-</code> removes the limit. Setup warns you if you are connected from an address outside the list. Not available with your own load balancer (option 3 below).</td>
+</tr>
+<tr>
+<td><code>databaseDataDir</code></td>
+<td>A folder that already exists, for example on a separate disk, where the database is kept. Answers file only. Empty means the database stays in its Docker volume. On a server that is already set up, use <code>aifw database data-dir</code> instead.</td>
 </tr>
 <tr>
 <td><code>smtp</code></td>
@@ -2372,7 +2406,7 @@ curl<span class="w"> </span>-fsS<span class="w"> </span>http://127.0.0.1:8090/re
 <p><strong>Move every value into your password manager now, then delete the file:</strong></p>
 <div class="highlight"><pre><span></span><code>rm<span class="w"> </span>/opt/ai-firewall/credentials.txt
 </code></pre></div>
-<p>Other secrets that the installation needs (the database password, internal tokens and the license) are generated into a file that only the administrator can read: <code>.env</code> in the <code>docker/</code> folder of the install folder. Keep it on the server. Do not copy it, and never paste it into a ticket or a chat. If you need to read or change a value in it, do so on the server itself.</p>
+<p>Other secrets that the installation needs (the database password, internal tokens and the license) are generated into a file that only the administrator can read: <code>.env</code> in the <code>docker/</code> folder of the install folder. Keep it on the server. Do not copy it anywhere except your protected backup storage (see <a href="backup-restore.html">Backup and restore</a>), and never paste it into a ticket or a chat. If you need to read or change a value in it, do so on the server itself.</p>
 <h2 id="step-7-check-the-firewall-of-the-server">Step 7. Check the firewall of the server<a class="headerlink" href="#step-7-check-the-firewall-of-the-server" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>ufw<span class="w"> </span>status<span class="w"> </span>verbose
 </code></pre></div>

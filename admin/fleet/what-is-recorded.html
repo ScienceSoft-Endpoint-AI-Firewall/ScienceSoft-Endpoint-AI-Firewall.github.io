@@ -1050,6 +1050,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../agents/mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../agents/windows.html" class="md-nav__link">
         
   
@@ -1932,6 +1960,12 @@
 <td>See <a href="#who-the-audit-record-names">Who the audit record names</a> and <a href="#the-status-report-and-the-list-of-sign-in-names">The status report and the list of sign-in names</a></td>
 </tr>
 <tr>
+<td><strong>AI traffic without the app.</strong> For AI requests sent from an account signed in with no app running: the account name, the program, the AI service and how many requests, never the text</td>
+<td><strong>Devices</strong>, the device page</td>
+<td>Updated as it arrives</td>
+<td>Agent 2.4.7 or later. See <a href="devices-and-groups.html#the-device-list">Devices and groups</a></td>
+</tr>
+<tr>
 <td><strong>Counters.</strong> How many requests were checked, how they were handled, how long scanning took, and how the two detectors agreed</td>
 <td><strong>Monitor</strong> &gt; <strong>Audit</strong> &gt; <strong>Capture</strong>, the device tab <strong>Capture</strong></td>
 <td>90 days</td>
@@ -1940,7 +1974,7 @@
 <tr>
 <td><strong>Agent log lines</strong></td>
 <td>The device tab <strong>Logs</strong></td>
-<td>7 days. Set by the server operator</td>
+<td>7 days. Set for the whole server</td>
 <td>On for a new workspace, at level <code>info</code>. A partial filter removes e-mail addresses, phone numbers, card numbers and file names. Host names and error messages go as written</td>
 </tr>
 <tr>
@@ -1952,13 +1986,13 @@
 <tr>
 <td><strong>What administrators changed:</strong> who, when, which action</td>
 <td><strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>Admin log</strong></td>
-<td>2555 days. Set by the server operator</td>
+<td>2555 days. Set for the whole server</td>
 <td>See <a href="audit.html#what-administrators-changed">Audit and evidence</a></td>
 </tr>
 </tbody>
 </table>
 <h2 id="how-long-data-is-kept">How long data is kept<a class="headerlink" href="#how-long-data-is-kept" title="Permanent link">&para;</a></h2>
-<p>A workspace administrator sets most periods on <strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>Data &amp; retention</strong> (see <a href="workspaces.html#data-and-retention">Data and retention</a>). The server operator sets a few for every workspace. The values below are the product defaults. The operator can change the defaults and the allowed ranges for the whole server, and the page then shows the operator's values.</p>
+<p>A workspace administrator sets most periods on <strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>Data &amp; retention</strong> (see <a href="workspaces.html#data-and-retention">Data and retention</a>). A few are the same for every workspace. The values below are the product defaults. A <code>super-admin</code> can change the server-wide periods, and the defaults and allowed ranges of the others, for the whole server on the same page, with no restart. Until someone saves there, the server's environment settings apply. The page always shows the values in force.</p>
 <table>
 <thead>
 <tr>
@@ -2015,19 +2049,19 @@
 <td>Agent runtime logs</td>
 <td>7 days</td>
 <td>—</td>
-<td>Server operator</td>
+<td>Server-wide (<code>super-admin</code>)</td>
 </tr>
 <tr>
 <td>Admin audit log, system audit log</td>
 <td>2555 days</td>
 <td>—</td>
-<td>Server operator</td>
+<td>Server-wide (<code>super-admin</code>)</td>
 </tr>
 <tr>
 <td>Daily usage totals</td>
 <td>1825 days</td>
 <td>—</td>
-<td>Server operator</td>
+<td>Server-wide (<code>super-admin</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -2037,7 +2071,7 @@
 </ul>
 <h2 id="the-status-report-and-the-list-of-sign-in-names">The status report and the list of sign-in names<a class="headerlink" href="#the-status-report-and-the-list-of-sign-in-names" title="Permanent link">&para;</a></h2>
 <p>Every enrolled computer sends a status report about every 30 seconds. It carries the host name, the <strong>operating-system user name</strong>, a machine ID, versions, the protection state and counters. The device page shows the latest report.</p>
-<p>The server also keeps a <strong>list of the sign-in names</strong> that computers report in the workspace, with when each name was first and last seen on each computer. It uses the list for <a href="policies.html#policies-for-people">policies for people</a>. The server writes the list whatever you set for <a href="#who-the-audit-record-names">who audit records name</a>. It is shown on <strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>People</strong> and is kept as <strong>Users seen on devices</strong>: 90 days after a name was last seen, by default.</p>
+<p>The server also keeps a <strong>list of the sign-in names</strong> that computers report in the workspace, with when each name was first and last seen on each computer. It uses the list for <a href="policies.html#policies-for-people">policies for people</a>. The server writes the list whatever you set for <a href="#who-the-audit-record-names">who audit records name</a>. It is shown on <strong>Administration</strong> &gt; <strong>Organisation</strong> &gt; <strong>People</strong> and is kept as <strong>Users seen on devices</strong>: 90 days after a name was last seen, by default. The same names count the licence seats: the <strong>License</strong> page can list, under <strong>Who holds the seats</strong>, each sign-in name with the host names of its computers. See <a href="workspaces.html#licence-and-seats">Licence and seats</a>.</p>
 <h2 id="who-the-audit-record-names">Who the audit record names<a class="headerlink" href="#who-the-audit-record-names" title="Permanent link">&para;</a></h2>
 <p>An audit event carries either the person or only the computer. The setting is <code>auditIdentity.employeeNoticeAcknowledged</code> on <strong>Protect</strong> &gt; <strong>Agent config</strong>.</p>
 <ul>
@@ -2120,7 +2154,7 @@
 <p>By default the server downloads public vulnerability advisory data (the OSV lists for npm and Python packages) about a minute after it starts and then once a day. It is a download only. The setting ADVISORY_REFRESH=off on the server stops all contact and uses only the files already in its folder. If your servers must not reach the internet, set it.</p>
 <h2 id="limits-of-the-screens-that-use-this-data">Limits of the screens that use this data<a class="headerlink" href="#limits-of-the-screens-that-use-this-data" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Users</strong>, <strong>Risk</strong> and <strong>Reports</strong> are worked out from the newest <strong>500</strong> audit events of the workspace, whatever window you choose, and the page gives no warning. On a busy workspace a 30-day or 90-day report covers much less than its title. Do not present them as complete.</li>
+<li><strong>Reports</strong> are worked out from the newest <strong>500</strong> audit events of the workspace, whatever window you choose. On a busy workspace a 30-day or 90-day report covers much less than its title. Do not present them as complete. <strong>AI tool usage</strong> and <strong>Documents sent to AI services</strong> are the exceptions: they count one whole calendar day at a time. <strong>Users</strong> and <strong>Risk</strong> count every event in the window.</li>
 <li><strong>Risk</strong> is not a score out of 100. It adds 5 for each block, 2 for each mask and 0.5 for each log.</li>
 <li><strong>Audit</strong> keeps protection events for the period set on <strong>Data &amp; retention</strong>, 90 days by default. There is no export on the <strong>Events</strong> tab.</li>
 </ul>

@@ -1050,6 +1050,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../agents/mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../agents/windows.html" class="md-nav__link">
         
   
@@ -1885,7 +1913,7 @@
 </tr>
 <tr>
 <td><strong>Fleet</strong> &gt; <strong>Devices</strong></td>
-<td>See the computers of a workspace, revoke one, manage groups, make enrolment keys. Tabs: <strong>List</strong>, <strong>Health</strong>, <strong>Groups</strong>, <strong>Enrollment tokens</strong></td>
+<td>See the computers of a workspace, revoke one, manage groups, make enrolment keys. Tabs: <strong>List</strong>, <strong>Health</strong>, <strong>Audit delivery</strong>, <strong>Groups</strong>, <strong>Enrollment tokens</strong></td>
 <td><a href="devices-and-groups.html">Devices and groups</a>, <a href="enrolment-keys.html">Enrolment keys</a></td>
 </tr>
 <tr>
@@ -1895,8 +1923,8 @@
 </tr>
 <tr>
 <td><strong>Fleet</strong> &gt; <strong>Releases</strong></td>
-<td>See the installers on your server's update feed. Tabs: <strong>SS AI Setup</strong> (it opens first) and <strong>AI Firewall</strong>. On a server that does not host a feed, the page says so</td>
-<td></td>
+<td>Roll out new agent versions in stages: name a pilot group that gets each new release first, then release it to the rest of the workspace. Only an <code>admin</code> sees it</td>
+<td><a href="devices-and-groups.html#agent-releases">Devices and groups</a></td>
 </tr>
 <tr>
 <td><strong>Insights</strong> &gt; <strong>Reports</strong></td>
@@ -1905,12 +1933,12 @@
 </tr>
 <tr>
 <td><strong>Administration</strong> &gt; <strong>Organisation</strong></td>
-<td>Status of the workspace, who can sign in, people, retention and legal holds, integrations and the log of administrator changes. Tabs: <strong>Overview</strong>, <strong>People</strong>, <strong>Data &amp; retention</strong>, <strong>Integrations</strong>, <strong>Admin log</strong></td>
+<td>Status of the workspace, who can sign in, people and user groups, retention and legal holds, integrations (such as the export to your SIEM) and the log of administrator changes. Tabs: <strong>Overview</strong>, <strong>People</strong>, <strong>Data &amp; retention</strong>, <strong>Integrations</strong>, <strong>Admin log</strong></td>
 <td><a href="workspaces.html">Workspaces</a>, <a href="workspaces.html#data-and-retention">Data and retention</a>, <a href="audit.html#what-administrators-changed">Audit and evidence</a></td>
 </tr>
 <tr>
 <td><strong>Administration</strong> &gt; <strong>License</strong></td>
-<td>See the licence and how many devices it covers</td>
+<td>See the licence and how many seats are in use</td>
 <td><a href="workspaces.html#licence-and-seats">Workspaces</a></td>
 </tr>
 <tr>
@@ -1919,9 +1947,9 @@
 <td><a href="workspaces.html">Workspaces</a></td>
 </tr>
 <tr>
-<td><strong>Platform</strong> &gt; <strong>Tenants</strong>, <strong>Discovery queue</strong>, <strong>Recall gaps</strong></td>
-<td>Only for a <code>super-admin</code>: create and list workspaces, review AI services no adapter claims yet, and see where detection missed data. Only <strong>Tenants</strong> is covered here</td>
-<td><a href="workspaces.html">Workspaces</a></td>
+<td><strong>Platform</strong> &gt; <strong>Tenants</strong>, <strong>Discovery queue</strong>, <strong>Recall gaps</strong>, <strong>SIEM</strong>, <strong>Update feed</strong></td>
+<td>Only for a <code>super-admin</code>: create and list workspaces, review AI services no adapter claims yet, see where detection missed data, set where the server sends its own log records, and see the installers on the server's update feed. Only <strong>Tenants</strong>, and <strong>SIEM</strong> in short, are covered here</td>
+<td><a href="workspaces.html">Workspaces</a>, <a href="workspaces.html#send-audit-to-your-siem">Send audit to your SIEM</a></td>
 </tr>
 </tbody>
 </table>
@@ -1954,10 +1982,24 @@
 <td>Yes</td>
 </tr>
 <tr>
+<td>Roll the policies back to an earlier version</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
 <td>Change agent settings, groups, enrolment keys and devices</td>
 <td>Yes</td>
 <td><strong>No</strong></td>
 <td><strong>No</strong></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Acknowledge an alert, make user groups, set up the export to your SIEM, use <strong>Releases</strong></td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
 <td>Yes</td>
 </tr>
 <tr>
@@ -1970,13 +2012,34 @@
 <tr>
 <td>Place or release a legal hold</td>
 <td>Yes</td>
-<td>No</td>
+<td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
 </tr>
 <tr>
-<td>Suspend, unsuspend or convert a workspace</td>
+<td>Change the retention periods of the workspace</td>
 <td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Set the server-wide retention periods and limits</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Convert a trial workspace</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Suspend, unsuspend, disable or enable a workspace (the portal shows these buttons only to a <code>super-admin</code>)</td>
+<td>No</td>
 <td>No</td>
 <td>No</td>
 <td>Yes</td>
@@ -1996,7 +2059,7 @@
 <td>Yes</td>
 </tr>
 <tr>
-<td>See <strong>Join failures</strong>, <strong>Releases</strong>, the <strong>Destinations</strong> tab of <strong>Policies</strong> and the <strong>Platform</strong> group</td>
+<td>See <strong>Join failures</strong>, the <strong>Destinations</strong> tab of <strong>Policies</strong> and the <strong>Platform</strong> group</td>
 <td>No</td>
 <td>No</td>
 <td>No</td>
@@ -2004,10 +2067,10 @@
 </tr>
 </tbody>
 </table>
-<p>An <code>admin</code>, <code>analyst</code> or <code>auditor</code> sees only the workspace in their sign-in. A <code>super-admin</code> sees all workspaces.</p>
-<div class="admonition warning">
-<p class="admonition-title">Some buttons look active, but the server refuses</p>
-<p>The portal does not hide or grey out every button that changes things. An <code>analyst</code> or an <code>auditor</code> who presses a button their role does not allow, for example <strong>Mint token</strong> or <strong>Revoke</strong>, gets a refusal from the server (HTTP 403) and nothing changes. The menu line under the name says <strong>Read-only</strong> for them, but the chip on some pages still reads "read-write". Give people the role that fits the job, and tell analysts and auditors what their role allows.</p>
+<p>An <code>admin</code>, <code>analyst</code> or <code>auditor</code> sees only the workspace in their sign-in. A <code>super-admin</code> sees all workspaces. A suspended workspace is listed in <strong>Tenant</strong> only on <strong>Administration</strong> &gt; <strong>Organisation</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">Screens your role can only read</p>
+<p>On a screen your role can read but not change, the buttons that change things are greyed out. Hover over one to see "View only: your role can look at this screen but not change it.", and the chip at the top of the page reads <strong>view only</strong>. A screen your role cannot use is not in the menu, and a direct link to it says "You don't have access to this screen." Give people the role that fits the job.</p>
 </div>
 <p>The emergency token on the sign-in page has the highest rights on the server, but the portal shows <strong>Read-only</strong> for it and disables most change buttons. Use a personal account for changes.</p>
 <h2 id="what-refreshes-itself">What refreshes itself<a class="headerlink" href="#what-refreshes-itself" title="Permanent link">&para;</a></h2>

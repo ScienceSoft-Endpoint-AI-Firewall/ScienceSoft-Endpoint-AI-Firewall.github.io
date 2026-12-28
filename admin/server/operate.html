@@ -965,6 +965,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#where-the-database-is-kept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the database is kept
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#upgrade" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -991,6 +1002,17 @@
     <span class="md-ellipsis">
       
         Re-running setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-long-the-server-keeps-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How long the server keeps data
       
     </span>
   </a>
@@ -1173,6 +1195,34 @@
     
   
     Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/mdm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with an MDM
   
 
     
@@ -1757,6 +1807,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#where-the-database-is-kept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the database is kept
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#upgrade" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1783,6 +1844,17 @@
     <span class="md-ellipsis">
       
         Re-running setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-long-the-server-keeps-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How long the server keeps data
       
     </span>
   </a>
@@ -1870,15 +1942,23 @@
 </tr>
 <tr>
 <td><code>aifw versions</code></td>
-<td>Lists the versions you can upgrade to.</td>
+<td>Lists the versions you can upgrade to. On a server set up from your own registry, it reads that registry.</td>
 </tr>
 <tr>
 <td><code>aifw backup</code></td>
 <td>Makes a backup now. See <a href="backup-restore.html">Backup and restore</a>.</td>
 </tr>
 <tr>
+<td><code>aifw database data-dir</code></td>
+<td>Shows where the database is kept and the free space there.</td>
+</tr>
+<tr>
 <td><code>aifw --version</code></td>
 <td>Shows the version of the <code>aifw</code> command.</td>
+</tr>
+<tr>
+<td><code>aifw</code></td>
+<td>On its own, opens a menu of the commands. The backup and restore menu, the list of versions to upgrade to and the setup screens are in this menu only.</td>
 </tr>
 </tbody>
 </table>
@@ -1913,21 +1993,25 @@
 </code></pre></div>
 <ul>
 <li>It writes a dated copy of <strong>both databases</strong> and a copy of the settings file (<code>.env</code>) into the <code>backups</code> folder under the install folder. It keeps the last 30 days.</li>
-<li>Setup also installs a <strong>daily timer</strong> that runs the backup.</li>
-<li>If you set <code>AIFW_BACKUP_REMOTE</code>, it copies the <strong>database dump only</strong> to that place. <strong>The copy of the settings file stays on the server.</strong> Move it to your backup storage yourself. A database dump alone cannot be restored without it.</li>
+<li>Setup also turns on a <strong>daily backup</strong>. You can have up to three schedules, each with its own contents, time and number of days or backups to keep: <code>sudo aifw</code> &gt; <strong>Backup and restore</strong> &gt; <strong>Schedule</strong>.</li>
+<li>If you set <code>AIFW_BACKUP_REMOTE</code>, it copies the database dump <strong>and the copy of the settings file</strong> to that place. <strong>That place then holds the server's secrets: protect it.</strong> A database dump alone cannot be restored without the settings file.</li>
 <li>Some data is not saved by <code>aifw backup</code>: captured data, policy presets and your own TLS certificate.</li>
 </ul>
-<p>The full list, the steps for a complete backup and the <strong>restore procedure</strong> are on <a href="backup-restore.html">Backup and restore</a>. Restore is in the menu of <code>aifw backup</code> on a terminal. Read the procedure, and rehearse it on a test server, before you need it.</p>
+<p>The full list, the steps for a complete backup and the <strong>restore procedure</strong> are on <a href="backup-restore.html">Backup and restore</a>. Restore is in the menu of <code>sudo aifw</code>: <strong>Backup and restore</strong> &gt; <strong>Restore</strong>. It can restore everything or only the parts you choose, from the backups folder or any other folder, and offers a fresh backup of this server first. Read the procedure, and rehearse it on a test server, before you need it.</p>
+<h2 id="where-the-database-is-kept">Where the database is kept<a class="headerlink" href="#where-the-database-is-kept" title="Permanent link">&para;</a></h2>
+<p>By default the database is kept in a Docker volume on the system disk. To keep it on a disk of its own, mount the disk, create a folder on it and run <code>sudo aifw database data-dir &lt;folder&gt;</code>. The server stops while the database is copied, so choose a quiet time. <code>sudo aifw database data-dir --default</code> moves it back. If that disk is not mounted later, for example after a restart, the database does not start, and <code>aifw status</code> shows the row <strong>Database storage</strong> as not met. See <a href="aifw-reference.html#aifw-database-data-dir">aifw commands</a>.</p>
 <h2 id="upgrade">Upgrade<a class="headerlink" href="#upgrade" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>aifw<span class="w"> </span>versions<span class="w">               </span><span class="c1"># what can I upgrade to?</span>
 sudo<span class="w"> </span>aifw<span class="w"> </span>upgrade<span class="w"> </span>--version<span class="w"> </span>&lt;version&gt;
 sudo<span class="w"> </span>aifw<span class="w"> </span>status
 </code></pre></div>
 <ul>
-<li>Take a snapshot or a backup first. <code>aifw upgrade</code> also makes a backup before it changes anything, and stops if that backup fails.</li>
-<li>Without <code>--version</code>, in a terminal, the command opens a list of versions to choose from. Without a terminal (in a script or a timer) it changes nothing, prints the command to run, and ends with exit code 1. A script must name the version.</li>
+<li>Take a snapshot or a backup first. <code>aifw upgrade</code> also makes a backup before it changes anything, and stops if that backup fails. If you have just taken a backup yourself, add <code>--no-backup</code> to skip it for this one upgrade.</li>
+<li>To choose the version from a list, run <code>sudo aifw</code> on its own and choose <strong>Upgrade</strong>. After you choose a version, it asks whether to take a backup first. A typed <code>sudo aifw upgrade</code> without a version changes nothing: it prints the newest stable version and the command to run, and ends with exit code 1. A script must name the version.</li>
+<li>If the database is kept on a disk of its own (see <a href="#where-the-database-is-kept">Where the database is kept</a>), the upgrade stops when that disk is not mounted.</li>
 <li>If the server already runs the chosen version, the command says that there is nothing to upgrade. It takes no backup and restarts nothing.</li>
-<li>The database is upgraded automatically. Updates are additive, so a server upgrade does not reject or lose data from computers that already use ScienceSoft On-Device AI Firewall.</li>
+<li>The database is upgraded automatically: the server applies the database changes it lacks when it starts. Updates are additive, so a server upgrade does not reject or lose data from computers that already use ScienceSoft On-Device AI Firewall.</li>
+<li>On a server set up from your own registry, <code>aifw upgrade</code>, <code>aifw versions</code> and <code>aifw cleanup</code> use that registry without being told.</li>
 <li>After the upgrade, check <code>https://&lt;your-address&gt;/health</code>.</li>
 <li><code>aifw upgrade</code> does not apply new sign-in settings by itself. At the end it lists the missing ones and, in a terminal, offers to apply them (the default answer is no). In a script, add <code>--harden</code> to apply them without asking. Key-only SSH sign-in is never turned on this way. If the sign-in checks still say <code>could not check</code>, run <code>sudo aifw setup</code> once. See <a href="aifw-reference.html#aifw-upgrade">aifw commands</a>.</li>
 <li><code>aifw upgrade</code> does not turn on central logs and does not move the folder for metrics and logs.</li>
@@ -1937,19 +2021,22 @@ sudo<span class="w"> </span>aifw<span class="w"> </span>status
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>aifw<span class="w"> </span>upgrade<span class="w"> </span>--version<span class="w"> </span>&lt;previous-version&gt;
 </code></pre></div>
 <p>There is no separate rollback command. In a terminal the command warns that older software will run against data that the newer version already changed, and asks you to confirm. In a script it refuses. If you must go back, restore the snapshot or the backup that you took before the upgrade.</p>
+<p>If the database is kept on a disk of its own, a version before 2.4.6 cannot use that setting. To go back to such a version, first move the database back with <code>sudo aifw database data-dir --default</code>.</p>
 <h2 id="re-running-setup">Re-running setup<a class="headerlink" href="#re-running-setup" title="Permanent link">&para;</a></h2>
-<p>Running <code>aifw setup</code> again is safe. It checks every part of the installation and repairs what has drifted, without touching your data, and offers your previous answers. Use <code>aifw setup --check</code> first to see what would change. Setup does not change the public address, the version or the administrator e-mail of a server that is already set up. It stops and names the setting. To move to a newer version, use <code>aifw upgrade</code>. See <a href="install.html#step-4-run-setup">Install the server</a>.</p>
+<p>Running <code>aifw setup</code> again is safe. It checks every part of the installation and repairs what has drifted, without touching your data, and offers your previous answers. It also starts a server service that has stopped. Use <code>aifw setup --check</code> first to see what would change. Setup does not change the public address, the version or the administrator e-mail of a server that is already set up. It stops and names the setting. To move to a newer version, use <code>aifw upgrade</code>. See <a href="install.html#step-4-run-setup">Install the server</a>.</p>
+<h2 id="how-long-the-server-keeps-data">How long the server keeps data<a class="headerlink" href="#how-long-the-server-keeps-data" title="Permanent link">&para;</a></h2>
+<p>How long the server keeps audit records, conversations and other data is set in the admin portal, not with <code>aifw</code>. A workspace administrator sets the periods of the workspace on <strong>Data &amp; retention</strong>. A <code>super-admin</code> sets the periods that apply to every workspace, and the defaults and limits of the others, on the same page under <strong>Set by the server operator</strong>. A change applies without a restart. Until someone saves a value there, the server's settings file decides. See <a href="../fleet/workspaces.html#data-and-retention">Data and retention</a>.</p>
 <h2 id="monitoring">Monitoring<a class="headerlink" href="#monitoring" title="Permanent link">&para;</a></h2>
 <p>The installation includes Grafana (dashboards), Prometheus (metrics, kept for 30 days by default), Alertmanager (alerts), Loki (central logs) and Alloy (the collection agent). None of them is on the public address. Prometheus is reachable only inside the server's own network, so you cannot open it from outside.</p>
 <div class="admonition warning">
-<p class="admonition-title">Two paths answer without a sign-in</p>
-<p>The paths <code>/metrics</code> and <code>/metrics/fleet</code> of the server answer without a sign-in, also through the public address. The bundled web server does not restrict them. They carry only aggregate counters and the identifiers of workspaces and devices. If the server can be reached from the internet, block these two paths on your own reverse proxy or firewall.</p>
+<p class="admonition-title">Two metrics paths on servers before 2.4.6</p>
+<p>Before 2.4.6, the paths <code>/metrics</code> and <code>/metrics/fleet</code> answer without a sign-in, also through the public address. They carry only aggregate counters and the identifiers of workspaces and devices. On such a server, block these two paths on your own reverse proxy or firewall. From 2.4.6 the server does not answer them on the public address.</p>
 </div>
 <p><strong>Central logs are off by default.</strong> Loki runs but stays empty, and Alloy collects only the metrics until you turn central logs on with <code>sudo aifw monitoring logs --on</code>. Then the logs of the server's own services are kept on the server and can be searched in Grafana.</p>
 <p><code>sudo aifw monitoring retention</code> changes how long metrics and logs are kept. <code>sudo aifw monitoring data-dir &lt;folder&gt;</code> keeps them in another folder, for example on a separate disk.</p>
 <ul>
-<li><strong>The dashboard</strong> "ai-firewall — Production Overview" shows whether the server answers, how long <code>/health</code> takes, the database connections and size, and how many computers are in a degraded protection state.</li>
-<li><strong>Alert rules ship with the server</strong>, for example a disk, memory or database problem, a stopped service, many computers that stopped reporting, and a computer whose protection has been degraded for a long time. Alerts are sent by e-mail to the address in <code>AIFW_ALERT_EMAIL_TO</code> (by default the administrator address given at setup), through the mail settings of the server. The alert for many computers that stopped reporting is sent only in working hours.</li>
+<li><strong>The dashboards.</strong> Grafana opens on "ai-firewall — Production Overview". It shows whether the server answers, how long <code>/health</code> takes, the database connections and size, and how many computers are in a degraded protection state. It links to the other dashboards: Application, Containers, Fleet, Host, Keycloak and PostgreSQL.</li>
+<li><strong>Alert rules ship with the server</strong>, for example a disk, memory or database problem, a stopped service, a server container that is unhealthy or not running, many computers that stopped reporting, and a computer whose protection has been degraded for a long time. Alerts are sent by e-mail to the address in <code>AIFW_ALERT_EMAIL_TO</code> (by default the administrator address given at setup), through the mail settings of the server. The alert for many computers that stopped reporting is sent only in working hours.</li>
 </ul>
 <h3 id="open-grafana">Open Grafana<a class="headerlink" href="#open-grafana" title="Permanent link">&para;</a></h3>
 <p>Grafana is reached through an SSH tunnel, in the same way as the Keycloak console. It is published on the server's own loopback address only, never on the network.</p>
