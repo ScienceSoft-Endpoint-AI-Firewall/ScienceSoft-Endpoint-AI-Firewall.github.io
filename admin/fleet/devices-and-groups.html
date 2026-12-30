@@ -2218,12 +2218,18 @@
 <p>A computer that runs an older policy version than the one published for 15 minutes raises the alert <strong>Policy not applied</strong>. See <a href="audit.html#alerts">Alerts</a>.</p>
 <h2 id="audit-delivery">Audit delivery<a class="headerlink" href="#audit-delivery" title="Permanent link">&para;</a></h2>
 <p>The tab <strong>Audit delivery</strong> lists the computers whose audit records the server refused in the last 24 hours, 7 days or 30 days, grouped by the reason. Each reason says what the server saw and what you can do. For each computer the table shows its host name, the operating-system users seen on it, how many batches of records were refused, and when. Select a computer to open its page, which shows the same refusals. For some reasons the computer gives up on those batches, so their records never reach the server. Protection on the computer is not affected. If no batch was refused in the period, the page says so. An <code>analyst</code> can read this tab.</p>
+<p><img alt="The Audit delivery tab of Fleet &gt; Devices: a note that no audit batch from a device of this workspace was refused in the last 7 days, and a table of refused batches that the server could not match to any device, with the reason, the number refused and when the last one came." src="../../assets/screenshots/fleet-audit-delivery.png" /></p>
 <h2 id="one-computer">One computer<a class="headerlink" href="#one-computer" title="Permanent link">&para;</a></h2>
 <p>Select a row to open the device page. It has the tabs <strong>Diagnostics</strong>, <strong>Last heartbeat</strong>, <strong>Updates</strong>, <strong>Logs</strong>, <strong>Config</strong>, <strong>Capture</strong>, <strong>Audit</strong>, <strong>Integrity</strong> and <strong>Override</strong>.</p>
 <ul>
 <li><strong>Diagnostics</strong> shows a headline for protection and the facts the agent reported: versions, system, host name, <strong>OS user</strong>, uptime, the applied config version, and posture lines such as <strong>Certificate checking</strong> and <strong>Recording</strong>. A line the agent did not report reads "Not in the last report", never a healthy value. It also lists any AI traffic from a session without the app, by account, program and AI service. For an out-of-date computer on an older SS app, a line says why it has not updated.</li>
-<li><strong>Last heartbeat</strong> shows every field of the last status report the computer sent, in sections, with the time the server received it.</li>
-<li><strong>Config</strong> shows the settings this computer actually applies, after groups and policies are layered on. Changed values are highlighted.</li>
+<li>
+<p><strong>Last heartbeat</strong> shows every field of the last status report the computer sent, in sections, with the time the server received it.</p>
+<p><img alt="The device page, tab Last heartbeat: the time the report was received, the app version and the first section, Identity and build, with the report format, workspace, device ID and region." src="../../assets/screenshots/fleet-device-last-heartbeat.png" /></p>
+</li>
+<li>
+<p><strong>Config</strong> shows the settings this computer actually applies, after groups and policies are layered on. Changed values are highlighted.</p>
+</li>
 <li><strong>Logs</strong> needs <code>runtimeLogs</code> switched on in <a href="settings.html#what-each-setting-does-on-this-product">the settings</a>.</li>
 <li><strong>Audit</strong> lists the last 100 events of the computer for 1 hour, 24 hours or 7 days.</li>
 <li><strong>Override</strong> is a JSON editor for the settings of this one computer. They win over its groups and the workspace. It shows no server warnings and has no merge mode. To change an override with both, use <strong>Protect</strong> &gt; <strong>Agent config</strong> and the scope <strong>Device override</strong>. See <a href="settings.html#settings-for-one-computer">Settings for one computer</a>. <strong>Clear override</strong> removes it.</li>
@@ -2332,7 +2338,7 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="The list of groups: Company with no priority, and Pilot under it with priority 20, which merges field by field and inherits its parent." src="../../assets/screenshots/fleet-groups-list.png" /></p>
+<p><img alt="The list of groups, including Company with no priority, and Pilot under it with priority 20, which merges field by field and inherits its parent." src="../../assets/screenshots/fleet-groups-list.png" /></p>
 <p><strong>Effective settings</strong> for this computer lists the layers, lowest first. Engineering comes first, then Company (as the parent of Pilot, directly under it), then Pilot.</p>
 <p><img alt="Effective settings for a device that is in Backend and in Sales EMEA: the layers Organisation default, Parent group Company, Parent group Engineering, Group Backend (priority 20), Parent group Sales, Group Sales EMEA (priority 20) and Device override, and a yellow line that Backend and Sales EMEA share priority 20." src="../../assets/screenshots/fleet-result-policy-device.png" /></p>
 <p><em>The picture shows another test computer, in the groups Backend and Sales EMEA. Both have priority 20, so the page adds a line that they are ordered by name and the last one wins. The layers for the computer in the example have the same form.</em></p>
